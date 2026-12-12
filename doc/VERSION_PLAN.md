@@ -81,7 +81,7 @@ Leveling, equipment drops, saving, affinities, summoning, shards, story and camp
 - Battle speed-up *(auto-battle is now planned for v0.0.3)*
 - Tower, boss raids, arena against AI teams
 - Masteries
-- Ascension
+- Ascension (star upgrades)
 - Awakening (details decided later)
 - **Side quests** *(Game Director's idea, saved for later)*
 - **Faction quests** *(Game Director's idea, saved for later)*

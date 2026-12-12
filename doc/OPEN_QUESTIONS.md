@@ -25,7 +25,7 @@
 
 | # | Question | Belongs in |
 |---|---|---|
-| 7 | The look of the Nexus (the hub) | [Story Bible](STORY_BIBLE.md) §8 |
+| 7 | The visual look of the Nexus scene (its presentation and areas are decided) | [Story Bible](STORY_BIBLE.md) §8 |
 | 8 | Which asset packs to use (shortlist) | [GCD](GAME_CONCEPT_DOCUMENT.md) §6 |
 | 9 | Rarity tiers | [Systems](GAME_SYSTEMS.md) §2 |
 | 10 | Leveling rules: XP curve up to level 60 (v0.0.2) | [Systems](GAME_SYSTEMS.md) §4 |
@@ -43,12 +43,12 @@
 | 18 | Which 4 factions are in the first complete game (v1.0)? | [Version Plan](VERSION_PLAN.md) |
 | 19 | Relationships between factions: rivalries and uneasy alliances | [Factions](FACTIONS.md) |
 | 20 | Audio: which music and sound packs | [GCD](GAME_CONCEPT_DOCUMENT.md) §6 |
-| 22 | The ending: can or should the One Oath be made whole again? | [Story Bible](STORY_BIBLE.md) §3.6 |
+| 22 | The ending: can or should the One Oath (the Khaeroth) be made whole again? | [Story Bible](STORY_BIBLE.md) §9.1 |
 | 38 | What "factions determine which champions belong together" means in play. *Wait until the factions get their combat mechanics.* | [Factions](FACTIONS.md) |
 | 39 | Which game modes factions influence, and which faction-specific rewards they unlock. *Wait until the factions get their combat mechanics.* | [Factions](FACTIONS.md) |
 | 40 | **Awakening (future):** how it works in detail | [Systems](GAME_SYSTEMS.md) §2.1 |
 | 41 | **Stars (future):** what each star gives, and the cost of upgrading | [Systems](GAME_SYSTEMS.md) §4 |
-| 42 | **Character development (future):** how level, ranks (stars), ascension, skills, masteries and awakening each work, and how they fit together | [Systems](GAME_SYSTEMS.md) §4 |
+| 42 | **Character development (future):** how level, ranks (stars, raised through ascension), skills, masteries and awakening each work, and how they fit together | [Systems](GAME_SYSTEMS.md) §4 |
 
 
 ## 🟠 From the development challenges
@@ -57,9 +57,6 @@
 |---|---|---|
 | 44 | **AI-generated 3D models (future):** use AI tools to generate 3D models, or only asset packs? | [GCD](GAME_CONCEPT_DOCUMENT.md) §6.1 |
 | 45 | **Integration (C):** approve, change or reject the proposed mitigations. *After the art references are shared.* | [Risks](RISKS_AND_CHALLENGES.md) §C |
-| 46 | **Technical architecture document:** create `TECHNICAL_ARCHITECTURE.md` before v0.0.1 coding starts? *After the art references are shared.* | [Risks](RISKS_AND_CHALLENGES.md) §C |
-| 48 | **Ascension vs. ranks:** decision #66 said ascension = upgrading a star. You now list ranks (= stars) and ascension as separate items. Is ascension still the star upgrade, or a separate system? | [Systems](GAME_SYSTEMS.md) §4 |
-| 49 | **Technical setup (later):** connecting Claude Code to Unity, Git and VS Code setup, project structure. *After the documentation and game concept.* | [GCD](GAME_CONCEPT_DOCUMENT.md) §7 |
 
 ## 🟠 From the Story Bible update
 

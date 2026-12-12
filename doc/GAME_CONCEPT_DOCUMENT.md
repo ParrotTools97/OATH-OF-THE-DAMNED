@@ -56,7 +56,7 @@ Hero collection · strategic turn-based combat · character progression · equip
 
 ## 2. Player Fantasy
 
-You are **the Bearer**, a silent vessel carrying the largest surviving piece of the First Covenant, the One Oath. You gather the Damned, warriors from countless shattered realities, into teams. The champions are the stars: each has their own story and oath, and your army grows stronger as you master their abilities, finish their Oath Quests and work out powerful team combinations.
+You are **the Bearer**, a silent vessel carrying the largest surviving piece of the Khaeroth, the One Oath. You gather the Damned, warriors from countless shattered realities, into teams. The champions are the stars: each has their own story and oath, and your army grows stronger as you master their abilities, finish their Oath Quests and work out powerful team combinations.
 
 ---
 
@@ -89,7 +89,7 @@ Full details are in [GAME_SYSTEMS.md](GAME_SYSTEMS.md).
 - **Affinities:** Arcane, Primal and Might form a triangle, and Void is neutral. Each champion has one affinity.
 - **Champions:** 16 factions in 4 groups (Vaelorian Empire, The Draventh, Eryndal Concord, Xytherian Alliance), 4 roles (Attack, Defense, Support, HP/Healer). Each champion has an Oath Quest that unlocks their awakening.
 - **Getting champions:** summoning with earned tokens (with a pity counter), story recruits and shard crafting. Duplicates are never wasted.
-- **Progression:** levels 1–60, then ranks (stars 1–6), ascension, skill upgrades, masteries, awakening and gear. How each works is decided later. Restoring sanctuaries unlocks features.
+- **Progression:** levels 1–60, then ranks (stars 1–6, raised through ascension), skill upgrades, masteries, awakening and gear. How each works is decided later. New Nexus areas unlock as the campaign progresses.
 - **Modes:** campaign, dungeons (a series of battles), boss raids, tower, arena against AI, Oath Quests.
 
 ---
@@ -98,12 +98,12 @@ Full details are in [GAME_SYSTEMS.md](GAME_SYSTEMS.md).
 
 Full lore is in [STORY_BIBLE.md](STORY_BIBLE.md). The factions are in [FACTIONS.md](FACTIONS.md).
 
-- **World:** the Shattered Expanse, a realm made of fragments of dead realities, created when the First Covenant shattered.
-- **The Oath (the title):** the First Covenant was the **One Oath** that bound the cosmos. When it shattered, its pieces clung to every warrior's personal oath, and that's why they can't truly die. Oaths can be remembered, forgotten or twisted by the Void.
-- **The enemy:** the broken cosmos itself. Most enemies are the Fallen Guardians of the Covenant and their peoples, plus corrupted champions and Void creatures.
+- **World:** the Oblivion Rift, a universe that should no longer exist, made of fragments of dead realities and held together by the remnants of the shattered Khaeroth. Why it shattered stays a mystery.
+- **The Oath (the title):** the Khaeroth was the **One Oath**, sworn by the First Ones, that kept existence in balance. When it shattered, its pieces clung to every warrior's personal oath, and that's why they can't truly die. Its fragments now only preserve existence in an unstable state.
+- **The enemy:** the First Ones and the broken cosmos. The First Ones were corrupted by the shattered Khaeroth's energy; they and their followers are most of the enemies. Their near-infinite energy is why they can be fought again and again.
 - **Structure:** each campaign chapter is one fragment of a reality. There is one ending, followed by an endless loop of replayable content.
 - **Tone:** dark, epic fantasy
-- **How the story is told:** through the champions (Oath Quests), the world and a guide character, **the Last Warden**
+- **How the story is told:** through the champions (Oath Quests and their Lore pages), the world and **Oruun, the Last Warden**, who lives in the Nexus
 
 ---
 

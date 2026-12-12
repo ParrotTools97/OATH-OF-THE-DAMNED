@@ -117,25 +117,30 @@ The earlier three sources are merged with the Game Director's acquisition method
 | System | Description | Status |
 |---|---|---|
 | **Level** | Champions gain XP from battles. **Levels 1 to 60** *(decided)*. | *(decided)* |
-| **Ranks = Stars** | Ranks are the stars, upgradable from **1 to 6** *(decided)*. A hero starts at **1 star** and levels up to **level 60**. Only then can the star be upgraded. After a star upgrade the hero **stays at level 60** *(decided)*. Stars do **not** gate the level cap. Earlier decision #66: upgrading a star is ascension (see open question #48). **[TBD] (future):** what each star gives and the cost. | *(decided)* |
+| **Ranks = Stars** | Ranks are the stars, upgradable from **1 to 6** *(decided)*. A hero starts at **1 star** and levels up to **level 60**. Only then can the star be upgraded. After a star upgrade the hero **stays at level 60** *(decided)*. Stars do **not** gate the level cap. **Ascension is the star upgrade itself** *(decided, #66, confirmed by #98)*: ranks are the stars, and ascension is the act of raising them. **[TBD] (future):** what each star gives and the cost. | *(decided)* |
 | **Awakening** | Unlocked by finishing a champion's Oath Quest. **[TBD] (future):** how it works | *(decided)* |
 | **Skill upgrades** | Improve skills using **[TBD]** items | *(decided)* |
 | **Gear** | See section 5 | *(decided)* |
 | **Masteries** | Included: part of pillar 3, Character Development ([Design Principles](DESIGN_PRINCIPLES.md) §1.1). **[TBD] (future):** how they work | *(decided: included)* |
 
-### 4.1 Sanctuaries (unlocking features) *(decided)*
-Restoring a sanctuary unlocks a feature, so the player's base grows with the world.
-
-| Sanctuary | Feature it unlocks |
-|---|---|
-| Sanctum of Binding | Summoning altar |
-| The Ember Forge | Gear forge and upgrades |
-| Hall of Trials | Training ground (champion leveling) |
-| The Deep Gate | A new dungeon |
-| *(more later)* | Tower, Oath Quests, raids… |
+### 4.1 Unlocking features: Nexus areas *(decided)*
+The old sanctuaries were removed. Features now live in **areas of the Nexus**, which **unlock through campaign progression**, so the Nexus grows alongside the player. Unlocking should feel natural and meaningful, not artificially restrictive. When each area unlocks: **[TBD]**.
 
 ### 4.2 The hub: The Nexus *(decided)*
-The place the Bearer returns to between battles, to manage champions: teams, leveling, gear and skills. Restored sanctuaries add their features here.
+One illustrated 3D scene with clickable areas, with no walking. Oruun, the Last Warden, stands in the central area. Full description and rules: [Story Bible](STORY_BIBLE.md) §8.
+
+| Area | Purpose |
+|---|---|
+| Hero Hall | Leveling, ascension/stars, skills, equipment, Lore pages |
+| Summoning Chamber | Summon or recruit champions |
+| Forge | Upgrade existing equipment (no crafting) |
+| Training Grounds | Test builds and teams, practice battles, the battle simulator |
+| Market | Buy resources and items for earned gold, from Oruun |
+| Campaign Gate | Story missions and exploration |
+| Dungeon Portal | Dungeons and their challenges |
+| Tower · Boss Raids · Arena · Oath Quests | Each has its own access point |
+
+No passive resource production and no timers.
 
 ---
 
