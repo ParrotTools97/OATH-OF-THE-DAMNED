@@ -7,11 +7,11 @@
 ---
 
 ## Phase
-**Stage A implementation.** Steps 1–4 complete. Four test champions each have four placeholder skills. Step 3 (90076cd) separates level-adjusted stats from gear. Step 4 resolves a single direct hit from those snapshots and the battle's random source. All 49 Unity EditMode cases passed in an isolated 6000.7.0f1 copy.
+**Stage A implementation.** Steps 1–5 complete. Four test champions each have four placeholder skills. Step 3 (90076cd) separates level-adjusted stats from gear. Step 4 resolves a single direct hit from those snapshots and the battle's random source. Step 5 tracks decimal turn meters and resolves ties by meter, speed, team and slot. The 10,000-tick test produced 700 turns at 100 SPD and 1,400 at 200 SPD. All 62 Unity EditMode cases passed in an isolated 6000.7.0f1 copy.
 
 **Implementation note:** exact halves currently round up for positive damage. Affinities stay disabled for v0.0.1. The caller supplies the matchup when testing affinity modifiers. Damage results flag Weak Hits for the later debuff check.
 
-**Next:** step 5 (Turn Meter and turn order). See Combat Mechanics §4. Current target: **v0.0.1** (see [VERSION_PLAN.md](VERSION_PLAN.md)).
+**Next:** step 6 (effects and debuff landing). See Combat Mechanics §5. Resolve resistance before applying negative meter changes. Supply effective speed after buffs and debuffs. Current target: **v0.0.1** (see [VERSION_PLAN.md](VERSION_PLAN.md)).
 
 ## Mode 4 lock (from `CLAUDE.md` §10)
 - [ ] Art references collected and an asset pack shortlist chosen *(set aside until phase 5, #107)*
