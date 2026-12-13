@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 174e74ed3979415439dd5fb2e09b1297, type: 3}
+  m_Name: CHAMP_TestAttacker
+  m_EditorClassIdentifier: Oath.Data::Oath.Data.ChampionDefinition
+  Id: champion_test_attacker
+  DisplayName: Test Attacker
+  Role: 0
+  FactionId: 
+  Affinity: 0
+  Level60HP: 14000
+  Level60Attack: 1300
+  Level60Defense: 900
+  Speed: 100
+  Basic: {fileID: 11400000, guid: 769aeb4acb8d37049b5b44f14445b4dd, type: 2}
+  Active1: {fileID: 11400000, guid: 3666280a736e8764ca8b09e27f2d2fce, type: 2}
+  Active2: {fileID: 11400000, guid: 6121fc3894bedae449109e2d2f61abf3, type: 2}
+  Passive: {fileID: 11400000, guid: 9d6c13e5e4e456543bc2990aa600a087, type: 2}
