@@ -43,7 +43,7 @@ Give *Oath of the Damned* one consistent visual identity: dark fantasy, original
 - **Can change:** its own document and the organization of `References/Art/` (never delete the Game Director's images without asking).
 - **Can recommend:** packs, styles, palettes, lighting.
 - **Always needs the Game Director:** choosing or buying any asset pack, the overall visual direction, any style change.
-- **Never:** recommend copying RAID's art or look-alike assets, mix clashing art styles, or recommend packs without checking their license.
+- **Never:** mix clashing art styles, or recommend packs without checking their license.
 
 ## 7. Quality Standards & Success Criteria
 - Every recommended pack fits **one visual style family** (GCD §6.1).

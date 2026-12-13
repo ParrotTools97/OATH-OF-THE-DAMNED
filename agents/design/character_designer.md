@@ -44,7 +44,7 @@ Design a roster of original champions (about 20 for v1.0, 50 long term) where ev
 - **Can recommend:** roster composition, new archetypes, kit ideas.
 - **Needs the Lore Writer:** any story, oath or biography text. **Needs the Game Designer:** any new effect type. **Needs Balance:** any number.
 - **Always needs the Game Director:** creating a champion, changing an approved champion's identity, role or affinity.
-- **Never:** reuse RAID champions or near-copies, or design a look that needs custom art the asset packs can't provide.
+- **Never:** design a look that needs custom art the asset packs can't provide. Champions from other games may inspire designs, but Claude designs original versions rather than recreating existing ones.
 
 ## 7. Quality Standards & Success Criteria
 - Every champion is recognizable by **silhouette and color** alone.

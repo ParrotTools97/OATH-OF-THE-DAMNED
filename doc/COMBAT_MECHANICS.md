@@ -4,7 +4,7 @@
 
 > **Last updated:** 2026-12-12
 > **Markers:** *(decided)* = accepted · **[PROPOSAL]** = suggested, not accepted yet · **[TBD]** = open (see [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md))
-> **Related:** [Game Systems](GAME_SYSTEMS.md) · [Story Bible](STORY_BIBLE.md) §3.2 (the lore behind affinities) · [Version Plan](VERSION_PLAN.md)
+> **Related:** [Game Systems](GAME_SYSTEMS.md) · [Story Bible](STORY_BIBLE.md) §3.1 and §3.3 (the lore behind affinities) · [Version Plan](VERSION_PLAN.md)
 
 ---
 
@@ -161,7 +161,7 @@ In v0.0.1 step 3 simply uses × 1.00 for everyone, so affinities can be switched
 
 ### 1.8 Effect on game design (decided)
 - **It supports pillar 1 (team building).** Dungeons and bosses with **one main affinity** push the player to build a diverse roster and keep more than one team.
-- **Content can be designed around it:** for example a Primal boss that rewards Arcane teams, or a dungeon whose enemy affinity changes by day or floor **[TBD]**.
+- **Content can be designed around it:** for example a Primal boss that rewards Arcane teams.
 - **Enemies follow the same rules** as the player's champions.
 
 ### 1.9 How it will be built (for later) (decided)

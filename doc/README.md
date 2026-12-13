@@ -16,6 +16,7 @@
 | [STORY_BIBLE.md](STORY_BIBLE.md) | The world and its lore: cosmology, the Bearer, oaths, enemies, the Nexus, the four groups | *What's the story?* |
 | [FACTIONS.md](FACTIONS.md) | The 16 factions: archetype, identity, look, affinities, element theme | *Who are the factions?* |
 | [VERSION_PLAN.md](VERSION_PLAN.md) | What gets built in each version, with "Done when" checklists | *What am I building now?* |
+| [PROJECT_STATUS.md](PROJECT_STATUS.md) | A short snapshot of where the project is right now | *Where are we, and what's next?* |
 | [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) | Everything not decided yet, sorted by priority | *What's still undecided?* |
 | [DECISION_LOG.md](DECISION_LOG.md) | Every decision made, with its date | *What did we decide, and when?* |
 
@@ -33,7 +34,6 @@
 - **Original source material is never deleted or overwritten without asking the Game Director first.**
 
 ## Other folders and files
-- `../References/Art/`: reference images (General, Factions, Environments, Combat)
+- `../References/Art/`: reference images (General, Factions, Environments, Combat). Kept on this computer only, not saved in Git
 - `../CLAUDE.md`: how Claude works on this project: role, working modes (Analysis, Design, Documentation, Implementation) and workflow
-- `PROJECT_STATUS.md`: a short snapshot of where the project is right now (read at the start of every task)
 - `../agents/`: the AI Game Development Team: the AI Lead and 15 specialists, their rules and workflows (see `../agents/README.md`)

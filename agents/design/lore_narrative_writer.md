@@ -45,7 +45,7 @@ Make *Oath of the Damned* mean something in every champion's story, following th
 - **Can recommend:** story improvements, new lore, connections between champions.
 - **Must protect:** the Game Director's own text. Never delete, overwrite or reword it without asking.
 - **Always needs the Game Director:** story direction, cosmology, the Bearer, Oruun, First Ones' identities, the ending, faction beliefs.
-- **Never:** explain what the Game Director wants left a mystery (what shattered the Khaeroth, the Bearer's identity), give the Bearer a voice, or copy RAID lore or names.
+- **Never:** explain what the Game Director wants left a mystery (what shattered the Khaeroth, the Bearer's identity), or give the Bearer a voice.
 
 ## 7. Quality Standards & Success Criteria
 - Every champion entry meets the Story Bible checklist: oath, past, failure, conflict, opinion of the Bearer.

@@ -32,7 +32,7 @@
 **[TBD]:** the full list, and which ones are in v0.0.1. *Examples given so far: increased attack, increased defense, poison, stun, decreased speed, block healing.*
 
 ### 1.5 Affinities *(decided)*
-Four affinities, which come from the four forces of the cosmos (see [STORY_BIBLE.md](STORY_BIBLE.md), 3.2).
+Four affinities, which come from the four forces of the cosmos (see [STORY_BIBLE.md](STORY_BIBLE.md) §3.1).
 
 | Affinity | Nature | Strong against | Weak against |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Four affinities, which come from the four forces of the cosmos (see [STORY_BIBLE
 - **Affinity:** one per champion *(decided)*
 - **Roster size target:** about 20 champions from 4 factions in the first complete game (v1.0), with the other factions added later *(decided)*. **Long-term goal: 50 heroes** *(decided)*.
 - **Rarity tiers:** **[TBD]**
-- **Champions never leave the player** *(decided)* (see [STORY_BIBLE.md](STORY_BIBLE.md), 5.1). Heroes are permanently unlocked through gameplay *(decided)*.
+- **Champions never leave the player** *(decided)* (see [STORY_BIBLE.md](STORY_BIBLE.md) §6). Heroes are permanently unlocked through gameplay *(decided)*.
 - **What every hero has** *(decided: [Design Principles](DESIGN_PRINCIPLES.md) §7)*: a unique appearance and identity, individual base attributes, unique active abilities, passive abilities, a defined combat role, a progression system, equipment customization, and individual lore and background.
 - **Heroes belong to** races, factions, classes (= roles) and rarities *(decided)*.
 
@@ -84,7 +84,6 @@ Four affinities, which come from the four forces of the cosmos (see [STORY_BIBLE
 - Each champion has an **Oath Quest**, and finishing it **awakens** the champion. *(decided)*
 - An Oath Quest is a short personal story told through special battles. Awakening gives a stronger form, a better skill or a new passive.
 - **[TBD] (future):** how awakening works in detail.
-- **Twisted oaths can be restored** *(decided)*. Corrupted champions met as enemies can be defeated and restored, as one way to recruit them.
 
 ---
 

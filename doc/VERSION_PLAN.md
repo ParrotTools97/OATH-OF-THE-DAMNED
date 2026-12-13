@@ -87,3 +87,4 @@ Leveling, equipment drops, saving, affinities, summoning, shards, story and camp
 - **Faction quests** *(Game Director's idea, saved for later)*
 - **Faction challenges** *(Game Director's idea, saved for later)*
 - **Achievements** *(Game Director's idea, saved for later)*
+- **A samurai / Asian mythology faction** *(Game Director's idea, for the future)*: there's a reference image in `References/Art/General/`

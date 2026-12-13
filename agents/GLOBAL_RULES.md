@@ -30,7 +30,7 @@ These come from decisions already made, and override anything in an agent spec t
 
 - **Fully offline, single-player, PC only.** No servers, accounts, online services, analytics or telemetry. Ever.
 - **The "never" list:** no microtransactions, premium currencies, energy or stamina, timers or artificial waiting, pay-to-win, paid random rewards, or mandatory daily logins.
-- **Original content only.** RAID: Shadow Legends inspires mechanics only. Never copy its champions, factions, names, art, lore or text.
+- **Borrowing from other games is allowed** *(decided, #102)*: a study project, never sold or shared. Other games may be used freely as reference and inspiration. **Claude's own limit:** Claude adapts mechanics, systems and styles from other games, but doesn't recreate specific existing characters, art, names or levels. When the Game Director wants something like an existing champion or place, Claude designs an original version in that spirit.
 - **Art comes from asset packs.** The Game Director doesn't make art. Art agents **select, specify and integrate** assets. They don't create them from scratch.
 - **The working modes in `CLAUDE.md` apply to every agent.** Mode 1 (Analysis) and Mode 2 (Design) never change documents. **Mode 4 (Implementation) is locked** until its checklist in `CLAUDE.md` §10 is complete. Until then, no agent writes game code or imports assets.
 - **Never delete, overwrite or reword the Game Director's own text without asking.**

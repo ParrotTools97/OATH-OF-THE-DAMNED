@@ -1,6 +1,6 @@
 # .gitignore — Oath of the Damned
 # Files Git should NOT save: generated, temporary, personal or system files.
-# Everything else (doc/, agents/, CLAUDE.md, References/, and later the Unity
+# Everything else (doc/, agents/, CLAUDE.md, and later the Unity
 # project's Assets/, Packages/ and ProjectSettings/) IS saved.
 
 # ---------------------------------------------------------------
@@ -87,3 +87,8 @@ crashlytics-build.properties
 *.swp
 *~
 *.orig
+
+# ---------------------------------------------------------------
+# Art reference images: kept on this computer only (decision #103)
+# ---------------------------------------------------------------
+References/

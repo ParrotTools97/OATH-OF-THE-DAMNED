@@ -15,7 +15,7 @@
 >
 > Generating 50 characters that all look professional, have consistent art direction, and animate properly is a substantial task.
 
-**Analysis:** this is the biggest risk. It's already partly covered by the art sourcing rules (GCD §6.1) and the polish strategy (GCD §8.1). Note that v1.0 is set at **about 20 champions**, not 50 (see question #43).
+**Analysis:** this is the biggest risk. It's already partly covered by the art sourcing rules (GCD §6.1) and the polish strategy (GCD §8.1). Note that v1.0 is set at **about 20 champions**, not 50. 50 is the long-term goal (decision #75).
 
 **Mitigation:**
 1. *(decided)* **Choose the art before designing more champions.** The asset packs decide what champions are possible, not the other way round. Pick a shortlist before the v0.0.1 heroes are finalized (open question #8).

@@ -23,7 +23,7 @@
 | **Players** | 1 |
 | **Distribution** | None: a personal project, not for publishing or sale |
 | **Monetization** | None (see 1.1) |
-| **Inspiration** | RAID: Shadow Legends and similar hero-collector RPGs, **for mechanics only**. The world, factions, champions and art direction are original. |
+| **Inspiration** | RAID: Shadow Legends and other hero-collector RPGs. A study project, never sold or shared, so **borrowing content from other games is allowed** *(decided, #102)*. The world, factions and champions designed so far are original. |
 
 ### High concept
 A dark-fantasy, turn-based RPG where the player recruits a roster of cursed champions, builds a team, equips and levels them, and leads them through a campaign, dungeons and boss fights. It has the depth of mobile hero-collector games without their monetization: you can play as long as you like, and progress comes from playing, not from waiting or paying.
@@ -110,11 +110,11 @@ Full lore is in [STORY_BIBLE.md](STORY_BIBLE.md). The factions are in [FACTIONS.
 ## 6. Art and Audio Direction
 
 - **Visual style:** 3D dark fantasy, with detailed armored characters and monsters
-- **Camera:** side-on battle view with the two teams facing each other, with camera moves for big skills
+- **Camera:** **always behind the player's team**, looking toward the enemies *(decided, #101)*, with camera moves for big skills
 - **Art source:** asset packs, mostly from the Unity Asset Store. No custom modeling.
 - **Audio:** asset packs for music and sound effects
 - **Faction themes:** each faction has an element theme (Fire, Ice, Light, Darkness…) that sets its colors and VFX. See [FACTIONS.md](FACTIONS.md).
-- **References:** reference images are kept in `References/Art/`, sorted into General, Factions (one folder per faction), Environments and Combat.
+- **References:** reference images are kept in `References/Art/`, sorted into General, Factions (one folder per faction), Environments and Combat. The folder is **not saved in Git** *(decided, #103)*.
 
 ### 6.1 Art sourcing rules
 1. **One visual style family.** Mixing packs from different artists is the biggest risk to how the game looks. Prefer packs from the same publisher or the same style (all realistic, or all stylized).
@@ -140,7 +140,7 @@ Full lore is in [STORY_BIBLE.md](STORY_BIBLE.md). The factions are in [FACTIONS.
 - **Team:** solo developer, with Claude helping on design, code and documentation
 - **Roles:**
   - **You: Game Director and final decision-maker.** Nothing is decided until you approve it.
-  - **Claude: consultant, technical director and lead designer.** Analyzes, finds missing requirements and risks, challenges weak or unclear decisions, and proposes alternatives. Doesn't just agree, and doesn't start building before the design is understood.
+  - **Claude: the AI Lead** of a 15-specialist AI team (see `CLAUDE.md` §12 and `agents/README.md`). Analyzes, finds missing requirements and risks, challenges weak or unclear decisions, and proposes alternatives. Doesn't just agree, and doesn't start building before the design is understood.
 - **Skills:** a beginner programmer who doesn't make art, so art comes from asset packs
 - **Main risks:** *(the full list of challenges, with mitigation plans, is in [RISKS_AND_CHALLENGES.md](RISKS_AND_CHALLENGES.md): 3D assets, balance, integration, content)*
   - *Too much scope.* Hero collectors have many systems. **Mitigation:** build in small milestones, one system at a time.
