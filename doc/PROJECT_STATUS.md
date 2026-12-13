@@ -7,15 +7,21 @@
 ---
 
 ## Phase
-**Game design and documentation.** No code yet. Current target: **v0.0.1** (see [VERSION_PLAN.md](VERSION_PLAN.md)).
+**Stage A implementation.** Step 1 is in Git. Step 2 is in progress. Test Attacker and the four linked skill placeholders are in Game/Assets/_Game/Data. Both EditMode tests passed in an isolated Unity 6000.7.0f1 copy. The open scene was left untouched.
+
+**Next:** continue step 2 with Balance Settings, Level Curve and the remaining data definitions before step 3 (Stat Calculator). No combat behavior, real heroes or art yet. Current target: **v0.0.1** (see [VERSION_PLAN.md](VERSION_PLAN.md)).
 
 ## Mode 4 lock (from `CLAUDE.md` §10)
 - [ ] Art references collected and an asset pack shortlist chosen *(set aside until phase 5, #107)*
 - [x] `TECHNICAL_ARCHITECTURE.md` written and approved (risk C) *(#124)*
-- [ ] Technical setup done: Git, VS Code, the Unity project, Claude Code *(Git repository exists)*
+- [ ] Technical setup done: Git, VS Code, the Unity project, Claude Code *(Unity project and Git confirmed. Full tool integration still to verify.)*
 - [ ] The 🔴 v0.0.1 design items decided: heroes, enemies and boss, damage formula, buffs and debuffs, equipment
 
 ## Recently done
+- #125–127. Stage A is open for text combat with test champions. Unity 6000.7.0f1 URP lives in Game/. Only one AI tool edits at a time. Update this page and commit before switching.
+- #128. Codex and Claude Code each have 15 matching specialists.
+- #129. Template package cleanup committed, including the resolved lock (7a98575). Pipeline stays. Cinemachine waits for Stage B.
+- #130. Champions store level-60 stats. Question 45 closed by #117 and #124.
 - Repository audit; fixes and decisions #100–#106 (camera behind the team, borrowing from other games allowed, `References/` out of Git).
 - The AI Game Development Team created (`agents/`, `.claude/agents/`). Decisions #94–#97.
 
@@ -28,7 +34,7 @@
 5. **Art direction and asset pack shortlist**, then **learning Unity and Blender** step by step.
 
 ## Known inconsistencies
-- None open (last audit: 2026-12-13).
+- Resistance markers and the critical example corrected. See Combat Mechanics §§2.4 and 5.2.
 - Still [TBD], not inconsistencies: per-faction oaths (#56).
 
 ## Where to look

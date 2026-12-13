@@ -5,12 +5,12 @@
 > - When a question is answered, remove it from here, add the answer to [DECISION_LOG.md](DECISION_LOG.md), and update the document it belongs to.
 > - **Priority:** 🔴 blocks the current version (v0.0.1) · 🟡 needed soon · ⚪ later
 
-> **Last updated:** 2026-12-12
+> **Last updated:** 2026-12-13
 
 ---
 
 ## 🔴 Blocking v0.0.1
-*These must be answered before building the combat prototype. See [VERSION_PLAN.md](VERSION_PLAN.md).*
+*These must be answered before Stage B. Stage A uses test combatants (#125). See [VERSION_PLAN.md](VERSION_PLAN.md).*
 
 | # | Question | Belongs in |
 |---|---|---|
@@ -51,7 +51,6 @@
 | # | Question | Belongs in |
 |---|---|---|
 | 44 | **AI-generated 3D models (future):** use AI tools to generate 3D models, or only asset packs? | [GCD](GAME_CONCEPT_DOCUMENT.md) §6.1 |
-| 45 | **Integration (C):** approve, change or reject the proposed mitigations. *After the art references are shared.* | [Risks](RISKS_AND_CHALLENGES.md) §C |
 
 ## 🟠 From the Story Bible update
 

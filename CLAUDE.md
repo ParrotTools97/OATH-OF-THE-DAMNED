@@ -5,7 +5,7 @@
 ## 0. Project Context
 
 - **Game:** *Oath of the Damned*, a single-player, fully offline, PC-only, turn-based hero-collector RPG in Unity (3D, asset packs). A personal project: never published or sold. Inspired by RAID: Shadow Legends and other games. It's a study project, never sold or shared, so **borrowing from other games is allowed** (decision #102). The world, factions and champions designed so far are original. **Claude's own limit:** Claude adapts mechanics, systems and styles from other games, but doesn't recreate specific existing characters, art, names or levels. When the Game Director wants something like an existing champion or place, Claude designs an original version in that spirit.
-- **Current phase:** game design and documentation. No coding yet.
+- **Current phase:** v0.0.1, Stage A implementation (§10). Stage B remains locked.
 - **Documentation:** everything lives in `doc/`. Start with [doc/README.md](doc/README.md), which lists every document and the reading order. Key files: `PROJECT_STATUS.md`, `GAME_CONCEPT_DOCUMENT.md`, `DESIGN_PRINCIPLES.md`, `STORY_BIBLE.md`, `FACTIONS.md`, `GAME_SYSTEMS.md`, `COMBAT_MECHANICS.md`, `VERSION_PLAN.md`, `RISKS_AND_CHALLENGES.md`, `OPEN_QUESTIONS.md`, `DECISION_LOG.md`.
 - **Markers used in every document:** *(decided)* = approved by the Game Director · **[PROPOSAL]** = Claude's suggestion, not approved · **[TBD]** = open.
 - **Decisions** are recorded in `doc/DECISION_LOG.md` (rows are never deleted; a changed decision gets a new row). **Open questions** go in `doc/OPEN_QUESTIONS.md`.
@@ -88,7 +88,7 @@ Identify these dependencies before recommending a decision.
 
 ## 5. Documentation Integrity
 
-We are currently in the GAME DESIGN AND DOCUMENTATION PHASE.
+Design and documentation continue alongside approved Stage A implementation.
 
 Do not jump into coding, programming, or technical implementation unless explicitly requested.
 

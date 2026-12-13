@@ -67,13 +67,13 @@ Four affinities, which come from the four forces of the cosmos (see [STORY_BIBLE
 - **Leveling raises stats** *(decided)*: champions level from **1 to 60**. Levels raise mainly **HP, ATK and DEF**. The other stats (SPD, C. RATE, C. DMG, RES, ACC, Ignore DEF) come mainly **from gear** *(decided, #83)*. How much each level adds: see §1.7.
 - *Which skills can scale off something other than ATK (for example DEF or HP)?* **[TBD]**
 
-**Damage formula:** decided, see [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md) §2 (#108). **[TBD]: the exact ACC vs. RES formula.**
+**Damage formula:** decided, see [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md) §2 (#108). Resist chance = clamp(RES − ACC, 0, 85)% (§5.2, #111).
 
 ### 1.7 Base stats and leveling *(decided, 2026-12-13, #109)*
 
 **Every champion has individual base stats.** The **role** sets the general stat distribution (which stats are high or low), not the exact numbers. Two Attack champions can have different HP, ATK, DEF and SPD.
 
-**Displayed stat = base stat × level multiplier** (HP, ATK and DEF only). SPD, C. RATE, C. DMG, RES, ACC and Ignore DEF **don't grow with level**.
+**Store individual, ungeared 1★ level-60 values directly** (#130). Level-adjusted base = stored value × M(level) / M(60). At level 60 use the stored value unchanged. Interpolate M before dividing and keep the full ratio in calculations. This applies only to HP, ATK and DEF. SPD, C. RATE, C. DMG, RES, ACC and Ignore DEF **don't grow with level**.
 
 | Level | Multiplier |
 |---|---|
@@ -220,8 +220,8 @@ No passive resource production and no timers.
 | Staff: +100 ATK, +8 SPD | Warded Robe: +100 DEF, +40 RES | Ward Talisman: +60 RES |
 
 **How gear stats are added:**
-- **Displayed stat = base stat × level multiplier + gear** (level multiplier: §1.7).
-- **Percentage buffs and debuffs apply to the base stat only, not to gear.** Example: Increase ATK +25% on a champion with 1,300 base ATK adds +325, whatever the weapon.
+- **Displayed stat = level-adjusted base + gear** (level multiplier: §1.7).
+- **Percentage buffs and debuffs apply to the level-adjusted base only, not to gear.** Example: Increase ATK +25% on a champion with 1,300 base ATK adds +325, whatever the weapon.
 
 **Scale check** (level 60): an Attack champion goes from 1,300 to 1,550 ATK (+19%); a tank with Brigandine from 18,000 to 20,500 HP (+14%); Ring of Haste makes a 100 SPD champion act 15% more often. All values live in the item data, so they're easy to tune.
 

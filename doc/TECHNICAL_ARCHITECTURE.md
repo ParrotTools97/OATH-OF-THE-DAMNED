@@ -99,13 +99,13 @@ Each type below is one kind of data file. Making a new champion, item or enemy m
 
 | Data file | Main fields |
 |---|---|
-| **Champion** | ID, name, faction, role, affinity, base HP / ATK / DEF / SPD, base C. RATE / C. DMG / RES / ACC / Ignore DEF (default from Balance Settings), 4 skill references (basic, 2 actives, passive), model prefab reference, portrait, lore text *(later)* |
+| **Champion** | ID, name, faction, role, affinity, ungeared 1★ level-60 HP / ATK / DEF, fixed SPD, base C. RATE / C. DMG / RES / ACC / Ignore DEF (default from Balance Settings), 4 skill references (basic, 2 actives, passive), model prefab reference, portrait, lore text *(later)* |
 | **Skill** | ID, name, description, type (basic / active / passive), cooldown, target rule, list of **steps** (see §5.4) |
 | **Effect** | ID, name, kind (buff / debuff), strength value (for example 25 or 50, decided rule 2 in [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md) §5.1), can it be resisted, can it stack (and the max), icon, VFX reference |
 | **Item** | ID, name, slot (weapon / armor / accessory), list of flat stat bonuses, icon |
 | **Enemy** | Like Champion, plus AI behavior settings. Boss is an Enemy with boss settings (phases and mechanics come with the enemy designs) |
 | **Stage** | ID, name, list of waves (each a list of enemies), carry-over rules (HP and cooldowns carry over in v0.0.1) |
-| **Level Curve** | The multiplier table: level 1 = 6.48 … level 60 = 11.01, read with linear interpolation ([GAME_SYSTEMS.md](GAME_SYSTEMS.md) §1.7) |
+| **Level Curve** | The multiplier table: level 1 = 6.48 … level 60 = 11.01, interpolate first, then multiply stored HP, ATK and DEF by M(level) / M(60) before gear (#130) ([GAME_SYSTEMS.md](GAME_SYSTEMS.md) §1.7) |
 | **Balance Settings** | One file with every global tuning number (see 4.2) |
 
 **IDs:** every data file has a short, permanent ID (for example `champion_crown_knight_01`). Save files store IDs, never names, so renaming a champion never breaks a save.

@@ -107,7 +107,7 @@ Reading it: *Arcane attacking Primal = Strong.* Same affinity against same affin
 
 **How debuffs are applied:**
 1. If the attack is a Weak Hit, its debuffs are cancelled.
-2. Otherwise, the attacker's **Accuracy** is checked against the target's **Resistance** to decide whether each debuff lands. **[TBD]:** the exact ACC vs. RES formula (§5).
+2. Otherwise, the attacker's **Accuracy** is checked against the target's **Resistance** to decide whether each debuff lands. Resist chance = clamp(RES − ACC, 0, 85)% (§5.2, #111).
 
 **The numbers live in one settings asset** and can be tuned after playtesting.
 
@@ -148,7 +148,7 @@ Affinity is **one step** of the full damage calculation, which is in **§2.1** *
                       if Strong: 30% chance → × 1.30 (Strong Hit)
                       if Weak: 35% chance → × 0.70 (Weak Hit), and its debuffs are cancelled
 6. Final damage     = rounded, minimum 1
-7. Debuffs          = if not a Weak Hit: ACC vs. RES check for each debuff   [TBD: formula]
+7. Debuffs          = if not a Weak Hit: ACC vs. RES check for each debuff   (§5.2)
 ```
 
 In v0.0.1 step 3 simply uses × 1.00 for everyone, so affinities can be switched on in v0.0.3 without rewriting combat.
@@ -186,7 +186,7 @@ In v0.0.1 step 3 simply uses × 1.00 for everyone, so affinities can be switched
 6. Strong / Weak  = only if NOT critical: Strong Hit × 1.30 / Weak Hit × 0.70    → §1.3
 7. Random roll    = × a random value between 0.95 and 1.05
 8. Final damage   = rounded, minimum 1
-9. Debuffs        = if not a Weak Hit: ACC vs. RES check for each debuff          → §5 [TBD]
+9. Debuffs        = if not a Weak Hit: ACC vs. RES check for each debuff          → §5.2
 ```
 
 ### 2.2 The parts explained
@@ -225,7 +225,7 @@ A champion with **5,000 ATK** uses a **4.0× ATK** skill on an enemy with **4,00
 2. Base damage = 5,000 × 4.0 = **20,000**
 3. Defense = 0.15 + 0.85 × e^(−800/1500) = **0.649** → 12,973
 4. Neutral affinity → 12,973
-5. Not critical. (A critical hit with 200% C. DMG would give × 3 → 38,918.)
+5. Not critical. (A critical hit with 200% C. DMG would give × 3 → 38,918.9572 before the random roll, rounded to 38,919 for a ×1.00 roll.)
 6. Neutral, so no Strong or Weak roll
 7. Random roll, for example × 1.02 → **13,232**
 8. Final damage: **13,232**
@@ -289,7 +289,7 @@ The exact amounts are set per skill, with the champion designs. Whether Decrease
 2. **Strength is a setting, not a separate mechanic.** Many effects come in two strengths (for example Increase ATK 25% or 50%). The data stores the effect once, with its strength as a parameter.
 3. **No stacking:** applying the same effect again only **refreshes** it to the longer duration. **Poison is the exception:** up to **10 stacks**.
 4. **Opposite effects both apply:** Increase SPD +15% and Decrease SPD −15% cancel out.
-   - **Percentage effects apply to the base stat only, not to gear** *(decided, #112)*: Increase ATK +25% on 1,300 base ATK adds +325, whatever the weapon.
+   - **Percentage effects apply to the level-adjusted base only, not to gear** *(decided, #112)*: Increase ATK +25% on 1,300 base ATK adds +325, whatever the weapon.
 5. **Limit:** at most **10 buffs and 10 debuffs** on one combatant.
 6. **Stun** skips the holder's turn: the turn meter still drops by 100 and durations still go down.
 7. **Decrease Turn Meter** counts as a debuff effect, so it can be resisted.
