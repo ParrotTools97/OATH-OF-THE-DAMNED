@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 174e74ed3979415439dd5fb2e09b1297, type: 3}
+  m_Name: CHAMP_Vaelric
+  m_EditorClassIdentifier: Oath.Data::Oath.Data.ChampionDefinition
+  Id: champion_vaelric
+  DisplayName: Vaelric
+  Role: 0
+  Affinity: 4
+  Level60HP: 13500
+  Level60Attack: 1400
+  Level60Defense: 850
+  Speed: 102
+  Basic: {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000022, type: 2}
+  Active1: {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000023, type: 2}
+  Active2: {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000024, type: 2}
+  Passive: {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000025, type: 2}
+  FactionId: bloodfiends

@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8a927f34af81524cbc310519149f0d7, type: 3}
+  m_Name: STAGE_Endura
+  m_EditorClassIdentifier: Oath.Data::Oath.Data.StageDefinition
+  Id: stage_endura
+  DisplayName: Endura
+  Settings: {fileID: 11400000, guid: 626d51008eae3b541a7ffa504632f78f, type: 2}
+  Party:
+  - Champion: {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000026, type: 2}
+    Items:
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000011, type: 2}
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000016, type: 2}
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000019, type: 2}
+  - Champion: {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000031, type: 2}
+    Items:
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000012, type: 2}
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000014, type: 2}
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000018, type: 2}
+  - Champion: {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000036, type: 2}
+    Items:
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000013, type: 2}
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000015, type: 2}
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000021, type: 2}
+  - Champion: {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000041, type: 2}
+    Items:
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000010, type: 2}
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000017, type: 2}
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000020, type: 2}
+  Waves:
+  - Name: The Fallen Patrol
+    Enemies:
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000044, type: 2}
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000044, type: 2}
+  - Name: The Sunken Chapel
+    Enemies:
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000044, type: 2}
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000048, type: 2}
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000052, type: 2}
+  - Name: The Imperial Guard
+    Enemies:
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000057, type: 2}
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000044, type: 2}
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000048, type: 2}
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000044, type: 2}
+  - Name: Keeper of the Last Bell
+    Enemies:
+    - {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000063, type: 2}
+  CarryHP: 1
+  CarryCooldowns: 1

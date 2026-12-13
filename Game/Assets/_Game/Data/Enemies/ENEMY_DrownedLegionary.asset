@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03f5f7ed82edcad4fa55ba7902b5762e, type: 3}
+  m_Name: ENEMY_DrownedLegionary
+  m_EditorClassIdentifier: Oath.Data::Oath.Data.EnemyDefinition
+  Id: enemy_drowned_legionary
+  DisplayName: Drowned Legionary
+  Role: 0
+  Affinity: 3
+  Level60HP: 8500
+  Level60Attack: 1150
+  Level60Defense: 650
+  Speed: 101
+  Basic: {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000042, type: 2}
+  Active1: {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000043, type: 2}
+  BaseOverrides:
+  - Stat: 4
+    Amount: 15
+  - Stat: 5
+    Amount: 50
+  - Stat: 6
+    Amount: 20
+  - Stat: 7
+    Amount: 10
+  - Stat: 8
+    Amount: 0
+  PoisonFactor: 1
+  MeterLossFactor: 1
+  Rules:
+  - Condition: 5
+    Priority: 1
+    HPThresholdPercent: 50
+    Skill: {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000043, type: 2}
+  - Condition: 0
+    Priority: 1
+    HPThresholdPercent: 0
+    Skill: {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000042, type: 2}

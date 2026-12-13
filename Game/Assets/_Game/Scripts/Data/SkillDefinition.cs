@@ -7,11 +7,17 @@ namespace Oath.Data
 
     public enum StepKind { DealDamage, Heal, ApplyEffect, ChangeTurnMeter, Cleanse }
     public enum ScalingStat { Attack, Defense, MaxHP }
+    public enum StepTargets { Selected, Allies, LowestAlly }
+    public enum Trigger { None, Kill, AllyAttacked, TurnStart, RunStart, Threshold, BossPhase }
 
     [System.Serializable]
     public struct SkillStep
     {
         public StepKind Kind;
+        public StepTargets Targets;
+        public bool CasterHP;
+        public float BelowHP, BonusPercent, ArmoredChance;
+        public bool CannotCrit;
         public ScalingStat Scaling;
         [Tooltip("Stat multiplier for damage or healing. Use 0.15 for 15% of max HP.")]
         public float Multiplier;
@@ -32,6 +38,8 @@ namespace Oath.Data
         public string DisplayName;
         [TextArea] public string Description;
         public SkillKind Kind;
+        public Trigger Trigger;
+        public float ThresholdPercent, BonusPercent, MaxBonusPercent;
         [Min(0)] public int CooldownTurns;
         public TargetRule Target;
         public SkillStep[] Steps = System.Array.Empty<SkillStep>();

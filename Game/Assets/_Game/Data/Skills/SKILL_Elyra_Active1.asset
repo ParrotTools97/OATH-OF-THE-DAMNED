@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 600757f017d6e0b45945316acd31da6c, type: 3}
+  m_Name: SKILL_Elyra_Active1
+  m_EditorClassIdentifier: Oath.Data::Oath.Data.SkillDefinition
+  Id: skill_borrowed_time
+  DisplayName: Borrowed Time
+  Kind: 1
+  Target: 4
+  CooldownTurns: 4
+  Steps:
+  - Kind: 3
+    TurnMeterPoints: 15
+    PlacementPercent: 100
+  - Kind: 2
+    Effect: {fileID: 11400000, guid: e6ac2e20664b94a44828193ac3aa883e, type: 2}
+    PlacementPercent: 100
+    DurationTurns: 2
+    Targets: 0

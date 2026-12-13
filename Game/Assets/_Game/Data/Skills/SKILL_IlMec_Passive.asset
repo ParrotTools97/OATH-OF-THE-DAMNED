@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 600757f017d6e0b45945316acd31da6c, type: 3}
+  m_Name: SKILL_IlMec_Passive
+  m_EditorClassIdentifier: Oath.Data::Oath.Data.SkillDefinition
+  Id: skill_allegiance_unbroken
+  DisplayName: Allegiance Unbroken
+  Kind: 2
+  Target: 3
+  CooldownTurns: 0
+  Trigger: 2
+  BonusPercent: 5
+  MaxBonusPercent: 25
+  Steps:
+  - Kind: 2
+    Effect: {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000009, type: 2}
+    PlacementPercent: 50
+    DurationTurns: 1
+    Targets: 0

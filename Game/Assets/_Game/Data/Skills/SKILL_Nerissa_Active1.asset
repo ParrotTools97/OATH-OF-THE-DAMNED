@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 600757f017d6e0b45945316acd31da6c, type: 3}
+  m_Name: SKILL_Nerissa_Active1
+  m_EditorClassIdentifier: Oath.Data::Oath.Data.SkillDefinition
+  Id: skill_restoring_waters
+  DisplayName: Restoring Waters
+  Kind: 1
+  Target: 3
+  CooldownTurns: 3
+  Steps:
+  - Kind: 4
+  - Kind: 1
+    Scaling: 2
+    Multiplier: 0.3
+    CasterHP: 1
+    Targets: 0

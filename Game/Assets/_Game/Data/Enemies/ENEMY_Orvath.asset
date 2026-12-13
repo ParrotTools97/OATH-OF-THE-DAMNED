@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03f5f7ed82edcad4fa55ba7902b5762e, type: 3}
+  m_Name: ENEMY_Orvath
+  m_EditorClassIdentifier: Oath.Data::Oath.Data.EnemyDefinition
+  Id: enemy_orvath
+  DisplayName: Orvath
+  Role: 0
+  Affinity: 4
+  Level60HP: 70000
+  Level60Attack: 1800
+  Level60Defense: 1100
+  Speed: 95
+  Basic: {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000058, type: 2}
+  Active1: {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000059, type: 2}
+  Active2: {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000060, type: 2}
+  Passive: {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000061, type: 2}
+  BaseOverrides:
+  - Stat: 4
+    Amount: 15
+  - Stat: 5
+    Amount: 50
+  - Stat: 6
+    Amount: 50
+  - Stat: 7
+    Amount: 40
+  - Stat: 8
+    Amount: 0
+  PoisonFactor: 0.5
+  MeterLossFactor: 0.5
+  IsBoss: 1
+  ImmuneToStun: 1
+  ImmuneToProvoke: 1
+  EarlyShield: 6500
+  LateShield: 8500
+  BrokenMultiplier: 1.5
+  Toll: {fileID: 11400000, guid: a45fbab7416d425596caf54c6b000062, type: 2}
+  Warning: The Last Bell is charging. Destroy the Shield or prepare your defenses.
