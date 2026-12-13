@@ -46,6 +46,8 @@ namespace Oath.Roster
                 [Stat.IgnoreDefense] = settings.IgnoreDefensePercent
             };
 
+            if (champion is EnemyDefinition enemy)
+                foreach (var stat in enemy.BaseOverrides) levelBase[stat.Stat] = stat.Amount;
             var slots = new HashSet<EquipmentSlot>();
             var gear = new Dictionary<Stat, int>();
             foreach (var item in items)

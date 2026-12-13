@@ -10,7 +10,7 @@ namespace Oath.Combat
     public enum BattleEventKind
     {
         Started, TurnStarted, Skipped, SkillUsed, DamageDealt, Healed, EffectResolved,
-        EffectExpired, MeterChanged, Defeated, WaveCleared, Won, Lost
+        EffectExpired, MeterChanged, Defeated, WaveCleared, Won, Lost, Absorbed, Redirected
     }
 
     // Snapshot the values when the event occurs so later turns cannot change the transcript.
@@ -100,7 +100,7 @@ namespace Oath.Combat
                 for (int i = 0; i < team.Length; i++)
                 {
                     var stats = StatCalculator.Calculate(team[i], settings.LevelCurve.Points[^1].Level, settings);
-                    var state = new EffectState(stats, order.Add(side, i + 1, stats));
+                    var state = new EffectState(stats, order.Add(side, i + 1, stats)) { Enemy = team[i] as EnemyDefinition };
                     var fighter = new Fighter(team[i], state);
                     state.Expired += e => Emit(BattleEventKind.EffectExpired, fighter, e.Definition.DisplayName);
                     fighters.Add(fighter);
@@ -151,9 +151,14 @@ namespace Oath.Combat
             return fighters.Where(f => f.Alive && (f.Team == Current.Team) == allies).ToArray();
         }
 
+        public Fighter Provoker => Current?.Effects.Find(EffectType.Provoke) is ActiveEffect forced
+            ? fighters.FirstOrDefault(x => x.Alive && x.Effects == forced.Source) : null;
+
         public void Use(SkillDefinition skill, Fighter selected = null)
         {
             if (Current == null || !Current.Ready(skill)) throw new InvalidOperationException("Skill unavailable.");
+            if (Provoker is Fighter forced && (skill.Kind != SkillKind.Basic || selected != forced))
+                throw new InvalidOperationException("Provoke forces the basic attack against its source.");
             if (skill.Steps == null || skill.Steps.Length == 0) throw new ArgumentException("Empty skill.");
             var targets = Candidates(skill.Target);
             if (skill.Target == TargetRule.SingleEnemy || skill.Target == TargetRule.SingleAlly)
@@ -183,8 +188,11 @@ namespace Oath.Combat
                     for (int i = 0; i < step.Hits && target.Alive; i++)
                     {
                         hit = damage.CalculateHit(Current.Effects, target.Effects, step);
-                        TakeDamage(target, hit.Value.Damage, hit.Value.Hit.ToString());
+                        DirectDamage(target, hit.Value.Damage, hit.Value.Hit.ToString());
                     }
+                    break;
+                case StepKind.Cleanse:
+                    target.Effects.RemoveWhere(e => e.Definition.Kind == EffectKind.Debuff);
                     break;
                 case StepKind.Heal:
                     double basis = step.Scaling switch
@@ -211,13 +219,38 @@ namespace Oath.Combat
             }
         }
 
+        private void DirectDamage(Fighter target, int amount, string detail)
+        {
+            double strength = target.Effects.Strength(EffectType.Strengthen);
+            double reduced = Math.Round(amount * (1 - strength / 100), MidpointRounding.AwayFromZero);
+            var cover = target.Effects.Find(EffectType.AllyProtection);
+            if (cover != null)
+            {
+                var protector = fighters.FirstOrDefault(x => x.Alive && x != target && x.Effects == cover.Source);
+                if (protector != null)
+                {
+                    double share = Math.Round(reduced * cover.Definition.StrengthPercent / 100, MidpointRounding.AwayFromZero);
+                    reduced -= share;
+                    Emit(BattleEventKind.Redirected, protector, target.Name, share);
+                    TakeDamage(protector, share, "Ally Protection");
+                }
+            }
+            TakeDamage(target, reduced, detail);
+        }
+
         private void TakeDamage(Fighter target, double amount, string detail)
         {
+            double left = target.Effects.Absorb(amount);
+            if (left < amount) Emit(BattleEventKind.Absorbed, target, detail, amount - left);
+            amount = left;
             double lost = Math.Min(target.HP, amount);
             target.HP -= lost;
             Emit(BattleEventKind.DamageDealt, target, detail, lost);
             if (target.Alive) return;
             order.Remove(target.Effects.Meter);
+            foreach (var f in fighters)
+                f.Effects.RemoveWhere(e => e.Source == target.Effects &&
+                    (e.Definition.Type == EffectType.Provoke || e.Definition.Type == EffectType.AllyProtection));
             Emit(BattleEventKind.Defeated, target);
         }
 

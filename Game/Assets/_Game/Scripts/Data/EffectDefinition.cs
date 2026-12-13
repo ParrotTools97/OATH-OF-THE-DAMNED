@@ -6,7 +6,8 @@ namespace Oath.Data
     public enum EffectType
     {
         IncreaseAttack, IncreaseDefense, IncreaseSpeed, ContinuousHeal,
-        DecreaseDefense, DecreaseSpeed, Poison, Stun, HealReduction
+        DecreaseDefense, DecreaseSpeed, Poison, Stun, HealReduction,
+        Shield, Strengthen, DecreaseAttack, DecreaseAccuracy, Provoke, AllyProtection, BlockPassiveSkills
     }
 
     [CreateAssetMenu(menuName = "Oath/Effect", fileName = "EFF_New")]

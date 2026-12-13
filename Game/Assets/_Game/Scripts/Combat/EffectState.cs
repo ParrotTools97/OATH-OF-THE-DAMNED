@@ -10,6 +10,8 @@ namespace Oath.Combat
         public EffectDefinition Definition { get; internal set; }
         public EffectState Source { get; internal set; }
         public int TurnsLeft { get; internal set; }
+        public double Absorption { get; internal set; }
+        internal bool Fresh;
         internal ActiveEffect(EffectState source, EffectDefinition definition, int turns)
         {
             Source = source;
@@ -35,21 +37,49 @@ namespace Oath.Combat
             Active = active.AsReadOnly();
         }
 
-        private ActiveEffect Find(EffectType type)
+        public ActiveEffect Find(EffectType type)
         {
             foreach (var effect in active)
                 if (effect.Definition.Type == type) return effect;
             return null;
         }
 
-        private double Strength(EffectType type) => Find(type)?.Definition.StrengthPercent ?? 0;
+        public double Strength(EffectType type) => Find(type)?.Definition.StrengthPercent ?? 0;
+        public double Shield => Find(EffectType.Shield)?.Absorption ?? 0;
+        public double BonusDefense { get; internal set; }
+        public double BonusAttack { get; internal set; }
+        public EnemyDefinition Enemy { get; internal set; }
+        private bool takingTurn;
+
+        public void RemoveWhere(Predicate<ActiveEffect> match)
+        {
+            for (int i = active.Count - 1; i >= 0; --i)
+            {
+                var effect = active[i];
+                if (!match(effect)) continue;
+                active.RemoveAt(i);
+                Expired?.Invoke(effect);
+            }
+            SyncSpeed();
+        }
+
+        internal double Absorb(double amount)
+        {
+            var shield = Find(EffectType.Shield);
+            if (shield == null) return amount;
+            double used = Math.Min(amount, shield.Absorption);
+            shield.Absorption -= used;
+            if (shield.Absorption == 0) RemoveWhere(e => e == shield);
+            return amount - used;
+        }
 
         public double Effective(Stat stat)
         {
             double change = stat switch
             {
-                Stat.Attack => Strength(EffectType.IncreaseAttack),
-                Stat.Defense => Strength(EffectType.IncreaseDefense) - Strength(EffectType.DecreaseDefense),
+                Stat.Attack => BonusAttack + Strength(EffectType.IncreaseAttack) - Strength(EffectType.DecreaseAttack),
+                Stat.Accuracy => -Strength(EffectType.DecreaseAccuracy),
+                Stat.Defense => BonusDefense + Strength(EffectType.IncreaseDefense) - Strength(EffectType.DecreaseDefense),
                 Stat.Speed => Strength(EffectType.IncreaseSpeed) - Strength(EffectType.DecreaseSpeed),
                 _ => 0
             };
@@ -74,16 +104,20 @@ namespace Oath.Combat
             foreach (var effect in active)
                 if (effect.Definition.Type == EffectType.Poison)
                     poison += max * effect.Definition.StrengthPercent / 100;
-            poison = Math.Min(hp + heal, poison);
-            double remaining = hp + heal - poison;
+            takingTurn = true;
+            if (Enemy != null) poison *= Enemy.PoisonFactor;
+            poison = Math.Min(hp + heal + Shield, poison);
+            double remaining = hp + heal - Math.Max(0, poison - Shield);
             return (heal, poison, remaining, remaining > 0 && !Stunned);
         }
 
         public void EndTurn()
         {
+            takingTurn = false;
             for (int i = active.Count - 1; i >= 0; i--)
             {
                 var effect = active[i];
+                if (effect.Fresh) { effect.Fresh = false; continue; }
                 if (--effect.TurnsLeft > 0) continue;
                 active.RemoveAt(i);
                 Expired?.Invoke(effect);
@@ -91,23 +125,35 @@ namespace Oath.Combat
             SyncSpeed();
         }
 
-        internal EffectResult Place(EffectState source, EffectDefinition data, int turns, BalanceSettings settings)
+        internal EffectResult Place(EffectState source, EffectDefinition data, int turns, BalanceSettings settings,
+            double shieldOverride = 0)
         {
+            bool fresh = takingTurn && source == this && data.Kind == EffectKind.Buff;
+            double capacity = data.Type != EffectType.Shield ? 0 :
+                shieldOverride > 0 ? shieldOverride : source.Stats[Stat.HP] * data.StrengthPercent / 100;
             var existing = Find(data.Type);
             if (existing != null && data.Type != EffectType.Poison)
             {
-                if (data.StrengthPercent < existing.Definition.StrengthPercent)
+                double delta = data.Type == EffectType.Shield ? capacity - existing.Absorption :
+                    data.StrengthPercent - existing.Definition.StrengthPercent;
+                if (delta < 0)
                     return EffectResult.WeakerRejected;
-                if (data.StrengthPercent > existing.Definition.StrengthPercent)
+                if (delta > 0 || data.Type == EffectType.Provoke)
                 {
                     // Replacement uses the incoming source and duration, even at capacity.
                     existing.Definition = data;
                     existing.Source = source;
                     existing.TurnsLeft = turns;
+                    existing.Fresh = fresh;
+                    existing.Absorption = capacity;
                     SyncSpeed();
                     return EffectResult.Replaced;
                 }
-                existing.TurnsLeft = Math.Max(existing.TurnsLeft, turns);
+                if (turns + (fresh ? 1 : 0) > existing.TurnsLeft + (existing.Fresh ? 1 : 0))
+                {
+                    existing.TurnsLeft = turns;
+                    existing.Fresh = fresh;
+                }
                 SyncSpeed();
                 return EffectResult.Refreshed;
             }
@@ -125,7 +171,7 @@ namespace Oath.Combat
             // Each Poison instance counts toward both the Poison cap and the debuff cap.
             if (data.Kind == EffectKind.Debuff && count >= settings.MaxDebuffs)
                 return EffectResult.Full;
-            active.Add(new ActiveEffect(source, data, turns));
+            active.Add(new ActiveEffect(source, data, turns) { Fresh = fresh, Absorption = capacity });
             SyncSpeed();
             return EffectResult.Applied;
         }

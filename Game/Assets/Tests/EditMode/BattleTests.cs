@@ -78,6 +78,27 @@ namespace Oath.Tests
         private Battle Duel() => new Battle(settings, 42, new[] { player }, new[] { enemy });
 
         [Test]
+        public void SelfBuffSkipsCastingTurnAndShieldAbsorbsBeforeHP()
+        {
+            var step = Effect("IncreaseAttack_50");
+            step.Effect = Create<EffectDefinition>();
+            step.Effect.Type = EffectType.Shield;
+            step.Effect.StrengthPercent = 15;
+            player.Active1 = Skill(TargetRule.Self, step);
+            var b = Duel();
+            var p = b.NextActor();
+            b.Use(player.Active1);
+            Assert.AreEqual(150, p.Effects.Shield);
+            b.NextActor();
+            b.Use(basic, p);
+            Assert.AreEqual(50, p.Effects.Shield);
+            Assert.AreEqual(1000, p.HP);
+            b.NextActor();
+            b.Use(basic, b.Fighters[1]);
+            Assert.AreEqual(0, p.Effects.Shield);
+        }
+
+        [Test]
         public void DemoReplaysAndLeavesSavedSkillsIntact()
         {
             var saved = AssetDatabase.LoadAssetAtPath<ChampionDefinition>(Data + "Champions/CHAMP_TestAttacker.asset");

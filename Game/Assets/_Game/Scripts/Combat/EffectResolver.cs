@@ -21,7 +21,7 @@ namespace Oath.Combat
         }
 
         public double ResistPercent(EffectState source, EffectState target) =>
-            Math.Clamp(target.Stats[Stat.Resistance] - source.Stats[Stat.Accuracy], 0, settings.ResistCapPercent);
+            Math.Clamp(target.Stats[Stat.Resistance] - source.Effective(Stat.Accuracy), 0, settings.ResistCapPercent);
 
         public EffectResult Apply(EffectState source, EffectState target, SkillStep step,
             DamageResult? attachedHit = null, bool blocked = false)
@@ -44,13 +44,19 @@ namespace Oath.Combat
                 throw new ArgumentOutOfRangeException(nameof(step));
             if (step.PlacementPercent < 100 && random.NextDouble() >= step.PlacementPercent / 100d)
                 return EffectResult.Missed;
+            var enemy = target.Enemy;
+            if (!instant && enemy != null)
+                blocked |= step.Effect.Type == EffectType.Stun && enemy.ImmuneToStun ||
+                           step.Effect.Type == EffectType.Provoke && enemy.ImmuneToProvoke;
             if (blocked) return EffectResult.Blocked;
             if (harmful && !step.SkipResistance && (instant || step.Effect.Resistible)
                 && random.NextDouble() < ResistPercent(source, target) / 100d)
                 return EffectResult.Resisted;
 
             if (!instant) return target.Place(source, step.Effect, step.DurationTurns, settings);
-            order.ApplyMeterChange(target.Meter, (decimal)step.TurnMeterPoints);
+            decimal points = (decimal)step.TurnMeterPoints;
+            if (points < 0 && enemy != null) points *= (decimal)enemy.MeterLossFactor;
+            order.ApplyMeterChange(target.Meter, points);
             return EffectResult.Applied;
         }
     }

@@ -5,7 +5,7 @@ namespace Oath.Data
     public enum SkillKind { Basic, Active, Passive }
     public enum TargetRule { Unassigned, SingleEnemy, AllEnemies, SingleAlly, AllAllies, Self, RandomEnemy, RandomAlly }
 
-    public enum StepKind { DealDamage, Heal, ApplyEffect, ChangeTurnMeter }
+    public enum StepKind { DealDamage, Heal, ApplyEffect, ChangeTurnMeter, Cleanse }
     public enum ScalingStat { Attack, Defense, MaxHP }
 
     [System.Serializable]

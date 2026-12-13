@@ -20,6 +20,9 @@ namespace Oath.Data
     public sealed class EnemyDefinition : ChampionDefinition
     {
         public bool IsBoss;
+        public bool ImmuneToStun, ImmuneToProvoke;
+        [Range(0,1)] public float PoisonFactor = 1, MeterLossFactor = 1;
+        public StatBonus[] BaseOverrides = Array.Empty<StatBonus>();
         [Tooltip("First matching available skill wins. The basic attack is the fallback.")]
         public EnemyRule[] Rules = Array.Empty<EnemyRule>();
     }
