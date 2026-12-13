@@ -99,6 +99,33 @@ namespace Oath.Tests
         }
 
         [Test]
+        public void StrengthenRoundsBeforeTransferAndEachShieldAbsorbsOnce()
+        {
+            var ally = Unit("Ally");
+            player.Speed = 120;
+            enemy.Speed = 110;
+            SkillStep Buff(EffectType type, float percent)
+            {
+                var step = Effect("IncreaseAttack_50");
+                step.Effect = Create<EffectDefinition>();
+                step.Effect.Type = type;
+                step.Effect.StrengthPercent = percent;
+                return step;
+            }
+            player.Active1 = Skill(TargetRule.AllAllies, Buff(EffectType.Strengthen,25),
+                Buff(EffectType.Shield,1), Buff(EffectType.AllyProtection,25));
+            enemy.Level60Attack = 114;
+            var b = new Battle(settings, 77, new[] {player, ally}, new[] {enemy});
+            var protector = b.NextActor();
+            b.Use(player.Active1);
+            b.NextActor();
+            b.Use(basic, b.Fighters[1]);
+            // 114 -> 85.5 rounds to 86. Redirect 21.5 -> 22. Each shield absorbs 10.
+            Assert.AreEqual(988, protector.HP);
+            Assert.AreEqual(946, b.Fighters[1].HP);
+        }
+
+        [Test]
         public void DemoReplaysAndLeavesSavedSkillsIntact()
         {
             var saved = AssetDatabase.LoadAssetAtPath<ChampionDefinition>(Data + "Champions/CHAMP_TestAttacker.asset");

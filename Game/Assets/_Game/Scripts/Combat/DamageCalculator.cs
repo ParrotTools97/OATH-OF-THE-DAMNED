@@ -96,7 +96,7 @@ namespace Oath.Combat
             }
 
             HitKind hit = HitKind.Normal;
-            if (Roll(critRate))
+            if (!step.CannotCrit && Roll(critRate))
             {
                 hit = HitKind.Critical;
                 damage *= 1 + attacker[Stat.CriticalDamage] / 100;

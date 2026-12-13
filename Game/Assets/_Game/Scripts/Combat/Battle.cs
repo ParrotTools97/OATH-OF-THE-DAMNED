@@ -10,7 +10,8 @@ namespace Oath.Combat
     public enum BattleEventKind
     {
         Started, TurnStarted, Skipped, SkillUsed, DamageDealt, Healed, EffectResolved,
-        EffectExpired, MeterChanged, Defeated, WaveCleared, Won, Lost, Absorbed, Redirected
+        EffectExpired, MeterChanged, Defeated, WaveCleared, Won, Lost, Absorbed, Redirected,
+        PassiveTriggered, Charging, TollResolved, PhaseChanged
     }
 
     // Snapshot the values when the event occurs so later turns cannot change the transcript.
@@ -20,6 +21,9 @@ namespace Oath.Combat
         public readonly int Turn;
         public readonly long Tick;
         public readonly string Name, Detail;
+        // Two Legionaries can share a name. Presentation identifies the actor by side and slot.
+        public readonly BattleTeam? Team;
+        public readonly int Slot;
         public readonly double HP, Amount;
 
         internal BattleEvent(BattleEventKind kind, int turn, long tick, Fighter fighter, string detail, double amount)
@@ -28,6 +32,8 @@ namespace Oath.Combat
             Turn = turn;
             Tick = tick;
             Name = fighter?.Name;
+            Team = fighter?.Team;
+            Slot = fighter?.Effects.Meter.Slot ?? 0;
             HP = fighter?.HP ?? 0;
             Detail = detail;
             Amount = amount;
@@ -37,6 +43,13 @@ namespace Oath.Combat
     public sealed class Fighter
     {
         public string Name { get; }
+        public ChampionDefinition Definition { get; }
+        public double Fraction => HP / MaxHP;
+        public int Actions { get; internal set; }
+        public bool Charging { get; internal set; }
+        public bool ThresholdReached { get; internal set; }
+        public bool Has(Trigger trigger) => Alive && Definition.Passive != null &&
+            Definition.Passive.Trigger == trigger && Effects.Find(EffectType.BlockPassiveSkills) == null;
         public BattleTeam Team => Effects.Meter.Team;
         public double HP { get; internal set; }
         public double MaxHP => Effects.Stats[Stat.HP];
@@ -48,10 +61,11 @@ namespace Oath.Combat
         internal Fighter(ChampionDefinition data, EffectState effects)
         {
             Name = data.DisplayName;
+            Definition = data;
             Effects = effects;
             HP = MaxHP;
             if (HP <= 0) throw new ArgumentException("Battle participants need positive HP.");
-            Skills = Array.AsReadOnly(new[] { data.Basic, data.Active1, data.Active2 }
+            Skills = Array.AsReadOnly(new[] { data.Basic, data.Active1, data.Active2, effects.Enemy?.Toll }
                 .Where(skill => skill != null && skill.Kind != SkillKind.Passive).Distinct().ToArray());
             foreach (var skill in Skills) cooldowns.Add(skill, 0);
         }
@@ -60,6 +74,13 @@ namespace Oath.Combat
         public bool Ready(SkillDefinition skill) => Alive && skill != null &&
             cooldowns.TryGetValue(skill, out int turns) && turns == 0;
         internal void Used(SkillDefinition skill) => cooldowns[skill] = skill.CooldownTurns;
+        internal void Carry(Fighter last, StageDefinition stage)
+        {
+            if (stage.CarryHP || !last.Alive) HP = last.HP;
+            if (stage.CarryCooldowns)
+                foreach (var skill in Skills) cooldowns[skill] = last.Cooldown(skill);
+            Effects.BonusDefense = last.Effects.BonusDefense;
+        }
         internal void ReduceCooldowns()
         {
             foreach (var skill in Skills)
@@ -68,7 +89,7 @@ namespace Oath.Combat
     }
 
     /// <summary>One encounter. The caller supplies choices for either team. No scene or UI required.</summary>
-    public sealed class Battle
+    public sealed partial class Battle
     {
         private readonly TurnOrder order;
         private readonly DamageCalculator damage;
@@ -83,9 +104,14 @@ namespace Oath.Combat
         public int Turns { get; private set; }
 
         public Battle(BalanceSettings settings, int seed, ChampionDefinition[] players, ChampionDefinition[] enemies)
+            : this(settings, new Random(seed), players, enemies, null, null, false) { }
+
+        internal Battle(BalanceSettings settings, Random stream, ChampionDefinition[] players,
+            ChampionDefinition[] enemies, StageDefinition stage, Battle previous, bool equipped)
         {
             order = new TurnOrder(settings);
-            random = new Random(seed);
+            random = stream;
+            this.settings = settings;
             damage = new DamageCalculator(settings, random);
             effects = new EffectResolver(settings, order, random);
             Fighters = fighters.AsReadOnly();
@@ -93,15 +119,24 @@ namespace Oath.Combat
             AddTeam(players, BattleTeam.Player);
             AddTeam(enemies, BattleTeam.Enemy);
             Emit(BattleEventKind.Started);
+            if (previous == null)
+                foreach (var f in fighters.Where(x => x.Has(Trigger.RunStart)))
+                    Passive(f, Allies(f));
 
             void AddTeam(ChampionDefinition[] team, BattleTeam side)
             {
                 if (team == null || team.Length == 0) throw new ArgumentException("Both teams need fighters.");
                 for (int i = 0; i < team.Length; i++)
                 {
-                    var stats = StatCalculator.Calculate(team[i], settings.LevelCurve.Points[^1].Level, settings);
+                    var items = equipped && side == BattleTeam.Player ? stage.Party[i].Items : Array.Empty<ItemDefinition>();
+                    var stats = StatCalculator.Calculate(team[i], settings.LevelCurve.Points[^1].Level, settings, items);
                     var state = new EffectState(stats, order.Add(side, i + 1, stats)) { Enemy = team[i] as EnemyDefinition };
                     var fighter = new Fighter(team[i], state);
+                    if (side == BattleTeam.Player && previous != null)
+                    {
+                        fighter.Carry(previous.Fighters[i], stage);
+                        if (!fighter.Alive) order.Remove(state.Meter);
+                    }
                     state.Expired += e => Emit(BattleEventKind.EffectExpired, fighter, e.Definition.DisplayName);
                     fighters.Add(fighter);
                 }
@@ -128,6 +163,7 @@ namespace Oath.Combat
                     Emit(BattleEventKind.Healed, Current, "Continuous Heal", start.Healed);
                 }
                 if (start.PoisonDamage > 0) TakeDamage(Current, start.PoisonDamage, "Poison");
+                if (Current.Has(Trigger.TurnStart)) Passive(Current, new[] { Lowest(Allies(Current)) });
                 if (start.CanAct) Current.ReduceCooldowns();
                 else
                 {
@@ -157,6 +193,9 @@ namespace Oath.Combat
         public void Use(SkillDefinition skill, Fighter selected = null)
         {
             if (Current == null || !Current.Ready(skill)) throw new InvalidOperationException("Skill unavailable.");
+            var boss = Current.Effects.Enemy;
+            if (boss != null && boss.IsBoss && skill != BossAction(Current))
+                throw new InvalidOperationException("Boss must follow the encounter rotation.");
             if (Provoker is Fighter forced && (skill.Kind != SkillKind.Basic || selected != forced))
                 throw new InvalidOperationException("Provoke forces the basic attack against its source.");
             if (skill.Steps == null || skill.Steps.Length == 0) throw new ArgumentException("Empty skill.");
@@ -172,10 +211,31 @@ namespace Oath.Combat
 
             Emit(BattleEventKind.SkillUsed, Current, skill.DisplayName);
             Current.Used(skill);
-            var hits = new DamageResult?[targets.Length];
+            Current.Actions++;
+            bool toll = boss != null && skill == boss.Toll;
+            if (toll) Emit(BattleEventKind.TollResolved, Current, Current.Effects.Shield > 0 ? "Full" : "Broken");
+            var hits = new Dictionary<Fighter, DamageResult>();
             foreach (var step in skill.Steps)
-                for (int i = 0; i < targets.Length; i++)
-                    if (targets[i].Alive) Resolve(step, targets[i], ref hits[i]);
+            {
+                var group = step.Targets switch
+                {
+                    StepTargets.Allies => Allies(Current),
+                    StepTargets.LowestAlly => new[] { Lowest(Allies(Current)) },
+                    _ => targets
+                };
+                foreach (var target in group.Where(x => x.Alive))
+                {
+                    DamageResult? hit = hits.TryGetValue(target, out var prior) ? prior : null;
+                    Resolve(step, target, ref hit);
+                    if (hit.HasValue) hits[target] = hit.Value;
+                }
+            }
+            if (hits.Count > 0) ReactToAttack(hits);
+            if (toll)
+            {
+                Current.Effects.RemoveWhere(e => e.Definition.Type == EffectType.Shield);
+                Current.Charging = false;
+            }
             EndTurn();
         }
 
@@ -187,8 +247,12 @@ namespace Oath.Combat
                     if (step.Hits < 1) throw new ArgumentException("Damage requires at least one hit.");
                     for (int i = 0; i < step.Hits && target.Alive; i++)
                     {
-                        hit = damage.CalculateHit(Current.Effects, target.Effects, step);
+                        double bonus = target.Fraction * 100 < step.BelowHP ? step.BonusPercent : 0;
+                        if (Current.Charging && Current.Effects.Shield == 0)
+                            step.Multiplier = Current.Effects.Enemy.BrokenMultiplier;
+                        hit = damage.CalculateHit(Current.Effects, target.Effects, step, bonus);
                         DirectDamage(target, hit.Value.Damage, hit.Value.Hit.ToString());
+                        if (!target.Alive && Current.Has(Trigger.Kill)) Passive(Current, new[] { Current });
                     }
                     break;
                 case StepKind.Cleanse:
@@ -197,7 +261,7 @@ namespace Oath.Combat
                 case StepKind.Heal:
                     double basis = step.Scaling switch
                     {
-                        ScalingStat.MaxHP => target.MaxHP,
+                        ScalingStat.MaxHP => step.CasterHP ? Current.MaxHP : target.MaxHP,
                         ScalingStat.Attack => Current.Effects.Effective(Stat.Attack),
                         ScalingStat.Defense => Current.Effects.Effective(Stat.Defense),
                         _ => throw new ArgumentException("Unknown healing stat.")
@@ -208,6 +272,17 @@ namespace Oath.Combat
                     break;
                 case StepKind.ApplyEffect:
                 case StepKind.ChangeTurnMeter:
+                    if (step.ArmoredChance > 0 && Current.Effects.Find(EffectType.IncreaseDefense) != null)
+                        step.PlacementPercent = step.ArmoredChance;
+                    if (step.Effect != null && step.Effect.Type == EffectType.Shield && Current.Effects.Enemy?.IsBoss == true)
+                    {
+                        var boss = Current.Effects.Enemy;
+                        Current.Effects.Place(Current.Effects, step.Effect, step.DurationTurns, settings,
+                            Current.ThresholdReached ? boss.LateShield : boss.EarlyShield);
+                        Current.Charging = true;
+                        Emit(BattleEventKind.Charging, Current, boss.Warning, Current.Effects.Shield);
+                        break;
+                    }
                     decimal before = target.Effects.Meter.Points;
                     var result = effects.Apply(Current.Effects, target.Effects, step, hit);
                     if (step.Kind == StepKind.ChangeTurnMeter && result == EffectResult.Applied)
@@ -246,7 +321,7 @@ namespace Oath.Combat
             double lost = Math.Min(target.HP, amount);
             target.HP -= lost;
             Emit(BattleEventKind.DamageDealt, target, detail, lost);
-            if (target.Alive) return;
+            if (target.Alive) { CheckThreshold(target); return; }
             order.Remove(target.Effects.Meter);
             foreach (var f in fighters)
                 f.Effects.RemoveWhere(e => e.Source == target.Effects &&
