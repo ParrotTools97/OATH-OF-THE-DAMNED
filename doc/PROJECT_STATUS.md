@@ -7,11 +7,11 @@
 ---
 
 ## Phase
-**Stage A implementation.** Steps 1–5 complete. Four test champions each have four placeholder skills. Step 3 (90076cd) separates level-adjusted stats from gear. Step 4 resolves a single direct hit from those snapshots and the battle's random source. Step 5 tracks decimal turn meters and resolves ties by meter, speed, team and slot. The 10,000-tick test produced 700 turns at 100 SPD and 1,400 at 200 SPD. All 62 Unity EditMode cases passed in an isolated 6000.7.0f1 copy.
+**Stage A implementation.** Steps 1–5 complete. Step 6 implemented for approved rules, with two pending decisions (#68–69 in Open Questions). Four test champions each have four placeholder skills. Step 3 (90076cd) separates level-adjusted stats from gear. Step 4 resolves a single direct hit from those snapshots and the battle's random source. Step 5 handles readiness, overflow and turn order. Step 6 adds 17 timed effect variants, instant meter changes, landing checks and holder turn processing. All 89 Unity EditMode cases passed in an isolated 6000.7.0f1 copy.
 
-**Implementation note:** exact halves currently round up for positive damage. Affinities stay disabled for v0.0.1. The caller supplies the matchup when testing affinity modifiers. Damage results flag Weak Hits for the later debuff check.
+**Implementation note:** exact halves currently round up for positive damage. Affinities stay disabled for v0.0.1. The caller supplies the matchup when testing affinity modifiers. Weak Hits block attached debuffs. Mixed-strength refresh and ambiguous Poison capacity return explicit unresolved results without changing the holder.
 
-**Next:** step 6 (effects and debuff landing). See Combat Mechanics §5. Resolve resistance before applying negative meter changes. Supply effective speed after buffs and debuffs. Current target: **v0.0.1** (see [VERSION_PLAN.md](VERSION_PLAN.md)).
+**Next:** resolve #68–69 before connecting the Step 7 text battle loop. Current target: **v0.0.1** (see [VERSION_PLAN.md](VERSION_PLAN.md)).
 
 ## Mode 4 lock (from `CLAUDE.md` §10)
 - [ ] Art references collected and an asset pack shortlist chosen *(set aside until phase 5, #107)*

@@ -60,3 +60,9 @@
 | 56 | **Faction oaths:** the typical oath of each of the 16 new factions | [Factions](FACTIONS.md) |
 | 64 | **Enfeeble vs. Weak Hit:** our Weak Hit cancels debuffs, so "every hit is a Weak Hit" would also stop debuffs. Redefine Enfeeble (×0.70 damage, debuffs still land) or rename it? Needed before Enfeeble is built | [Combat Mechanics](COMBAT_MECHANICS.md) §5.4 |
 
+## Stage A — Effect interactions
+
+| # | Question | Belongs in |
+|---|---|---|
+| 68 | When strengths differ, which strength and remaining duration should a non-stacking effect retain? | [Combat Mechanics](COMBAT_MECHANICS.md) §5.1 |
+| 69 | Does each Poison stack occupy a separate debuff slot or do all stacks share one slot? | [Combat Mechanics](COMBAT_MECHANICS.md) §5.1 |

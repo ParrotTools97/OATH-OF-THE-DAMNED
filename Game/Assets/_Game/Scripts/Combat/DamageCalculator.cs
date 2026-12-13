@@ -41,10 +41,23 @@ namespace Oath.Combat
             return settings.DefenseFloor + settings.DefenseWeight * Math.Exp(-effectiveDefense / settings.DefenseScale);
         }
 
+        public DamageResult CalculateHit(EffectState attacker, EffectState target, SkillStep step,
+            double bonusDamagePercent = 0, Matchup matchup = Matchup.Neutral)
+        {
+            if (attacker == null) throw new ArgumentNullException(nameof(attacker));
+            if (target == null) throw new ArgumentNullException(nameof(target));
+            return Resolve(attacker.Stats, target.Stats, step, 0, bonusDamagePercent, matchup, attacker, target);
+        }
+
         // All percentage inputs use points (60 means 60%). The caller supplies the matchup.
         public DamageResult CalculateHit(CalculatedStats attacker, CalculatedStats target, SkillStep step,
             double decreaseDefensePercent = 0, double bonusDamagePercent = 0,
-            Matchup matchup = Matchup.Neutral)
+            Matchup matchup = Matchup.Neutral) =>
+            Resolve(attacker, target, step, decreaseDefensePercent, bonusDamagePercent, matchup, null, null);
+
+        private DamageResult Resolve(CalculatedStats attacker, CalculatedStats target, SkillStep step,
+            double decreaseDefensePercent, double bonusDamagePercent, Matchup matchup,
+            EffectState attackEffects, EffectState targetEffects)
         {
             if (attacker == null) throw new ArgumentNullException(nameof(attacker));
             if (target == null) throw new ArgumentNullException(nameof(target));
@@ -64,11 +77,12 @@ namespace Oath.Combat
             };
 
             // Decrease DEF affects only the level base (#130). Ignore DEF applies to all remaining DEF.
-            double remaining = target.Base(Stat.Defense) * (1 - decreaseDefensePercent / 100)
+            double remaining = targetEffects?.Effective(Stat.Defense)
+                ?? target.Base(Stat.Defense) * (1 - decreaseDefensePercent / 100)
                 + target.Gear(Stat.Defense);
             double effective = remaining * (1 - Math.Clamp(attacker[Stat.IgnoreDefense], 0, 100) / 100);
             // Skill upgrades contribute zero in v0.0.1.
-            double damage = attacker[stat] * step.Multiplier * (1 + bonusDamagePercent / 100);
+            double damage = (attackEffects?.Effective(stat) ?? attacker[stat]) * step.Multiplier * (1 + bonusDamagePercent / 100);
             damage *= DamageFraction(effective);
 
             if (!settings.AffinitiesEnabled) matchup = Matchup.Neutral;
