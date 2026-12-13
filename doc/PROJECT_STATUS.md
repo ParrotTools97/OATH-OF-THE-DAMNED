@@ -7,9 +7,11 @@
 ---
 
 ## Phase
-**Stage A implementation.** Steps 1 and 2 complete. All eight data types are defined. Balance Settings links to the seven-point Level Curve. Test Attacker, Defender, HP and Support each have four placeholder skills in Game/Assets/_Game/Data. All 10 EditMode tests passed in an isolated Unity 6000.7.0f1 copy.
+**Stage A implementation.** Steps 1–4 complete. Four test champions each have four placeholder skills. Step 3 (90076cd) separates level-adjusted stats from gear. Step 4 resolves a single direct hit from those snapshots and the battle's random source. All 49 Unity EditMode cases passed in an isolated 6000.7.0f1 copy.
 
-**Next:** step 3 (Stat Calculator). Normalize HP, ATK and DEF against level 60 (#130), interpolate between level points, add flat equipment bonuses and test the results. Skill behavior, real heroes and art remain outside this step. Current target: **v0.0.1** (see [VERSION_PLAN.md](VERSION_PLAN.md)).
+**Implementation note:** exact halves currently round up for positive damage. Affinities stay disabled for v0.0.1. The caller supplies the matchup when testing affinity modifiers. Damage results flag Weak Hits for the later debuff check.
+
+**Next:** step 5 (Turn Meter and turn order). See Combat Mechanics §4. Current target: **v0.0.1** (see [VERSION_PLAN.md](VERSION_PLAN.md)).
 
 ## Mode 4 lock (from `CLAUDE.md` §10)
 - [ ] Art references collected and an asset pack shortlist chosen *(set aside until phase 5, #107)*

@@ -1,0 +1,5 @@
+{
+    "name": "Oath.Combat",
+    "rootNamespace": "Oath.Combat",
+    "references": ["Oath.Data", "Oath.Roster"]
+}
