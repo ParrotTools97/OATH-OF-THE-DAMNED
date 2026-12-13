@@ -1,6 +1,6 @@
 {
     "name": "Oath.Data.Tests",
-    "references": ["Oath.Data", "Oath.Roster", "Oath.Combat"],
+    "references": ["Oath.Data", "Oath.Roster", "Oath.Combat", "Oath.Tools"],
     "includePlatforms": ["Editor"],
     "optionalUnityReferences": ["TestAssemblies"]
 }

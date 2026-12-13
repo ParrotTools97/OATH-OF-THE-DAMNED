@@ -1,0 +1,6 @@
+{
+    "name": "Oath.Tools",
+    "rootNamespace": "Oath.Tools",
+    "references": ["Oath.Combat", "Oath.Data", "Oath.Roster"],
+    "includePlatforms": ["Editor"]
+}

@@ -7,11 +7,13 @@
 ---
 
 ## Phase
-**Stage A implementation.** Steps 1–6 complete. Four test champions each have four placeholder skills. Step 3 separates level-adjusted stats from gear. Step 4 resolves direct hits. Step 5 handles readiness, overflow and turn order. Step 6 includes 17 timed effect variants, instant meter changes, landing checks, holder turn processing and the approved strength and Poison rules (#131–132). All 92 Unity EditMode cases passed in an isolated 6000.7.0f1 copy.
+**Stage A implementation.** Steps 1–7 complete. The Stat Calculator, direct damage, turn order and effects now work together in one text encounter. All 105 Unity EditMode cases passed in an isolated 6000.7.0f1 copy.
 
-**Implementation note:** exact halves currently round up for positive damage. Affinities stay disabled for v0.0.1. The caller supplies the matchup when testing affinity modifiers. Weak Hits block attached debuffs.
+**Run the demo:** Unity menu Oath → Run Text Battle. Read the Console with Collapse disabled. Seed 125 gave a victory after 59 turns with three survivors. The editor tool uses temporary skills and three test enemies cloned from the test profiles. Its automatic choices are for demonstration only. The core pauses for each choice. No scene changes or permanent champion designs.
 
-**Next:** Step 7, the text battle loop with test combatants. Current target: **v0.0.1** (see [VERSION_PLAN.md](VERSION_PLAN.md)).
+**Implementation note:** exact halves currently round up for positive damage. Affinities stay disabled for v0.0.1. The caller supplies the matchup when testing affinity modifiers. Weak Hits block attached debuffs. The demo uses target maximum HP for percentage healing. Passive triggers await hero design.
+
+**Next:** Mode 2 design for open questions 1 and 2. Stage B stays locked until the four heroes, three enemy types and boss are decided. Current target: **v0.0.1** (see [VERSION_PLAN.md](VERSION_PLAN.md)).
 
 ## Mode 4 lock (from `CLAUDE.md` §10)
 - [ ] Art references collected and an asset pack shortlist chosen *(set aside until phase 5, #107)*
