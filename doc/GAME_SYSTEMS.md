@@ -21,15 +21,17 @@
 ### 1.2 Turn order *(decided)*
 - Every champion has a **Speed** stat that fills a **turn meter**.
 - Whoever fills their turn meter first acts next.
-- Effects can raise or lower the turn meter. **[TBD]: which ones**
+- Effects can raise or lower the turn meter: in v0.0.1, **Increase Turn Meter** and **Decrease Turn Meter**; Turn Meter steal, Extra Turn and Instant Turn later *(decided, #110)*.
+- Full rules (ticks, the extra kept after acting, tie order, battle start): [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md) §4.
 
 ### 1.3 Skills
 - Each champion has **4 skills**: 1 basic attack (no cooldown), 2 active skills (with cooldowns), 1 passive. *(decided for v0.0.1)*
+- **Cooldowns, targeting and enemy AI** *(decided, #122)*: cooldowns go down at the start of the champion's own turn and pause while stunned; 7 target types; enemies follow their own ordered rule list. Full rules: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md) §6–§8.
 - **Leader skill** *(decided)*: one champion on the team gives a bonus to the whole team.
 - **Synergies** *(decided)*: synergies between heroes come **through their skills** (one hero's skill strengthens or sets up what another does). No named hero-combo system for now.
 
 ### 1.4 Buffs and debuffs
-**[TBD]:** the full list, and which ones are in v0.0.1. *Examples given so far: increased attack, increased defense, poison, stun, decreased speed, block healing.*
+*(decided, #111)* **v0.0.1:** Increase ATK, Increase DEF, Increase SPD, Continuous Heal; Decrease DEF, Decrease SPD, Poison, Stun, Heal Reduction; plus Increase and Decrease Turn Meter. Rules, the debuff landing check (resist chance = RES − ACC, 0–85%) and the long-term library: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md) §5.
 
 ### 1.5 Affinities *(decided)*
 Four affinities, which come from the four forces of the cosmos (see [STORY_BIBLE.md](STORY_BIBLE.md) §3.1).
@@ -62,10 +64,61 @@ Four affinities, which come from the four forces of the cosmos (see [STORY_BIBLE
 | **Debuff Accuracy** | ACC | The chance to land debuffs on enemies. ACC should be much higher than the target's RES for the best chance. |
 | **Ignore Defense** | Ignore DEF | How much of the target's DEF an attack ignores. **100% Ignore DEF bypasses the target's entire DEF**, however high it is. *(new stat)* |
 
-- **Leveling raises stats** *(decided)*: champions level from **1 to 60**. Levels raise mainly **HP, ATK and DEF**. The other stats (SPD, C. RATE, C. DMG, RES, ACC, Ignore DEF) come mainly **from gear** *(decided, #83)*. **[TBD]:** how much each level adds.
+- **Leveling raises stats** *(decided)*: champions level from **1 to 60**. Levels raise mainly **HP, ATK and DEF**. The other stats (SPD, C. RATE, C. DMG, RES, ACC, Ignore DEF) come mainly **from gear** *(decided, #83)*. How much each level adds: see §1.7.
 - *Which skills can scale off something other than ATK (for example DEF or HP)?* **[TBD]**
 
-**[TBD]: the damage formula, the exact ACC vs. RES formula, and base stat values.**
+**Damage formula:** decided, see [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md) §2 (#108). **[TBD]: the exact ACC vs. RES formula.**
+
+### 1.7 Base stats and leveling *(decided, 2026-12-13, #109)*
+
+**Every champion has individual base stats.** The **role** sets the general stat distribution (which stats are high or low), not the exact numbers. Two Attack champions can have different HP, ATK, DEF and SPD.
+
+**Displayed stat = base stat × level multiplier** (HP, ATK and DEF only). SPD, C. RATE, C. DMG, RES, ACC and Ignore DEF **don't grow with level**.
+
+| Level | Multiplier |
+|---|---|
+| 1 | 6.48 |
+| 10 | 6.85 |
+| 20 | 7.30 |
+| 30 | 7.87 |
+| 40 | 8.57 |
+| 50 | 9.56 |
+| 60 | 11.01 |
+
+So **level 1 stat = level 60 stat × 6.48 / 11.01 ≈ × 0.5886**: leveling from 1 to 60 adds about **+70%**. Most extra power comes from gear and stars.
+
+*(decided, #115)* Levels between the rows (for example 25) use **linear interpolation** between the nearest two rows. The multipliers live in the settings asset.
+
+**Role reference values** (a guide for a typical champion of each role at 1★; individual champions differ):
+
+| Role | Stat | Level 1 | Level 60 |
+|---|---|---|---|
+| **Attack** | HP | 8,240 | 14,000 |
+| | ATK | 765 | 1,300 |
+| | DEF | 530 | 900 |
+| | SPD | 100 | 100 |
+| **Defense** | HP | 10,594 | 18,000 |
+| | ATK | 530 | 900 |
+| | DEF | 765 | 1,300 |
+| | SPD | 95 | 95 |
+| **HP** | HP | 11,771 | 20,000 |
+| | ATK | 500 | 850 |
+| | DEF | 647 | 1,100 |
+| | SPD | 98 | 98 |
+| **Support** | HP | 9,417 | 16,000 |
+| | ATK | 559 | 950 |
+| | DEF | 618 | 1,050 |
+| | SPD | 105 | 105 |
+
+**Other base stats, the same for every champion** (gear raises them):
+
+| C. RATE | C. DMG | RES | ACC | Ignore DEF |
+|---|---|---|---|---|
+| 15% | 50% | 30 | 0 | 0% |
+
+**Check with the damage formula** (level 60, no gear, a 3.5× skill): an Attack champion defeats another Attack champion in about **5 hits**, and a Defense or HP champion in about **8**. A Defense champion needs about **11 hits** against another tank.
+
+**[TBD]:** what higher stars add (#41); enemy and boss stats (with the enemy designs).
 
 ---
 
@@ -75,10 +128,10 @@ Four affinities, which come from the four forces of the cosmos (see [STORY_BIBLE
 - **Factions:** 16 factions in 4 groups *(decided)*. See [FACTIONS.md](FACTIONS.md).
 - **Affinity:** one per champion *(decided)*
 - **Roster size target:** about 20 champions from 4 factions in the first complete game (v1.0), with the other factions added later *(decided)*. **Long-term goal: 50 heroes** *(decided)*.
-- **Rarity tiers:** **[TBD]**
+- **No champion rarity** *(decided, #123)*: every champion has the same standing. Power comes from level, stars and gear, so every champion stays worth using.
 - **Champions never leave the player** *(decided)* (see [STORY_BIBLE.md](STORY_BIBLE.md) §6). Heroes are permanently unlocked through gameplay *(decided)*.
 - **What every hero has** *(decided: [Design Principles](DESIGN_PRINCIPLES.md) §7)*: a unique appearance and identity, individual base attributes, unique active abilities, passive abilities, a defined combat role, a progression system, equipment customization, and individual lore and background.
-- **Heroes belong to** races, factions, classes (= roles) and rarities *(decided)*.
+- **Heroes belong to** races, factions and classes (= roles) *(decided; rarity removed, #123)*.
 
 ### 2.1 Oath Quests and awakening
 - Each champion has an **Oath Quest**, and finishing it **awakens** the champion. *(decided)*
@@ -99,15 +152,15 @@ The earlier three sources are merged with the Game Director's acquisition method
 | **Crafting** (= shard crafting) | Bosses and dungeons drop **shards** for specific heroes. Collect enough to assemble that hero. | Work toward a specific hero, with no luck involved |
 | **Boss encounters** | Unlock heroes by defeating optional bosses. | Rewards for hard optional fights |
 | **Exploration** | Heroes found on hidden or optional stages of the chapter map (see §6). | Rewards exploring |
-| **Random recruitment** (= summoning), *optional* | Spend **summon tokens** earned in the game (no real money). Tokens come in tiers, and higher tiers give better odds of high rarity. | The excitement of a random pull |
+| **Random recruitment** (= summoning), *optional* | Spend **summon tokens** earned in the game (no real money). **One token type**, with no tiers *(decided, #123)*. | The excitement of a random pull |
 | **Side quests, faction quests, faction challenges, achievements** | Saved for **later development** *(decided)*. See [VERSION_PLAN.md](VERSION_PLAN.md), section Later. | — |
 
 ### Fairness rules
-- **Pity counter:** a guaranteed high-rarity champion after a fixed number of summons without one. *(decided)*
+- **Pity counter** *(decided, #7; redefined, #123)*: after a fixed number of summons with no **new** champion, the next summon is guaranteed to be **one the player doesn't own yet**.
 - **Duplicates are never wasted:** a duplicate turns into rank-up material or shards for that champion. *(decided)*
 - **No energy:** summon tokens are earned only by playing, never by waiting. *(decided)*
 
-**[TBD]: drop rates, token tiers, shard counts, the pity threshold. These get set during balancing.**
+**[TBD]: drop rates, shard counts, the pity threshold. These get set during balancing.**
 
 ---
 
@@ -147,6 +200,30 @@ No passive resource production and no timers.
 
 - **v0.0.1 version** *(decided)*: 3 slots (weapon, armor, accessory) with fixed stats. No substats or sets. All equipment is available from the start.
 - **Final design** *(decided)*: gear slots, each piece with a main stat, random substats, set bonuses and upgrade levels. **[TBD]: number of slots, list of sets**
+
+### 5.1 v0.0.1 items *(decided, 2026-12-13, #112)*
+
+**What each slot does:**
+| Slot | Main job |
+|---|---|
+| **Weapon** | ATK, sometimes plus a secondary stat |
+| **Armor** | DEF and/or HP |
+| **Accessory** | The secondary stats (SPD, C. RATE, C. DMG, ACC, RES), which levels don't give (#83) |
+
+**The 12 items** (4 per slot, so all 4 heroes can be fully geared; each item can be worn by **one hero at a time**). The names are placeholders.
+
+| Weapons | Armor | Accessories |
+|---|---|---|
+| Longsword: +250 ATK | Plate Armor: +250 DEF | Ring of Haste: +15 SPD |
+| War Axe: +150 ATK, +10% C. RATE | Brigandine: +2,500 HP | Amulet of Ruin: +10% C. RATE, +20% C. DMG |
+| Spear: +150 ATK, +40 ACC | Scale Mail: +125 DEF, +1,250 HP | Seer's Charm: +60 ACC |
+| Staff: +100 ATK, +8 SPD | Warded Robe: +100 DEF, +40 RES | Ward Talisman: +60 RES |
+
+**How gear stats are added:**
+- **Displayed stat = base stat × level multiplier + gear** (level multiplier: §1.7).
+- **Percentage buffs and debuffs apply to the base stat only, not to gear.** Example: Increase ATK +25% on a champion with 1,300 base ATK adds +325, whatever the weapon.
+
+**Scale check** (level 60): an Attack champion goes from 1,300 to 1,550 ATK (+19%); a tank with Brigandine from 18,000 to 20,500 HP (+14%); Ring of Haste makes a 100 SPD champion act 15% more often. All values live in the item data, so they're easy to tune.
 
 ---
 

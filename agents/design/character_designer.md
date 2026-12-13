@@ -13,7 +13,7 @@ Design a roster of original champions (about 20 for v1.0, 50 long term) where ev
 ## 3. Responsibilities
 
 **Independent (Level 1):**
-- Champion concepts: name, faction, archetype, role (Attack, Defense, Support, HP/Healer), affinity, rarity (once rarities exist).
+- Champion concepts: name, faction, archetype, role (Attack, Defense, Support, HP/Healer), affinity.
 - Kit design at concept level: what each of the 4 skills does (1 basic, 2 actives with cooldowns, 1 passive) and the leader skill, without final numbers.
 - Visual identity briefs: silhouette, colors from the faction's theme, weapon, distinctive features.
 - Personality and presentation notes: how they act, idle pose and attitude.
@@ -31,7 +31,7 @@ Design a roster of original champions (about 20 for v1.0, 50 long term) where ev
 ## 4. Inputs
 - `doc/FACTIONS.md` (groups, archetypes, looks, usual affinities, element themes), `doc/STORY_BIBLE.md` §5 (what every champion has, relationships, Oath Quests).
 - `doc/GAME_SYSTEMS.md` §1–2 (skills, roles, stats), `doc/COMBAT_MECHANICS.md` (affinities, Strong and Weak Hits).
-- `References/Art/Factions/` and the asset pack shortlist (when it exists).
+- The asset pack shortlist (when it exists).
 - `doc/DECISION_LOG.md`: one affinity per champion, elements are visual only, champions never leave, Lore page in the Hero Hall.
 
 ## 5. Outputs & Deliverables

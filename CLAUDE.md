@@ -7,7 +7,6 @@
 - **Game:** *Oath of the Damned*, a single-player, fully offline, PC-only, turn-based hero-collector RPG in Unity (3D, asset packs). A personal project: never published or sold. Inspired by RAID: Shadow Legends and other games. It's a study project, never sold or shared, so **borrowing from other games is allowed** (decision #102). The world, factions and champions designed so far are original. **Claude's own limit:** Claude adapts mechanics, systems and styles from other games, but doesn't recreate specific existing characters, art, names or levels. When the Game Director wants something like an existing champion or place, Claude designs an original version in that spirit.
 - **Current phase:** game design and documentation. No coding yet.
 - **Documentation:** everything lives in `doc/`. Start with [doc/README.md](doc/README.md), which lists every document and the reading order. Key files: `PROJECT_STATUS.md`, `GAME_CONCEPT_DOCUMENT.md`, `DESIGN_PRINCIPLES.md`, `STORY_BIBLE.md`, `FACTIONS.md`, `GAME_SYSTEMS.md`, `COMBAT_MECHANICS.md`, `VERSION_PLAN.md`, `RISKS_AND_CHALLENGES.md`, `OPEN_QUESTIONS.md`, `DECISION_LOG.md`.
-- **Art references:** `References/Art/`.
 - **Markers used in every document:** *(decided)* = approved by the Game Director · **[PROPOSAL]** = Claude's suggestion, not approved · **[TBD]** = open.
 - **Decisions** are recorded in `doc/DECISION_LOG.md` (rows are never deleted; a changed decision gets a new row). **Open questions** go in `doc/OPEN_QUESTIONS.md`.
 - **Original source material:** never delete, overwrite or reword the Game Director's own text without asking first.
@@ -192,11 +191,18 @@ Your goal is not to tell me what I want to hear. Your goal is to help me make th
 
 **🔒 Locked until all of these are done:**
 - [ ] Art references collected and an asset pack shortlist chosen
-- [ ] Integration (risk C) handled: `doc/TECHNICAL_ARCHITECTURE.md` written and approved
+- [x] Integration (risk C) handled: `doc/TECHNICAL_ARCHITECTURE.md` written and approved *(2026-12-13, #124)*
 - [ ] Technical setup done: Git, VS Code, the Unity project and Claude Code connected
 - [ ] The 🔴 v0.0.1 design items decided: heroes, enemies and boss, damage formula, buffs and debuffs, equipment
 
 Until then, Claude doesn't write game code or import assets, even if asked casually. It points to what's still missing.
+
+**Stage A — open now** *(decided, 2026-12-13, #125)*: the **rules engine**, steps 1–7 of the build order in `doc/TECHNICAL_ARCHITECTURE.md` §12 (project setup, data types, stat calculator, damage, turn meter, effects, a full battle shown as text).
+- Unity **6000.3.18f1** (Unity 6), project in the **`Game/`** subfolder of this repository.
+- Uses **4 test champions** (Test Attacker, Test Defender, Test HP, Test Support) built from the role reference values in `doc/GAME_SYSTEMS.md` §1.7, plus simple test enemies. They're **test data, not designed characters**, and are replaced by the real heroes and enemies.
+- No art, no asset imports.
+
+**Stage B — still locked**: steps 8–12 (battle scene, HUD, enemies, dungeon, equipment screen) open when the 🔴 v0.0.1 design items (heroes, enemies and boss) are decided. Final art waits for the asset packs (phase 5).
 
 **Rules:**
 1. **Only build what's decided.** If a design gap appears while building (for example, an undefined formula), stop and go back to Mode 2. Never invent the answer in code.

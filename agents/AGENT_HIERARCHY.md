@@ -75,7 +75,6 @@ LEVEL 2 — SPECIALISTS (15)
 | `doc/AUDIO_SPEC.md` *(future)* | Sound Designer | VFX, UI/UX |
 | `doc/UI_UX_SPEC.md` *(future)* | UI/UX Designer | Game Designer, World Artist |
 | `doc/qa/` *(future)* | QA & Game Tester | all |
-| `References/Art/` | World & Environment Artist | Character Designer, Animation, VFX |
 | Unity project code *(future, Mode 4)* | Combat Programmer (combat), Data & Save Engineer (data, save, core) | others propose |
 
 ## 4. Boundaries that are easy to confuse

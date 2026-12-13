@@ -10,26 +10,26 @@
 **Game design and documentation.** No code yet. Current target: **v0.0.1** (see [VERSION_PLAN.md](VERSION_PLAN.md)).
 
 ## Mode 4 lock (from `CLAUDE.md` §10)
-- [ ] Art references collected and an asset pack shortlist chosen *(in progress: 12 reference images added and sorted)*
-- [ ] `TECHNICAL_ARCHITECTURE.md` written and approved (risk C)
+- [ ] Art references collected and an asset pack shortlist chosen *(set aside until phase 5, #107)*
+- [x] `TECHNICAL_ARCHITECTURE.md` written and approved (risk C) *(#124)*
 - [ ] Technical setup done: Git, VS Code, the Unity project, Claude Code *(Git repository exists)*
 - [ ] The 🔴 v0.0.1 design items decided: heroes, enemies and boss, damage formula, buffs and debuffs, equipment
 
 ## Recently done
 - Repository audit; fixes and decisions #100–#106 (camera behind the team, borrowing from other games allowed, `References/` out of Git).
-- Reference images sorted into `References/Art/` (Factions, Environments, Combat, General).
 - The AI Game Development Team created (`agents/`, `.claude/agents/`). Decisions #94–#97.
 
-## Next steps
-1. **Art direction from the references** (World & Environment Artist): what they have in common, then questions for the Game Director.
-2. **Asset pack shortlist** matching that direction.
-3. **Integration (risk C):** `TECHNICAL_ARCHITECTURE.md` (Data & Save Systems Engineer).
-4. **v0.0.1 design:** 4 heroes, 3 enemies and a boss, buffs and debuffs, damage formula, equipment.
-5. **Technical setup**, step by step.
+## Next steps (phase order, decision #107)
+1. ~~**Combat math**~~ *(done, #108–#112)*: damage formula, base stats, turn meter, v0.0.1 buffs and debuffs, v0.0.1 equipment.
+2. ~~**Review open proposals**~~ *(done, #113–#120)*: FACTIONS and RISKS.
+3. ~~**`TECHNICAL_ARCHITECTURE.md`**~~ *(done, #121–#124)* (Data & Save Systems Engineer), for the Mode 4 checklist.
+4. **Heroes, enemies and the boss:** abilities and identity first; final looks come from the asset packs.
+4b. **Mode 4 Stage A** *(open, #125)*: the rules engine (architecture steps 1–7) with test champions, in `Game/`.
+5. **Art direction and asset pack shortlist**, then **learning Unity and Blender** step by step.
 
 ## Known inconsistencies
 - None open (last audit: 2026-12-13).
-- Still [TBD], not inconsistencies: per-faction oaths (#56), Echoes affinities (#57).
+- Still [TBD], not inconsistencies: per-faction oaths (#56).
 
 ## Where to look
 Decisions: [DECISION_LOG.md](DECISION_LOG.md) · Open questions: [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) · All documents: [README.md](README.md)

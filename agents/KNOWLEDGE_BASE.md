@@ -30,11 +30,11 @@ The standard studio documents, and where they live in this project:
 | ITEM_DATABASE | `doc/ITEMS.md` | *future* |
 | WORLD_LORE | `doc/STORY_BIBLE.md` + `doc/FACTIONS.md` | exists |
 | ECONOMY_DOCUMENT | `doc/ECONOMY.md` | *future* |
-| TECHNICAL_ARCHITECTURE | `doc/TECHNICAL_ARCHITECTURE.md` | *future* (risk C, needed before Mode 4) |
+| TECHNICAL_ARCHITECTURE | `doc/TECHNICAL_ARCHITECTURE.md` | approved (#124) |
 | DEVELOPMENT_ROADMAP | `doc/VERSION_PLAN.md` | exists |
 | DECISION_LOG | `doc/DECISION_LOG.md` | exists |
 
-Other existing documents: `doc/RISKS_AND_CHALLENGES.md`, `doc/OPEN_QUESTIONS.md`. Art references: `References/Art/`.
+Other existing documents: `doc/RISKS_AND_CHALLENGES.md`, `doc/OPEN_QUESTIONS.md`.
 
 *Future* documents are created when first needed, by their owner (see [AGENT_HIERARCHY.md](AGENT_HIERARCHY.md) §3), with AI Lead approval.
 

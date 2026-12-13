@@ -30,7 +30,7 @@ Turn the Game Director's vision into a finished, coherent game, **without the Ga
 ## 4. Inputs
 - The Game Director's messages: requests, answers, approvals.
 - `CLAUDE.md`, `doc/PROJECT_STATUS.md`, `doc/DECISION_LOG.md`, `doc/OPEN_QUESTIONS.md`, `doc/README.md`.
-- All documents in `doc/`, and `References/Art/`.
+- All documents in `doc/`.
 - Specialist reports (format in [../TASK_WORKFLOW.md](../TASK_WORKFLOW.md)).
 
 ## 5. Outputs & Deliverables

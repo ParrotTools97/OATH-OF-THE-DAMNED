@@ -1,6 +1,6 @@
 # Data & Save Systems Engineer
 
-> **Department:** Engineering · **Reports to:** AI Lead · **Owns:** `doc/TECHNICAL_ARCHITECTURE.md` *(future)*; data, save and core code *(future, Mode 4)*
+> **Department:** Engineering · **Reports to:** AI Lead · **Owns:** `doc/TECHNICAL_ARCHITECTURE.md`; data, save and core code *(future, Mode 4)*
 > **Replaces the Backend & Data Engineer** (decision #95). The game is fully offline, so there are **no servers, APIs, accounts, analytics or online security**. This role owns local data architecture and save files.
 > **🔒 Mode 4 lock:** no game code until the `CLAUDE.md` §10 checklist is complete. The architecture document can be written before that.
 

@@ -114,7 +114,6 @@ Full lore is in [STORY_BIBLE.md](STORY_BIBLE.md). The factions are in [FACTIONS.
 - **Art source:** asset packs, mostly from the Unity Asset Store. No custom modeling.
 - **Audio:** asset packs for music and sound effects
 - **Faction themes:** each faction has an element theme (Fire, Ice, Light, Darkness…) that sets its colors and VFX. See [FACTIONS.md](FACTIONS.md).
-- **References:** reference images are kept in `References/Art/`, sorted into General, Factions (one folder per faction), Environments and Combat. The folder is **not saved in Git** *(decided, #103)*.
 
 ### 6.1 Art sourcing rules
 1. **One visual style family.** Mixing packs from different artists is the biggest risk to how the game looks. Prefer packs from the same publisher or the same style (all realistic, or all stylized).
@@ -128,7 +127,8 @@ Full lore is in [STORY_BIBLE.md](STORY_BIBLE.md). The factions are in [FACTIONS.
 ## 7. Technical
 
 - **Engine:** Unity, programmed in C#
-- **Saving:** local save files
+- **Saving:** local save files (one JSON file, #121)
+- **Technical plan:** Unity 6 LTS, URP, uGUI; layers, systems and build order in [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md)
 - **Tools:** Git for version control and VS Code as the code editor *(decided)*. How to connect Claude Code to Unity and the rest of the technical setup are handled later, after the documentation and game concept are done.
 - **Content data:** champions, skills, gear and stages defined as Unity **ScriptableObjects** (data assets). New content is added by creating data, not by writing code.
 - **Why this fits a beginner:** turn-based combat needs no physics or real-time precision. Most of the work is clear logic (turn order, damage formulas, effects) and UI, which can be built and tested step by step.

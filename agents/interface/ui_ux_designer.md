@@ -30,7 +30,7 @@ Make every system easy to understand and quick to use, from the Nexus scene to t
 - `doc/STORY_BIBLE.md` §8 (the Nexus areas and rules), §5.2.1 (Lore page, faction page).
 - `doc/COMBAT_MECHANICS.md` §1.7 (affinity UI), `doc/GAME_SYSTEMS.md` (all systems that need screens).
 - `doc/VERSION_PLAN.md` (v0.0.1 needs an equipment screen, the battle and victory or defeat screens).
-- `doc/ART_DIRECTION.md` *(future)*, and UI references in `References/Art/`.
+- `doc/ART_DIRECTION.md` *(future)*.
 
 ## 5. Outputs & Deliverables
 - `doc/UI_UX_SPEC.md` *(future)*: navigation map, screen list, wireframes (described or ASCII sketches), HUD layout, style rules, accessibility rules. Created with AI Lead approval.

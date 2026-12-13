@@ -16,10 +16,6 @@
 |---|---|---|
 | 1 | The 4 v0.0.1 heroes: which factions, names, looks, and their 16 abilities | New champions document **[TBD]** |
 | 2 | The 3 enemy types and the boss: stats and abilities | New champions document **[TBD]** |
-| 3 | Which buffs and debuffs are in v0.0.1 | [Systems](GAME_SYSTEMS.md) §1.4 |
-| 4 | The damage formula and base stat values | [Combat Mechanics](COMBAT_MECHANICS.md) §2 |
-| 5 | The v0.0.1 equipment items: how many, and their stats | [Systems](GAME_SYSTEMS.md) §5 |
-| 6 | Which effects raise or lower the turn meter | [Systems](GAME_SYSTEMS.md) §1.2 |
 
 ## 🟡 Needed soon
 
@@ -27,7 +23,6 @@
 |---|---|---|
 | 7 | The visual look of the Nexus scene (its presentation and areas are decided) | [Story Bible](STORY_BIBLE.md) §8 |
 | 8 | Which asset packs to use (shortlist) | [GCD](GAME_CONCEPT_DOCUMENT.md) §6 |
-| 9 | Rarity tiers | [Systems](GAME_SYSTEMS.md) §2 |
 | 10 | Leveling rules: XP curve up to level 60 (v0.0.2) | [Systems](GAME_SYSTEMS.md) §4 |
 
 ## ⚪ Later
@@ -35,7 +30,7 @@
 | # | Question | Belongs in |
 |---|---|---|
 | 12 | Final gear design: number of slots, list of sets | [Systems](GAME_SYSTEMS.md) §5 |
-| 13 | Summoning numbers: drop rates, token tiers, pity threshold, shard counts | [Systems](GAME_SYSTEMS.md) §3 |
+| 13 | Summoning numbers: drop rates, pity threshold, shard counts | [Systems](GAME_SYSTEMS.md) §3 |
 | 14 | Skill upgrade items | [Systems](GAME_SYSTEMS.md) §4 |
 | 15 | How masteries work | [Systems](GAME_SYSTEMS.md) §4 |
 | 16 | Leader skills: in which version? | [Systems](GAME_SYSTEMS.md) §1.3 |
@@ -62,8 +57,7 @@
 
 | # | Question | Belongs in |
 |---|---|---|
-| 51 | **New factions:** approve, change or reject the proposed group beliefs, the archetypes of the first 9 factions, and the identity, look, affinities and element theme of all 16 | [Factions](FACTIONS.md) |
-| 52 | **Stats:** how much each level adds; which skills can scale off DEF or HP instead of ATK | [Systems](GAME_SYSTEMS.md) §1.6 |
+| 52 | **Stats:** which skills can scale off DEF or HP instead of ATK (level growth decided, #109) | [Systems](GAME_SYSTEMS.md) §1.6 |
 | 56 | **Faction oaths:** the typical oath of each of the 16 new factions | [Factions](FACTIONS.md) |
-| 57 | **Echoes affinities:** which affinities do Echoes champions usually have? | [Factions](FACTIONS.md) §16 |
+| 64 | **Enfeeble vs. Weak Hit:** our Weak Hit cancels debuffs, so "every hit is a Weak Hit" would also stop debuffs. Redefine Enfeeble (×0.70 damage, debuffs still land) or rename it? Needed before Enfeeble is built | [Combat Mechanics](COMBAT_MECHANICS.md) §5.4 |
 

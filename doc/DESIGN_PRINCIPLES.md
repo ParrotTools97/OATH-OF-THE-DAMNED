@@ -116,7 +116,7 @@ Faction identities should influence gameplay without restricting team compositio
 
 ## 7. Hero Collection System *(section 5)*
 
-Players will collect heroes belonging to different races, factions, classes and rarities.
+Players will collect heroes belonging to different races, factions and classes.
 
 Each hero should have:
 - Unique appearance and identity.

@@ -136,11 +136,11 @@ Void stays **outside the cycle**. A Void champion:
 *Rule of thumb:* affinity only matters when one champion **acts against an enemy**. Anything done to an ally, or happening on its own, ignores affinity.
 
 ### 1.6 Where affinity fits in the damage calculation (decided)
-The full damage formula isn't decided yet (it's a 🔴 open question for v0.0.1). Affinity fits in as **one step**:
+Affinity is **one step** of the full damage calculation, which is in **§2.1** *(decided, #108)*. In short:
 
 ```
-1. Base damage      = from the skill and the attacker's stats   [TBD: formula]
-2. Defense          = reduced by the defender's Defense          [TBD: formula]
+1. Base damage      = Stat × skill multiplier × bonuses          (§2.1)
+2. Defense          = × defense curve, then random roll at the end (§2.1)
 3. Affinity         = × 1.00 (Strong, Neutral, Void) / × 0.80 (Weak)
 4. Critical roll    = critical rate (+15% if Strong, −15% if Weak)
                       → if critical: × (1 + C. DMG), skip step 5
@@ -171,14 +171,359 @@ In v0.0.1 step 3 simply uses × 1.00 for everyone, so affinities can be switched
 
 ---
 
-## 2. Damage Formula
-**[TBD]**: 🔴 needed for v0.0.1.
+## 2. Damage Formula *(decided, 2026-12-13, #108)*
+
+**Version:** v0.0.1. All tuning numbers below live in **one settings asset**, so they can change after playtesting without touching code.
+
+### 2.1 The calculation, step by step
+
+```
+1. Effective DEF  = DEF × (1 − Decrease DEF) × (1 − Ignore DEF)
+2. Base damage    = Stat × skill multiplier × (1 + skill upgrade bonus) × (1 + damage bonuses)
+3. Defense        = × (0.15 + 0.85 × e^(−Effective DEF / 1500))
+4. Affinity       = × 0.80 if attacking at a disadvantage (otherwise × 1.00)      → §1.3
+5. Critical roll  = if critical: × (1 + C. DMG), and skip step 6                 → §1.3
+6. Strong / Weak  = only if NOT critical: Strong Hit × 1.30 / Weak Hit × 0.70    → §1.3
+7. Random roll    = × a random value between 0.95 and 1.05
+8. Final damage   = rounded, minimum 1
+9. Debuffs        = if not a Weak Hit: ACC vs. RES check for each debuff          → §5 [TBD]
+```
+
+### 2.2 The parts explained
+
+| Part | Meaning |
+|---|---|
+| **Stat** | The stat the skill scales off. **ATK unless the skill says otherwise** *(decided, #79)*. A skill may scale off HP or DEF instead; which skills do is **[TBD]** (open question #52). |
+| **Skill multiplier** | Set per skill, for example 4.0× ATK. Values come with the skill designs. |
+| **Skill upgrade bonus** | Extra damage from upgrading the skill (the "book" multiplier). **[TBD]** with the skill upgrade system; **0 in v0.0.1** (no upgrades). |
+| **Damage bonuses** | Effects that raise damage directly, for example a passive giving +20% damage. Values **[TBD]** with the skills. |
+| **Decrease DEF** | A **debuff** that lowers the target's DEF before the calculation. Its value goes on the buff and debuff list (§5). |
+| **Ignore DEF** | The attacker's stat: ignores a percentage of the DEF that's left after Decrease DEF. 100% ignores all of it *(decided, #79)*. |
+| **Defense curve** | Defense can **never block more than 85%** of the damage. Low DEF protects less; beyond about 4,000 DEF, extra DEF adds very little. |
+| **Random roll** | Small variation so the same hit doesn't always show the same number. Automated tests use a fixed value. |
+
+Tuning numbers in the settings asset: **0.15** (minimum damage left), **0.85**, **1500** (how fast DEF takes effect), **0.95–1.05** (random range).
+
+### 2.3 Defense: how much damage gets through
+
+| Effective DEF | Damage left |
+|---|---|
+| 0 | 100% |
+| 500 | 75.9% |
+| 1,000 | 58.6% |
+| 2,000 | 37.4% |
+| 3,000 | 26.5% |
+| 4,000 | 20.9% |
+| 5,000 | 18.0% |
+| very high | never below 15% |
+
+*(decided, #115)* The champion screen shows DEF as a damage reduction percentage too (for example "DEF 1,000 → −41% damage"), because the curve isn't easy to read from the DEF number alone.
+
+### 2.4 Worked example
+A champion with **5,000 ATK** uses a **4.0× ATK** skill on an enemy with **4,000 DEF**, under **60% Decrease DEF**, with **50% Ignore DEF**:
+1. Effective DEF = 4,000 × 0.40 × 0.50 = **800**
+2. Base damage = 5,000 × 4.0 = **20,000**
+3. Defense = 0.15 + 0.85 × e^(−800/1500) = **0.649** → 12,973
+4. Neutral affinity → 12,973
+5. Not critical. (A critical hit with 200% C. DMG would give × 3 → 38,918.)
+6. Neutral, so no Strong or Weak roll
+7. Random roll, for example × 1.02 → **13,232**
+8. Final damage: **13,232**
+
+### 2.5 Names used in this game
+Other games use different names for similar results. This document always uses: **disadvantage penalty** (× 0.80, every attack against a stronger affinity), **Strong Hit** (× 1.30) and **Weak Hit** (× 0.70).
 
 ## 3. Critical Hits
-**[TBD]**: base critical rate and critical damage values.
+Base values *(decided, #109)*: **C. RATE 15%** and **C. DMG 50%** for every champion; gear raises them. A critical hit deals × (1 + C. DMG), so base damage × 1.5. Full base stats: [GAME_SYSTEMS.md](GAME_SYSTEMS.md) §1.7.
 
-## 4. Turn Meter
-**[TBD]**: how Speed fills the meter, and which effects change it.
+## 4. Turn Meter *(decided, 2026-12-13, #110)*
 
-## 5. Buffs and Debuffs
-**[TBD]**: the list, durations, and how Accuracy and Resistance decide whether a debuff lands.
+### 4.1 How it fills
+- Every champion (and enemy) has a **turn meter** from **0% to 100%**. It fills according to their **effective Speed**.
+- **Effective SPD** = base SPD + gear + Increase / Decrease Speed buffs and debuffs (§5).
+- The battle runs in **ticks**. Each tick, every combatant gains **SPD × 0.07** turn meter points. The **0.07** lives in the settings asset.
+- A combatant is **ready** at **100% or more**.
+
+| SPD | Gained per tick | Ticks to reach 100 (first turn) |
+|---|---|---|
+| 100 | 7 | 15 |
+| 150 | 10.5 | 10 |
+| 200 | 14 | 8 |
+| 250 | 17.5 | 6 |
+| 300 | 21 | 5 |
+
+In simple terms, **time to a turn = 100 / SPD**: 200 SPD → 0.50, 100 SPD → 1.00, 250 SPD → 0.40, 150 SPD → 0.67 (simulation units, not seconds).
+
+### 4.2 After acting: the extra is kept
+After acting, a champion's turn meter goes **down by 100, not to 0**. A champion at 112% acts and keeps 12%. Because of this, over a battle **200 SPD gets exactly twice as many turns as 100 SPD** (#79), even though ticks are counted in whole steps.
+
+### 4.3 Who acts first
+When one or more combatants are ready, **time stops** and they act **one at a time** in this order:
+1. **Highest current turn meter** first
+2. If equal: **highest SPD**
+3. If still equal: **the player's team before enemies**
+4. If still equal: **slot order** (1 → 4)
+
+Then the ticks continue. These rules make every battle repeatable, which the battle simulator needs.
+
+*Example:* A (250 SPD, 112%), B (300 SPD, 105%) and C (200 SPD, 100%) are all ready. **A acts first**, because it has the most turn meter, even though B is faster. Then B, then C.
+
+### 4.4 Battle start
+Everyone starts at **0%**, with no random start values. The fastest combatant acts first; ties follow §4.3.
+
+### 4.5 Effects that change the turn meter
+| Effect | What it does | Version |
+|---|---|---|
+| **Increase Turn Meter** | Fills a target's turn meter by a set amount (for example +15%) | **v0.0.1** |
+| **Decrease Turn Meter** | Lowers an enemy's turn meter by a set amount (for example −15%); never below 0% | **v0.0.1** |
+| **Turn Meter steal** | Removes turn meter from an enemy and gives it to the user | Future |
+| **Extra Turn** | Another action right away, without filling the meter again | Future |
+| **Instant Turn** | Acts immediately, as the skill describes | Future |
+
+The exact amounts are set per skill, with the champion designs. Whether Decrease Turn Meter is resisted with RES is decided with the buff and debuff list (§5).
+
+## 5. Buffs and Debuffs *(decided, 2026-12-13, #111)*
+
+### 5.1 General rules
+1. **Duration is counted in turns.** An effect lasts 1, 2, 3 or more turns, set by the skill. It goes down by 1 at the **end of the holder's own turn**, and disappears at 0. Some effects are permanent or have special duration rules.
+2. **Strength is a setting, not a separate mechanic.** Many effects come in two strengths (for example Increase ATK 25% or 50%). The data stores the effect once, with its strength as a parameter.
+3. **No stacking:** applying the same effect again only **refreshes** it to the longer duration. **Poison is the exception:** up to **10 stacks**.
+4. **Opposite effects both apply:** Increase SPD +15% and Decrease SPD −15% cancel out.
+   - **Percentage effects apply to the base stat only, not to gear** *(decided, #112)*: Increase ATK +25% on 1,300 base ATK adds +325, whatever the weapon.
+5. **Limit:** at most **10 buffs and 10 debuffs** on one combatant.
+6. **Stun** skips the holder's turn: the turn meter still drops by 100 and durations still go down.
+7. **Decrease Turn Meter** counts as a debuff effect, so it can be resisted.
+8. **Effects interact** (§5.5). Each interaction is written down and tested.
+
+### 5.2 Does a debuff land?
+Checked in this order:
+1. **Weak Hit?** A Weak Hit cancels all of that attack's debuffs (§1.3).
+2. **The skill's placement chance**, for example "75% chance to place Decrease DEF".
+3. **Immunity or blocking effects**, for example Block Debuffs.
+4. **Resist roll: resist chance = target's RES − attacker's ACC, in percent, from 0% to 85%.**
+5. **Apply** the debuff.
+
+**Guaranteed effects** skip step 4: some skills say their effect can't be resisted.
+
+| Attacker ACC | Target RES | Chance the target resists |
+|---|---|---|
+| 0 | 30 (base) | 30% |
+| 50 | 30 | 0% |
+| 0 | 150 | 85% (never more) |
+
+The **85%** cap lives in the settings asset.
+
+### 5.3 The v0.0.1 set
+
+| Buffs | Debuffs |
+|---|---|
+| Increase ATK (25% / 50%) | Decrease DEF (30% / 60%) |
+| Increase DEF (30% / 60%) | Decrease SPD (15% / 30%) |
+| Increase SPD (15% / 30%) | Poison (2.5% / 5% of max HP at the start of the holder's turn; ignores DEF; up to 10 stacks) |
+| Continuous Heal (7.5% / 15% of max HP at the start of the holder's turn) | Stun |
+| | Heal Reduction (50% / 100%; 100% means no healing at all) |
+
+Plus the turn meter effects **Increase Turn Meter** and **Decrease Turn Meter** (§4.5).
+
+⚠️ **Poison against bosses:** Poison deals a percentage of max HP, so it's very strong against bosses with huge HP. The boss design must handle this (for example a lower percentage against bosses). **[TBD]** with the enemy designs.
+
+### 5.4 Long-term library
+The full list of effects the game can draw from. Only the **v0.0.1** rows are built first. "Needs a system first" means the effect depends on a system that doesn't exist yet (Evade and targeting rules, revival, masteries).
+
+**Buffs: stat increases**
+
+| Buff | Effect | Version |
+|---|---|---|
+| Increase ATK | +25% or +50% ATK | **v0.0.1** |
+| Increase DEF | +30% or +60% DEF | **v0.0.1** |
+| Increase SPD | +15% or +30% SPD | **v0.0.1** |
+| Increase C. RATE | +15% or +30% Critical Rate | Later |
+| Increase C. DMG | +15% or +30% Critical Damage | Later |
+| Increase ACC | +25% or +50% Accuracy | Later |
+| Increase RES | +25% or +50% Resistance | Later |
+
+**Buffs: defensive**
+
+| Buff | Effect | Version |
+|---|---|---|
+| Strengthen | Reduces incoming damage by 15% or 25% | Later |
+| Shield | Absorbs incoming damage before HP | Later |
+| Block Damage | Prevents damage | Later |
+| Unkillable | Prevents HP dropping below 1 | Later |
+| Ally Protection | Transfers some direct damage to the protector | Later |
+| Reflect Damage | Reflects 15% or 30% of incoming damage | Later |
+| Stone Skin | Provides protection, additional HP and debuff immunity | Later |
+| Bone Armor | Blocks damage from individual hits | Later |
+| Life Barrier | Provides additional HP beyond maximum HP | Later |
+| Magma Shield | Absorbs damage and reflects equivalent damage to attackers | Later |
+
+**Buffs: healing and survival**
+
+| Buff | Effect | Version |
+|---|---|---|
+| Continuous Heal | Restores 7.5% or 15% MAX HP at the start of the turn | **v0.0.1** |
+| Revive On Death | Automatically revives the champion upon death | Later, needs a system first (revival) |
+| Veil | Makes the champion harder to target and reduces AoE damage | Later, needs a system first (targeting) |
+| Perfect Veil | Stronger Veil with 15% AoE damage reduction | Later, needs a system first (targeting) |
+
+**Buffs: other**
+
+| Buff | Effect | Version |
+|---|---|---|
+| Counterattack | Attacks back when attacked | Later |
+| Increase Turn Meter | Immediately fills Turn Meter | **v0.0.1** |
+| Block Debuffs | Prevents most incoming debuffs | Later |
+| Taunt | Forces enemies to target the champion | Later |
+| Fervor | +10% damage dealt and 10% less damage received | Later |
+| Keen Sight | Ignores enemy Evade and redirection effects | Later, needs a system first (Evade) |
+| Shatter | Increases Ignore DEF by 7.5% or 15% | Later |
+| Lightning Orb | Protects other buffs and can trigger bonus damage | Later |
+| Immutable | Blocks attempts to increase skill cooldowns | Later |
+
+**Debuffs: stat reductions**
+
+| Debuff | Effect | Version |
+|---|---|---|
+| Decrease ATK | −25% or −50% ATK | Later |
+| Decrease DEF | −30% or −60% DEF | **v0.0.1** |
+| Decrease SPD | −15% or −30% SPD | **v0.0.1** |
+| Decrease ACC | −25% or −50% Accuracy | Later |
+| Decrease C. RATE | −15% or −30% Critical Rate | Later |
+| Decrease C. DMG | −15% or −25% Critical Damage | Later |
+| Decrease RES | −25% or −50% Resistance | Later |
+| Weaken | Increases damage received by 15% or 25% | Later |
+| Enfeeble | Causes attacks to land only weak hits, unless overridden by a skill. **[TBD]:** clashes with our Weak Hit, which cancels debuffs (open question #64) | Later |
+
+**Debuffs: damage over time**
+
+| Debuff | Effect | Version |
+|---|---|---|
+| Poison | Deals 2.5% or 5% of target MAX HP at start of turn | **v0.0.1** |
+| HP Burn | Deals 3% of each affected champion's MAX HP at start of turn | Later |
+| Bomb | Explodes when its countdown expires, dealing damage that ignores DEF | Later |
+| Poison Sensitivity | Increases Poison damage by 25% or 50% | Later |
+| Necrosis | Deals 5% MAX HP damage per stack at start of turn | Later |
+| Smite | Triggers a meteorite when the affected champion uses an active skill | Later |
+| Hex | Causes additional damage when allies receive direct attacks | Later |
+| Berserk | Increases damage dealt and received by 50% | Later |
+
+**Debuffs: control**
+
+| Debuff | Effect | Version |
+|---|---|---|
+| Stun | Prevents the champion from acting | **v0.0.1** |
+| Freeze | Prevents action and reduces incoming damage by 25% | Later |
+| Sleep | Prevents action; active damage can wake the champion | Later |
+| Provoke | Forces the champion to attack the provoking enemy using their default skill | Later |
+| Fear | 50% chance of losing the attempted turn | Later |
+| True Fear | 50% chance of losing the attempted turn and placing the attempted skill on cooldown | Later |
+| Petrification | Removes buffs and prevents the next turn | Later |
+| Sheep | Replaces normal skills with the Sheep skill | Later |
+| Duel | Restricts the target's attacks against the producer to its default skill | Later |
+| Fatigue | Causes Sleep after using an active skill | Later |
+
+**Debuffs: skill restrictions**
+
+| Debuff | Effect | Version |
+|---|---|---|
+| Block Active Skills | Prevents use of active skills other than the default skill | Later |
+| Block Passive Skills | Prevents passive skills from activating, except unblockable ones | Later |
+| Block Buffs | Prevents buffs from being applied | Later |
+| Block Revive | Prevents revival | Later, needs a system first (revival) |
+| Seal | Blocks effects from gear sets and masteries, with specified exceptions | Later, needs a system first (masteries) |
+| Nullify | Prevents a range of skill activations, instant effects and other combat mechanics | Later |
+| Obscure | Prevents active skills from successfully damaging or applying effects to enemies | Later |
+
+**Debuffs: healing and turn meter**
+
+| Debuff | Effect | Version |
+|---|---|---|
+| Heal Reduction | Reduces healing received by 50% or 100% | **v0.0.1** |
+| Decrease Turn Meter | Immediately removes Turn Meter | **v0.0.1** |
+| Ensnare | Reduces incoming Turn Meter increases by 50% or 100% | Later |
+| Entangle | Removes buffs, prevents allied positive effects and stops passive Turn Meter gain | Later |
+| Siphon | Steals 5% increments of the target's stats, up to 50% | Later |
+
+**Debuffs: special damage**
+
+| Debuff | Effect | Version |
+|---|---|---|
+| Leech | Allies attacking the target recover 18% of damage inflicted | Later |
+| Pain Link | Shares damage received by the producer with the affected champion | Later |
+| Deathbrand | Applies Block Revive when the target dies | Later, needs a system first (revival) |
+
+**Left out on purpose:** RAID's boss-specific effects (Ironbrand, Dazed, Decapitated, Digesting, Mark of the Hydra, Hunter's Gaze) and Master Seal (needs a Blessings system this game doesn't have). Our bosses get their own mechanics in the enemy designs.
+
+**Overlaps to settle when these are reached:** Shield / Life Barrier, Block Damage / Bone Armor, Reflect Damage / Magma Shield. Keep one of each pair unless the second adds something different.
+
+### 5.5 Interactions
+
+| Interaction | Result |
+|---|---|
+| Block Debuffs + Stun | Stun is prevented |
+| Block Buffs + Increase ATK | Increase ATK is prevented |
+| Shield + Poison | Poison damage hits Shield first |
+| Unkillable + Bomb | Bomb damage cannot kill the champion while Unkillable applies |
+| Poison Sensitivity + Poison | Poison damage increases |
+| Leech + Attack | Attacking champion recovers HP |
+| Stone Skin + Decrease DEF | Decrease DEF is prevented |
+| Sleep + Direct attack | Sleep is removed by active damage, subject to placement-turn exception |
+
+New interactions are added here as effects are built.
+
+---
+
+## 6. Cooldowns *(decided, 2026-12-13, #122)*
+
+A cooldown is how many of a champion's **own turns** must pass before a skill can be used again.
+
+1. **Using a skill sets its cooldown** (for example 3).
+2. **Cooldowns go down by 1 at the start of the champion's own turn.** Other combatants' turns don't count.
+3. **At 0 the skill is ready**, and can be used on that same turn.
+4. So a **3-turn cooldown means the skill can be used every 3rd turn**: used on turn 1, ready again on turn 4.
+
+| Event | Cooldown |
+|---|---|
+| Skill used | 3 |
+| Champion's next turn | 2 |
+| Following turn | 1 |
+| Third turn after | 0: ready, can be used now |
+
+- **All skills are ready at the start of a battle.** Between waves, cooldowns carry over *(decided for v0.0.1)*.
+- **Paused under Stun, Freeze and Sleep:** cooldowns don't go down during a lost turn. Buff and debuff durations still go down normally (§5.1).
+- **Later effects:** Block Active Skills (cooldowns still go down normally), Counterattack (not a turn, so cooldowns don't go down), Extra Turn (a full turn, so cooldowns go down).
+
+## 7. Targeting *(decided, 2026-12-13, #122)*
+
+| Target type | What it means |
+|---|---|
+| **Single enemy** | One living enemy, chosen by the player (or the AI) |
+| **All enemies** | Every living enemy |
+| **Single ally** | One living teammate, chosen by the player; **can be the user**, unless the skill says otherwise |
+| **All allies** | Every living teammate |
+| **Self** | Only the user |
+| **Random enemy** | One living enemy, picked by the game |
+| **Random ally** | One living teammate, picked by the game |
+
+- **Defeated combatants can't be targeted** by attacks, heals or buffs. **Revive skills** are the exception, and they come later (revival needs a system first, §5.4). **v0.0.1 has no revive skills.**
+- **Crowd control isn't defeat:** a stunned, frozen or sleeping combatant is alive and can be hit by single-target and area attacks.
+- **Random picks** use the battle's repeatable random source.
+- **Later:** Taunt and Provoke override normal targeting.
+
+## 8. Enemy AI *(decided, 2026-12-13, #122)*
+
+Each enemy (and the boss) has its **own ordered list of rules**, set in its data. On its turn, the AI goes down the list and uses **the first skill that is ready and whose condition is true**. If none fits, it uses its **basic attack**. A skill on cooldown is never chosen.
+
+| Condition | Target choice |
+|---|---|
+| Always | Lowest HP enemy |
+| An ally's HP is below X% | Highest HP enemy |
+| 2 or more enemies alive (for area attacks) | Random enemy |
+| A buff isn't active on itself / its allies | Lowest HP ally |
+| *(later)* An ally is defeated (for revives) | Self |
+
+*Example, a healer enemy:* 1) heal if an ally is below 50% HP → lowest HP ally; 2) buff if Increase DEF isn't active → all allies; 3) basic attack → lowest HP enemy.
+
+- New conditions or target choices are added only when an enemy design needs them.
+- Each enemy's exact rules come with the enemy designs (phase 4).
+- **Later (v0.0.3):** the player can set **skill priorities for their own champions in auto-battle** (prefer one skill, never use another), using the same rule system. Priorities never override availability: a skill must still be ready.

@@ -28,11 +28,11 @@ Prove the core works: a team of 4 heroes fights through a dungeon in turn-based 
 |---|---|
 | **Playable heroes** | 4, one per role: Attack, Defense, Support, HP/Healer |
 | **Abilities** | 4 per hero: 1 basic attack, 2 active skills with cooldowns, 1 passive |
-| **Hero stats** | Fixed: no leveling |
+| **Hero stats** | Fixed at **level 60, 1★**, no leveling *(decided, #112)* |
 | **Enemy types** | 3: a basic melee enemy, a ranged or magic enemy, and a tougher elite |
 | **Boss** | 1, with its own abilities. It's the dungeon's final fight. |
 | **Combat** | Turn-based: Speed and turn meter, targeting, damage, cooldowns, a few buffs and debuffs, win and lose conditions |
-| **Equipment** | Basic: 3 slots (weapon, armor, accessory) with fixed stats. All equipment is available from the start. No random substats or sets. |
+| **Equipment** | Basic: 3 slots (weapon, armor, accessory) with fixed stats. **12 items, 4 per slot** ([Systems](GAME_SYSTEMS.md) §5.1). All equipment is available from the start. No random substats or sets. |
 | **Dungeon** | 1: 3 waves of enemies, then the boss. HP and cooldowns carry over between waves. |
 | **Saving** | None: every run starts fresh |
 
@@ -53,9 +53,11 @@ Leveling, equipment drops, saving, affinities, summoning, shards, story and camp
 *These are also the 🔴 items in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).*
 - [ ] The 4 heroes: names, looks and the design of all 16 abilities
 - [ ] The 3 enemy types and the boss: stats and abilities
-- [ ] The list of buffs and debuffs in v0.0.1
-- [ ] The damage formula and base stats
-- [ ] The equipment items: how many, and their stats
+- [x] The list of buffs and debuffs in v0.0.1 *(decided, #111)*
+- [x] The damage formula *(decided, #108)*
+- [x] Base stats *(decided, #109)*
+- [x] The equipment items *(decided, #112)*
+- [x] The turn meter rules *(decided, #110)*
 
 ---
 
@@ -66,7 +68,7 @@ Leveling, equipment drops, saving, affinities, summoning, shards, story and camp
 | Version | Main goal | Possible content |
 |---|---|---|
 | **v0.0.2** | Progression | Hero leveling, equipment drops from the dungeon, saving and loading |
-| **v0.0.3** | Combat depth | Affinities, more buffs and debuffs, gear sets and substats, **auto-battle** *(decided)* |
+| **v0.0.3** | Combat depth | Affinities, more buffs and debuffs, gear sets and substats, **auto-battle** *(decided)*, with player skill priorities *(decided, #122)* |
 | **v0.0.4** | Collecting | Summoning with the pity counter, duplicates, shards, a larger roster, choosing a team |
 | **v0.1.0** | Story begins | The first campaign chapter, story recruits, the first faction |
 | … | *(more versions, planned later)* | |
@@ -87,4 +89,4 @@ Leveling, equipment drops, saving, affinities, summoning, shards, story and camp
 - **Faction quests** *(Game Director's idea, saved for later)*
 - **Faction challenges** *(Game Director's idea, saved for later)*
 - **Achievements** *(Game Director's idea, saved for later)*
-- **A samurai / Asian mythology faction** *(Game Director's idea, for the future)*: there's a reference image in `References/Art/General/`
+- **A samurai / Asian mythology faction** *(Game Director's idea, for the future)*

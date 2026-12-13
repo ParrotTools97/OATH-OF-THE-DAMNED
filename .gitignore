@@ -29,21 +29,21 @@ $RECYCLE.BIN/
 *.code-workspace
 
 # ---------------------------------------------------------------
-# Unity (for the project, once it's created; works in any subfolder)
+# Unity project in Game/ (decision #125)
 # Unity rebuilds all of these automatically.
 # ---------------------------------------------------------------
-[Ll]ibrary/
-[Tt]emp/
-[Oo]bj/
-[Bb]uild/
-[Bb]uilds/
-[Ll]ogs/
-[Uu]ser[Ss]ettings/
-[Mm]emoryCaptures/
-[Rr]ecordings/
+/Game/[Ll]ibrary/
+/Game/[Tt]emp/
+/Game/[Oo]bj/
+/Game/[Bb]uild/
+/Game/[Bb]uilds/
+/Game/[Ll]ogs/
+/Game/[Uu]ser[Ss]ettings/
+/Game/[Mm]emoryCaptures/
+/Game/[Rr]ecordings/
 
 # Unity Asset Store tools
-/[Aa]ssets/AssetStoreTools*
+/Game/[Aa]ssets/AssetStoreTools*
 
 # Auto-generated IDE and project files
 .vs/
