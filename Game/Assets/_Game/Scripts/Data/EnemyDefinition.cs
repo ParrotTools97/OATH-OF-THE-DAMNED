@@ -1,0 +1,26 @@
+using System;
+using UnityEngine;
+
+namespace Oath.Data
+{
+    public enum RuleCondition { Always, AllyBelowHP, MultipleEnemiesAlive, MissingSelfBuff, MissingAllyBuff }
+    public enum TargetPriority { SkillTarget, LowestHPEnemy, HighestHPEnemy, RandomEnemy, LowestHPAlly, Self }
+
+    [Serializable]
+    public struct EnemyRule
+    {
+        public RuleCondition Condition;
+        [Range(0, 100)] public int HPThresholdPercent;
+        public EffectDefinition RequiredBuff;
+        public SkillDefinition Skill;
+        public TargetPriority Priority;
+    }
+
+    [CreateAssetMenu(menuName = "Oath/Enemy", fileName = "ENEMY_New")]
+    public sealed class EnemyDefinition : ChampionDefinition
+    {
+        public bool IsBoss;
+        [Tooltip("First matching available skill wins. The basic attack is the fallback.")]
+        public EnemyRule[] Rules = Array.Empty<EnemyRule>();
+    }
+}

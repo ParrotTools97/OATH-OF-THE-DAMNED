@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 174e74ed3979415439dd5fb2e09b1297, type: 3}
+  m_Name: CHAMP_TestSupport
+  m_EditorClassIdentifier: Oath.Data::Oath.Data.ChampionDefinition
+  Id: champion_test_support
+  DisplayName: Test Support
+  Role: 3
+  FactionId: 
+  Affinity: 0
+  Level60HP: 16000
+  Level60Attack: 950
+  Level60Defense: 1050
+  Speed: 105
+  ModelPrefab: {fileID: 0}
+  Portrait: {fileID: 0}
+  Basic: {fileID: 11400000, guid: cd8078d5a55e3b9458a63432cd278380, type: 2}
+  Active1: {fileID: 11400000, guid: 9a7b6c0533f16f9498f41c0c4a84069b, type: 2}
+  Active2: {fileID: 11400000, guid: 55f348480d5adcf4e903b74326391db8, type: 2}
+  Passive: {fileID: 11400000, guid: bd3e47eb91e57ea4fa432ed78c95bcbe, type: 2}

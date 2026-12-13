@@ -6,7 +6,7 @@ namespace Oath.Data
     public enum Affinity { Unassigned, Arcane, Primal, Might, Void }
 
     [CreateAssetMenu(menuName = "Oath/Champion", fileName = "CHAMP_New")]
-    public sealed class ChampionDefinition : ScriptableObject
+    public class ChampionDefinition : ScriptableObject
     {
         [Header("Identity")]
         public string Id;
@@ -20,6 +20,10 @@ namespace Oath.Data
         [Min(1)] public int Level60Attack;
         [Min(1)] public int Level60Defense;
         [Min(1)] public int Speed;
+
+        [Header("Presentation (optional)")]
+        public GameObject ModelPrefab;
+        public Sprite Portrait;
 
         [Header("Skills")]
         public SkillDefinition Basic;

@@ -7,9 +7,9 @@
 ---
 
 ## Phase
-**Stage A implementation.** Step 1 is in Git. Step 2 is in progress. Test Attacker and the four linked skill placeholders are in Game/Assets/_Game/Data. Both EditMode tests passed in an isolated Unity 6000.7.0f1 copy. The open scene was left untouched.
+**Stage A implementation.** Steps 1 and 2 complete. All eight data types are defined. Balance Settings links to the seven-point Level Curve. Test Attacker, Defender, HP and Support each have four placeholder skills in Game/Assets/_Game/Data. All 10 EditMode tests passed in an isolated Unity 6000.7.0f1 copy.
 
-**Next:** continue step 2 with Balance Settings, Level Curve and the remaining data definitions before step 3 (Stat Calculator). No combat behavior, real heroes or art yet. Current target: **v0.0.1** (see [VERSION_PLAN.md](VERSION_PLAN.md)).
+**Next:** step 3 (Stat Calculator). Normalize HP, ATK and DEF against level 60 (#130), interpolate between level points, add flat equipment bonuses and test the results. Skill behavior, real heroes and art remain outside this step. Current target: **v0.0.1** (see [VERSION_PLAN.md](VERSION_PLAN.md)).
 
 ## Mode 4 lock (from `CLAUDE.md` §10)
 - [ ] Art references collected and an asset pack shortlist chosen *(set aside until phase 5, #107)*
