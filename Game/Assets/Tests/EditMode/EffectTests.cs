@@ -230,23 +230,69 @@ namespace Oath.Tests
             Assert.That(resolver.Apply(source, target, Timed("DecreaseDefense_30")), Is.EqualTo(Full));
             Assert.That(resolver.Apply(source, target, Timed("IncreaseAttack_50")), Is.EqualTo(Applied));
         }
+
         [Test]
-        public void MixedStrengthRequiresRuleWithoutMutatingExistingEffect()
+        public void WeakerBuffCannotExtendOrReplaceStrongerBuff()
         {
-            resolver.Apply(source, target, Timed("IncreaseAttack_25"));
-            Assert.That(resolver.Apply(source, target, Timed("IncreaseAttack_50", 3)), Is.EqualTo(NeedsStrengthRule));
+            var other = Fighter(BattleTeam.Player, 2);
+            resolver.Apply(source, target, Timed("IncreaseAttack_50"));
+            Assert.That(resolver.Apply(other, target, Timed("IncreaseAttack_25", 3)), Is.EqualTo(WeakerRejected));
             Assert.That(target.Active.Count, Is.EqualTo(1));
+            Assert.That(target.Active[0].Source, Is.SameAs(source));
             Assert.That(target.Active[0].TurnsLeft, Is.EqualTo(1));
-            Assert.That(target.Effective(Stat.Attack), Is.EqualTo(1625));
+            Assert.That(target.Effective(Stat.Attack), Is.EqualTo(1950));
+            target.EndTurn();
+            Assert.That(target.Active, Is.Empty);
         }
 
         [Test]
-        public void MixedPoisonCapacityRequiresRuleWithoutDroppingExistingStacks()
+        public void StrongerDebuffReplacesInPlaceAndUsesItsOwnDuration()
+        {
+            settings.MaxDebuffs = 1;
+            var other = Fighter(BattleTeam.Player, 2);
+            resolver.Apply(source, target, Timed("DecreaseSpeed_15", 3));
+            Assert.That(resolver.Apply(other, target, Timed("DecreaseSpeed_30")), Is.EqualTo(Replaced));
+            Assert.That(target.Active.Count, Is.EqualTo(1));
+            Assert.That(target.Active[0].Source, Is.SameAs(other));
+            Assert.That(target.Meter.Speed, Is.EqualTo(70));
+            Assert.That(resolver.Apply(source, target, Timed("DecreaseSpeed_15", 3)), Is.EqualTo(WeakerRejected));
+            target.EndTurn();
+            Assert.That(target.Meter.Speed, Is.EqualTo(100));
+        }
+
+        [Test]
+        public void SevenPoisonsAndThreeOtherDebuffsFillTenSlotsUntilOneExpires()
+        {
+            for (int i = 0; i < 7; i++)
+                Assert.That(resolver.Apply(source, target, Timed("Poison_5", i == 0 ? 1 : 2)), Is.EqualTo(Applied));
+            foreach (var name in new[] { "DecreaseDefense_30", "DecreaseSpeed_15", "HealReduction_50" })
+                Assert.That(resolver.Apply(source, target, Timed(name, 2)), Is.EqualTo(Applied));
+            Assert.That(resolver.Apply(source, target, Timed("Poison_2p5")), Is.EqualTo(Full));
+            Assert.That(resolver.Apply(source, target, Timed("Stun")), Is.EqualTo(Full));
+            Assert.That(resolver.Apply(source, target, Timed("DecreaseDefense_30", 3)), Is.EqualTo(Refreshed));
+            Assert.That(target.Active.Count, Is.EqualTo(10));
+            target.EndTurn();
+            Assert.That(target.Active.Count, Is.EqualTo(9));
+            Assert.That(resolver.Apply(source, target, Timed("Stun")), Is.EqualTo(Applied));
+            Assert.That(target.StartTurn(14000).PoisonDamage, Is.EqualTo(4200));
+        }
+
+        [Test]
+        public void PoisonCapDoesNotConsumeUnusedDebuffSlots()
+        {
+            settings.MaxPoisonStacks = 1;
+            resolver.Apply(source, target, Timed("Poison_2p5"));
+            Assert.That(resolver.Apply(source, target, Timed("Poison_5")), Is.EqualTo(Full));
+            Assert.That(resolver.Apply(source, target, Timed("Stun")), Is.EqualTo(Applied));
+        }
+
+        [Test]
+        public void PoisonStacksBlockOtherDebuffsAtCapacity()
         {
             settings.MaxDebuffs = 2;
             resolver.Apply(source, target, Timed("Poison_5"));
             resolver.Apply(source, target, Timed("Poison_5"));
-            Assert.That(resolver.Apply(source, target, Timed("Stun")), Is.EqualTo(NeedsPoisonSlotRule));
+            Assert.That(resolver.Apply(source, target, Timed("Stun")), Is.EqualTo(Full));
             Assert.That(target.Active.Count, Is.EqualTo(2));
             Assert.That(target.Stunned, Is.False);
         }

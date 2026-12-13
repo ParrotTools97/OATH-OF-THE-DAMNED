@@ -287,7 +287,8 @@ The exact amounts are set per skill, with the champion designs. Whether Decrease
 ### 5.1 General rules
 1. **Duration is counted in turns.** An effect lasts 1, 2, 3 or more turns, set by the skill. It goes down by 1 at the **end of the holder's own turn**, and disappears at 0. Some effects are permanent or have special duration rules.
 2. **Strength is a setting, not a separate mechanic.** Many effects come in two strengths (for example Increase ATK 25% or 50%). The data stores the effect once, with its strength as a parameter.
-3. **No stacking:** applying the same effect again only **refreshes** it to the longer duration. **Poison is the exception:** up to **10 stacks**.
+3. **Non-stacking effects** *(decided, #131)*. Equal strength keeps the longer duration. A weaker application is rejected and cannot extend the current effect. A stronger application replaces the current effect in its slot, using the new source and duration, even when shorter.
+   - **Poison** *(decided, #132)* stacks up to 10 times. Each stack uses one debuff slot and keeps its own source, strength and duration. Reject a new stack if either limit is full. Seven Poison stacks plus three other debuffs fill all ten slots.
 4. **Opposite effects both apply:** Increase SPD +15% and Decrease SPD −15% cancel out.
    - **Percentage effects apply to the level-adjusted base only, not to gear** *(decided, #112)*: Increase ATK +25% on 1,300 base ATK adds +325, whatever the weapon.
 5. **Limit:** at most **10 buffs and 10 debuffs** on one combatant.

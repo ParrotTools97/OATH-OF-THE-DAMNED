@@ -96,8 +96,17 @@ namespace Oath.Combat
             var existing = Find(data.Type);
             if (existing != null && data.Type != EffectType.Poison)
             {
-                if (existing.Definition.StrengthPercent != data.StrengthPercent)
-                    return EffectResult.NeedsStrengthRule;
+                if (data.StrengthPercent < existing.Definition.StrengthPercent)
+                    return EffectResult.WeakerRejected;
+                if (data.StrengthPercent > existing.Definition.StrengthPercent)
+                {
+                    // Replacement uses the incoming source and duration, even at capacity.
+                    existing.Definition = data;
+                    existing.Source = source;
+                    existing.TurnsLeft = turns;
+                    SyncSpeed();
+                    return EffectResult.Replaced;
+                }
                 existing.TurnsLeft = Math.Max(existing.TurnsLeft, turns);
                 SyncSpeed();
                 return EffectResult.Refreshed;
@@ -113,14 +122,9 @@ namespace Oath.Combat
                 return EffectResult.Full;
             if (data.Kind == EffectKind.Buff && count >= settings.MaxBuffs)
                 return EffectResult.Full;
+            // Each Poison instance counts toward both the Poison cap and the debuff cap.
             if (data.Kind == EffectKind.Debuff && count >= settings.MaxDebuffs)
-            {
-                // Both possible slot rules agree unless counting Poison as one would make room.
-                int distinctSlots = count - Math.Max(0, poisons - 1);
-                if (distinctSlots < settings.MaxDebuffs || (data.Type == EffectType.Poison && poisons > 0))
-                    return EffectResult.NeedsPoisonSlotRule;
                 return EffectResult.Full;
-            }
             active.Add(new ActiveEffect(source, data, turns));
             SyncSpeed();
             return EffectResult.Applied;

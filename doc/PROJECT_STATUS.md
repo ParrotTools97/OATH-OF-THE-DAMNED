@@ -7,11 +7,11 @@
 ---
 
 ## Phase
-**Stage A implementation.** Steps 1–5 complete. Step 6 implemented for approved rules, with two pending decisions (#68–69 in Open Questions). Four test champions each have four placeholder skills. Step 3 (90076cd) separates level-adjusted stats from gear. Step 4 resolves a single direct hit from those snapshots and the battle's random source. Step 5 handles readiness, overflow and turn order. Step 6 adds 17 timed effect variants, instant meter changes, landing checks and holder turn processing. All 89 Unity EditMode cases passed in an isolated 6000.7.0f1 copy.
+**Stage A implementation.** Steps 1–6 complete. Four test champions each have four placeholder skills. Step 3 separates level-adjusted stats from gear. Step 4 resolves direct hits. Step 5 handles readiness, overflow and turn order. Step 6 includes 17 timed effect variants, instant meter changes, landing checks, holder turn processing and the approved strength and Poison rules (#131–132). All 92 Unity EditMode cases passed in an isolated 6000.7.0f1 copy.
 
-**Implementation note:** exact halves currently round up for positive damage. Affinities stay disabled for v0.0.1. The caller supplies the matchup when testing affinity modifiers. Weak Hits block attached debuffs. Mixed-strength refresh and ambiguous Poison capacity return explicit unresolved results without changing the holder.
+**Implementation note:** exact halves currently round up for positive damage. Affinities stay disabled for v0.0.1. The caller supplies the matchup when testing affinity modifiers. Weak Hits block attached debuffs.
 
-**Next:** resolve #68–69 before connecting the Step 7 text battle loop. Current target: **v0.0.1** (see [VERSION_PLAN.md](VERSION_PLAN.md)).
+**Next:** Step 7, the text battle loop with test combatants. Current target: **v0.0.1** (see [VERSION_PLAN.md](VERSION_PLAN.md)).
 
 ## Mode 4 lock (from `CLAUDE.md` §10)
 - [ ] Art references collected and an asset pack shortlist chosen *(set aside until phase 5, #107)*

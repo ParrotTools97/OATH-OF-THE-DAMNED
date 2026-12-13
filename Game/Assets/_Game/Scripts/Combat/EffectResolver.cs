@@ -3,7 +3,7 @@ using Oath.Data;
 
 namespace Oath.Combat
 {
-    public enum EffectResult { Applied, Refreshed, WeakHit, Missed, Blocked, Resisted, Full, NeedsStrengthRule, NeedsPoisonSlotRule }
+    public enum EffectResult { Applied, Refreshed, WeakHit, Missed, Blocked, Resisted, Full, WeakerRejected, Replaced }
 
     /// <summary>One resolver per battle. Pass the same seeded random source used by damage.</summary>
     public sealed class EffectResolver
