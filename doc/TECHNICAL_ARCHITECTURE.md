@@ -34,7 +34,7 @@
 
 | Area | Choice | Why |
 |---|---|---|
-| **Unity version** | **Unity 6 LTS**, free Personal licence | Long-term support: stable and fixed for years. Current tutorials use it. |
+| **Unity version** | **Unity 6, version 6000.7.0f1** *(#127; replaces 6 LTS from #121)*, free Personal licence | The newest installed Unity 6. Commit to Git before any later upgrade; Unity versions can go up but not back down. |
 | **Rendering** | **URP** (Universal Render Pipeline) | Supported by most current asset packs; looks good and runs well. Asset packs must support URP (checked in phase 5). |
 | **UI system** | **uGUI** (Canvas) | The most tutorials, examples and asset pack support. |
 | **Input** | **Mouse first**, using Unity's **Input System** package | Keyboard shortcuts can be added later without changes. |

@@ -128,7 +128,7 @@ Full lore is in [STORY_BIBLE.md](STORY_BIBLE.md). The factions are in [FACTIONS.
 
 - **Engine:** Unity, programmed in C#
 - **Saving:** local save files (one JSON file, #121)
-- **Technical plan:** Unity 6 LTS, URP, uGUI; layers, systems and build order in [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md)
+- **Technical plan:** Unity 6 (6000.7.0f1), URP, uGUI; layers, systems and build order in [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md)
 - **Tools:** Git for version control and VS Code as the code editor *(decided)*. How to connect Claude Code to Unity and the rest of the technical setup are handled later, after the documentation and game concept are done.
 - **Content data:** champions, skills, gear and stages defined as Unity **ScriptableObjects** (data assets). New content is added by creating data, not by writing code.
 - **Why this fits a beginner:** turn-based combat needs no physics or real-time precision. Most of the work is clear logic (turn order, damage formulas, effects) and UI, which can be built and tested step by step.

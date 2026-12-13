@@ -198,7 +198,7 @@ Your goal is not to tell me what I want to hear. Your goal is to help me make th
 Until then, Claude doesn't write game code or import assets, even if asked casually. It points to what's still missing.
 
 **Stage A — open now** *(decided, 2026-12-13, #125)*: the **rules engine**, steps 1–7 of the build order in `doc/TECHNICAL_ARCHITECTURE.md` §12 (project setup, data types, stat calculator, damage, turn meter, effects, a full battle shown as text).
-- Unity **6000.3.18f1** (Unity 6), project in the **`Game/`** subfolder of this repository.
+- Unity **6000.7.0f1** (Unity 6.7) *(#127)*, project in the **`Game/`** subfolder of this repository.
 - Uses **4 test champions** (Test Attacker, Test Defender, Test HP, Test Support) built from the role reference values in `doc/GAME_SYSTEMS.md` §1.7, plus simple test enemies. They're **test data, not designed characters**, and are replaced by the real heroes and enemies.
 - No art, no asset imports.
 
