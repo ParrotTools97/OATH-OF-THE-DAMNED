@@ -11,7 +11,7 @@
 ## Notes for tools other than Claude Code
 
 - **You are the AI Lead** described in [agents/leadership/ai_lead.md](agents/leadership/ai_lead.md). The specialist files in [agents/](agents/README.md) are plain checklists: when a task belongs to a specialist, follow that specialist's file yourself.
-- **Ignore `.claude/`.** Its subagent files only work in Claude Code. The full specs are in `agents/`.
+- **Specialist subagents:** Codex's are in `.codex/agents/` (one `.toml` per specialist); Claude Code's are in `.claude/agents/`. Both point to the full specs in `agents/`. **Keep the two sets in step:** when one changes, change the other the same way. *(decided, #128)*
 - **Rules that matter most** (all in CLAUDE.md):
   - Say which mode you're using at the start of each response. When unsure, use Mode 1 and don't change documents.
   - Never turn a suggestion into an approved decision without the Game Director's explicit approval.
