@@ -4,6 +4,8 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 // Import only static scenery. No cameras, behaviours or gameplay from the source scene.
 public static class HydraLayout
@@ -94,6 +96,7 @@ public static class HydraLayout
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
             RenderSettings.ambientLight = new Color(.32f,.42f,.47f);
             AddDrift();
+            ConfigureLighting();
             if (!EditorSceneManager.SaveScene(scene, Destination)) throw new Exception("Preview save failed.");
         }
         finally
@@ -102,6 +105,67 @@ public static class HydraLayout
             EditorSceneManager.CloseScene(scene, true);
         }
         EditorSceneManager.OpenScene(Destination);
+    }
+
+    public static void ConfigureLighting()
+    {
+        var scene = SceneManager.GetActiveScene();
+        if (scene.path != Destination && scene.path != "")
+            throw new InvalidOperationException("Open the Hydra environment first.");
+        var roots = scene.GetRootGameObjects();
+        var camera = roots.Single(o => o.name == "Round 0 - framing").GetComponent<Camera>();
+        var key = roots.Single(o => o.name == "Cavern skylight").GetComponent<Light>();
+        // The distant shell must not block the entire arena.
+        roots.Single(o => o.name == "Flooded ruins").transform.Find("Cavern")
+            .GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
+        key.transform.rotation = Quaternion.Euler(32, 63, 0);
+        key.color = new Color(.86f, .94f, 1);
+        key.intensity = 1.58f;
+        key.shadows = LightShadows.Soft;
+        key.shadowStrength = .83f;
+        key.shadowBias = .045f;
+        key.shadowNormalBias = .24f;
+        RenderSettings.sun = key;
+        RenderSettings.ambientLight = new Color(.23f,.32f,.39f);
+        var data = camera.GetUniversalAdditionalCameraData();
+        data.renderPostProcessing = true;
+        data.requiresDepthTexture = true;
+        data.requiresColorTexture = true;
+        data.renderShadows = true;
+        data.volumeLayerMask = 1;
+        camera.allowHDR = true;
+        var path = Folder + "/HydraGrade.asset";
+        var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(path);
+        if (!profile)
+        {
+            profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            AssetDatabase.CreateAsset(profile,path);
+            var bloom = profile.Add<Bloom>();
+            bloom.threshold.Override(.68f);
+            bloom.intensity.Override(.52f);
+            bloom.scatter.Override(.72f);
+            var grade = profile.Add<ColorAdjustments>();
+            grade.postExposure.Override(.25f);
+            grade.contrast.Override(13);
+            grade.saturation.Override(-7);
+            var tone = profile.Add<Tonemapping>();
+            tone.mode.Override(TonemappingMode.Neutral);
+            var vignette = profile.Add<Vignette>();
+            vignette.intensity.Override(.22f);
+            vignette.smoothness.Override(.55f);
+            foreach (var component in profile.components)
+            {
+                component.name = component.GetType().Name;
+                AssetDatabase.AddObjectToAsset(component,profile);
+            }
+            EditorUtility.SetDirty(profile);
+            AssetDatabase.SaveAssetIfDirty(profile);
+        }
+        var obj = roots.SingleOrDefault(o => o.name == "Hydra grade") ?? new GameObject("Hydra grade");
+        if (!obj.TryGetComponent<Volume>(out var volume)) volume = obj.AddComponent<Volume>();
+        volume.isGlobal = true;
+        volume.priority = 10;
+        volume.sharedProfile = profile;
     }
 
     public static void AddDrift()

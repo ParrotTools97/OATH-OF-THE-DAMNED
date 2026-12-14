@@ -7,7 +7,7 @@
 ---
 
 ## Phase
-**Stage B.2.3 — Hydra environment.** Open `Assets/_Game/Scenes/HydraBattlePreview.unity` and press Play. Wet stone highlights, depth-based foam, animated haze and three groups of drifting lights are in place. The eight empty formation markers remain. Sea-green lighting is shader-based. Character lighting and contact shadows still need a separate pass. Review the environment before introducing combatants. The imported resources stay local. See [restoration instructions](../Game/PREVIEW_ASSETS.md). The automatic Cinemachine system and future balance editor are approved but unbuilt (#183–186).
+**Stage B.2.4 — Hydra environment.** Open `Assets/_Game/Scenes/HydraBattlePreview.unity` and press Play. The stationary camera uses the scene's HydraGrade profile for bloom, contrast, saturation, neutral tonemapping and vignette. The stone responds to the directional light, soft shadows and PC renderer ambient occlusion. Water reflects visible opaque geometry and falls back to animated sheen outside the screen. The eight formation markers remain empty. Character lighting and performance at target resolution still need evaluation. The imported resources stay local. See [restoration instructions](../Game/PREVIEW_ASSETS.md). The automatic Cinemachine system and future balance editor are approved but unbuilt (#183–186).
 
 **Stage B.1 — playable duel.** The [Endura visual direction](ART_DIRECTION.md) is approved (#179). The free Modular Fantasy knight (#181) is integrated with materials, a Humanoid rig and animations. Il-Mec and the Drowned Legionary each have a separate preview. Their models and the encounter remain provisional.
 
