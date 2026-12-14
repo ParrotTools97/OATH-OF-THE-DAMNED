@@ -1,6 +1,6 @@
 # Enemy & Boss Designer
 
-> **Department:** Design · **Reports to:** AI Lead · **Owns:** `doc/ENEMIES.md` *(future)*
+> **Department:** Design · **Reports to:** AI Lead · **Owns:** `doc/ENEMIES.md`
 
 ---
 
@@ -36,7 +36,7 @@ Give every campaign chapter, dungeon and challenge enemies the player can recogn
 - `doc/RISKS_AND_CHALLENGES.md` §D (templates, content budget per version).
 
 ## 5. Outputs & Deliverables
-- `doc/ENEMIES.md` *(future)*: the enemy template, the boss template, the list of boss mechanic types, and one entry per enemy and boss. Created with AI Lead approval.
+- `doc/ENEMIES.md`: the enemy template, the boss template, the list of boss mechanic types, and one entry per enemy and boss. Created with AI Lead approval.
 - Encounter tables per stage, dungeon or chapter (in the same file).
 - Asset briefs for the art and audio agents.
 

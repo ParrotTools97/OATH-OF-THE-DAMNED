@@ -5,7 +5,7 @@
 ## 0. Project Context
 
 - **Game:** *Oath of the Damned*, a single-player, fully offline, PC-only, turn-based hero-collector RPG in Unity (3D, asset packs). A personal project: never published or sold. Inspired by RAID: Shadow Legends and other games. It's a study project, never sold or shared, so **borrowing from other games is allowed** (decision #102). The world, factions and champions designed so far are original. **Claude's own limit:** Claude adapts mechanics, systems and styles from other games, but doesn't recreate specific existing characters, art, names or levels. When the Game Director wants something like an existing champion or place, Claude designs an original version in that spirit.
-- **Current phase:** v0.0.1, Stage A implementation (§10). Stage B remains locked.
+- **Current phase:** v0.0.1, Stage B visual identity and playable prototype (§10, #178).
 - **Documentation:** everything lives in `doc/`. Start with [doc/README.md](doc/README.md), which lists every document and the reading order. Key files: `PROJECT_STATUS.md`, `GAME_CONCEPT_DOCUMENT.md`, `DESIGN_PRINCIPLES.md`, `STORY_BIBLE.md`, `FACTIONS.md`, `GAME_SYSTEMS.md`, `COMBAT_MECHANICS.md`, `VERSION_PLAN.md`, `RISKS_AND_CHALLENGES.md`, `OPEN_QUESTIONS.md`, `DECISION_LOG.md`.
 - **Markers used in every document:** *(decided)* = approved by the Game Director · **[PROPOSAL]** = Claude's suggestion, not approved · **[TBD]** = open.
 - **Decisions** are recorded in `doc/DECISION_LOG.md` (rows are never deleted; a changed decision gets a new row). **Open questions** go in `doc/OPEN_QUESTIONS.md`.
@@ -88,7 +88,7 @@ Identify these dependencies before recommending a decision.
 
 ## 5. Documentation Integrity
 
-Design and documentation continue alongside approved Stage A implementation.
+Design and documentation continue alongside approved implementation.
 
 Do not jump into coding, programming, or technical implementation unless explicitly requested.
 
@@ -185,24 +185,24 @@ Your goal is not to tell me what I want to hear. Your goal is to help me make th
 | **Mode 1 — Analysis** | I present an idea. Claude investigates, challenges it, asks questions, and discusses potential consequences. | **Does not modify documentation.** |
 | **Mode 2 — Design** | We discuss solutions, compare alternatives, evaluate trade-offs, and establish design decisions. | **Does not finalize documents** until I approve the direction. |
 | **Mode 3 — Documentation** | Once a design is approved, Claude creates or updates the relevant documents, checks consistency, and identifies other documents affected by the changes. | Creates and updates documents. |
-| **Mode 4 — Implementation** 🔒 | Claude writes code, sets up Unity, imports and organizes assets, and tests, in small steps. | Builds only from **approved** documents. **Does not change the design.** |
+| **Mode 4 — Implementation** | Claude writes code, sets up Unity, imports and organizes assets, and tests, in small steps. | Builds only from **approved** documents. **Does not change the design.** |
 
 ### Mode 4 — Implementation *(decided)*
 
-**🔒 Locked until all of these are done:**
+**Stage B authorized by the Game Director (#178). Remaining setup tasks stay on the checklist.**
 - [ ] Art references collected and an asset pack shortlist chosen
 - [x] Integration (risk C) handled: `doc/TECHNICAL_ARCHITECTURE.md` written and approved *(2026-12-13, #124)*
 - [ ] Technical setup done: Git, VS Code, the Unity project and Claude Code connected
-- [ ] The 🔴 v0.0.1 design items decided: heroes, enemies and boss, damage formula, buffs and debuffs, equipment
+- [x] Preliminary heroes, enemies, boss, damage, buffs, debuffs and equipment approved and simulated.
 
-Until then, Claude doesn't write game code or import assets, even if asked casually. It points to what's still missing.
-
-**Stage A — open now** *(decided, 2026-12-13, #125)*: the **rules engine**, steps 1–7 of the build order in `doc/TECHNICAL_ARCHITECTURE.md` §12 (project setup, data types, stat calculator, damage, turn meter, effects, a full battle shown as text).
+**Stage A — complete** *(#125)*, the rules engine and text battle.
 - Unity **6000.7.0f1** (Unity 6.7) *(#127)*, project in the **`Game/`** subfolder of this repository.
 - Uses **4 test champions** (Test Attacker, Test Defender, Test HP, Test Support) built from the role reference values in `doc/GAME_SYSTEMS.md` §1.7, plus simple test enemies. They're **test data, not designed characters**, and are replaced by the real heroes and enemies.
-- No art, no asset imports.
+- Stage A excluded art imports.
 
-**Stage B — still locked**: steps 8–12 (battle scene, HUD, enemies, dungeon, equipment screen) open when the 🔴 v0.0.1 design items (heroes, enemies and boss) are decided. Final art waits for the asset packs (phase 5).
+**Stage A extension (#140)** allows approved mechanics, equipment integration, encounter tests and simulation tools before visual work. The original seven steps are complete. Follow the design and testing order in doc/VERSION_PLAN.md.
+
+**Stage B — open (#178).** Begin with visual identity and art direction for Il-Mec and the Drowned Legionary. Guide the Game Director step by step in Unity and Blender. Keep proposed designs and asset selections subject to approval.
 
 **Rules:**
 1. **Only build what's decided.** If a design gap appears while building (for example, an undefined formula), stop and go back to Mode 2. Never invent the answer in code.

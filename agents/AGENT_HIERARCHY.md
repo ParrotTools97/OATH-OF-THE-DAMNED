@@ -63,13 +63,13 @@ LEVEL 2 — SPECIALISTS (15)
 | `doc/COMBAT_MECHANICS.md` | Game Designer (rules) | Economy & Balance (numbers), Combat Programmer (feasibility) |
 | `doc/STORY_BIBLE.md` | Lore & Narrative Writer | Character, Enemy designers, World Artist |
 | `doc/FACTIONS.md` | Lore & Narrative Writer (identity, beliefs) | Character Designer, World Artist (looks) |
-| `doc/CHAMPIONS.md` *(future)* | Character Designer | Game Designer, Lore Writer, Balance |
-| `doc/ENEMIES.md` *(future)* | Enemy & Boss Designer | Game Designer, Lore Writer, Balance |
+| `doc/CHAMPIONS.md` | Character Designer | Game Designer, Lore Writer, Balance |
+| `doc/ENEMIES.md` | Enemy & Boss Designer | Game Designer, Lore Writer, Balance |
 | `doc/ITEMS.md` *(future)* | Equipment & Item Designer | Balance, Game Designer |
 | `doc/ECONOMY.md` *(future)* | Game Economy & Balance Designer | Equipment, Endgame designers |
 | `doc/ENDGAME_CONTENT.md` *(future)* | Endgame & Content Updates Designer | Game Designer, Balance |
 | `doc/TECHNICAL_ARCHITECTURE.md` *(future)* | Data & Save Systems Engineer | Combat Programmer |
-| `doc/ART_DIRECTION.md` *(future)* | World & Environment Artist | Character Designer, Animation, VFX, UI/UX |
+| `doc/ART_DIRECTION.md` | World & Environment Artist | Character Designer, Animation, VFX, UI/UX |
 | `doc/ANIMATION_SPEC.md` *(future)* | Animation Director | Combat Programmer, VFX |
 | `doc/VFX_SPEC.md` *(future)* | VFX Artist | Animation, Sound |
 | `doc/AUDIO_SPEC.md` *(future)* | Sound Designer | VFX, UI/UX |

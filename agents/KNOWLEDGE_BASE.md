@@ -25,8 +25,8 @@ The standard studio documents, and where they live in this project:
 | GAME_VISION | `doc/GAME_CONCEPT_DOCUMENT.md` + `doc/DESIGN_PRINCIPLES.md` | exists |
 | GAME_DESIGN_DOCUMENT | `doc/GAME_CONCEPT_DOCUMENT.md` + `doc/GAME_SYSTEMS.md` | exists |
 | GAME_SYSTEMS | `doc/GAME_SYSTEMS.md` + `doc/COMBAT_MECHANICS.md` | exists |
-| CHARACTER_DATABASE | `doc/CHAMPIONS.md` | *future* |
-| ENEMY_DATABASE | `doc/ENEMIES.md` | *future* |
+| CHARACTER_DATABASE | [Champions](../doc/CHAMPIONS.md) | Preliminary roster approved (#141–144) |
+| ENEMY_DATABASE | [Enemies](../doc/ENEMIES.md) | Drowned Legion approved (#149–159), Orvath approved (#160–171) |
 | ITEM_DATABASE | `doc/ITEMS.md` | *future* |
 | WORLD_LORE | `doc/STORY_BIBLE.md` + `doc/FACTIONS.md` | exists |
 | ECONOMY_DOCUMENT | `doc/ECONOMY.md` | *future* |

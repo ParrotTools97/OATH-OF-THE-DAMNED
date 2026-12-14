@@ -3,7 +3,7 @@
 > **Purpose:** the rules for any AI session working on the Unity code. It repeats the key rules of the architecture *(decided, risk C7, #124)*. **The full rules are in [../CLAUDE.md](../CLAUDE.md)** (project rules, the Mode 4 lock and its stages) and **[../doc/TECHNICAL_ARCHITECTURE.md](../doc/TECHNICAL_ARCHITECTURE.md)** (how the game is built). If this file and those disagree, those win.
 
 ## Before writing any code
-1. Read `../doc/PROJECT_STATUS.md` and check the current **Mode 4 stage** in `../CLAUDE.md` §10. **Only Stage A is open:** the rules engine (architecture §12, steps 1–7), shown as text, with test champions. No art, no asset imports, no battle scene or HUD yet.
+1. Read `../doc/PROJECT_STATUS.md` and check the current **Mode 4 stage** in `../CLAUDE.md` §10. **Stage B is open (#178).** Start with visual identity for Il-Mec and the Drowned Legionary. See `../doc/ART_DIRECTION.md` for the working brief. Build on the existing Endura combat simulation.
 2. Read the architecture sections for the system you're about to touch, and the rule documents it points to (`../doc/COMBAT_MECHANICS.md`, `../doc/GAME_SYSTEMS.md`).
 3. **Build only what's decided.** If a rule is missing or unclear, stop and ask (Mode 2). Never invent the answer in code.
 

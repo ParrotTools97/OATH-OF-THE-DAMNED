@@ -1,6 +1,6 @@
 # World & Environment Artist
 
-> **Department:** Art · **Reports to:** AI Lead · **Owns:** `doc/ART_DIRECTION.md` *(future)*
+> **Department:** Art · **Reports to:** AI Lead · **Owns:** `doc/ART_DIRECTION.md`
 > **Asset-pack role:** the Game Director doesn't make art. This agent **directs, selects and specifies** art from asset packs. It doesn't model or paint. It also acts as the team's **visual lead**, since the studio has no separate Art Director.
 
 ---
@@ -34,7 +34,7 @@ Give *Oath of the Damned* one consistent visual identity: dark fantasy, original
 - `doc/FACTIONS.md` (looks and element themes), `doc/RISKS_AND_CHALLENGES.md` §A.
 
 ## 5. Outputs & Deliverables
-- `doc/ART_DIRECTION.md` *(future)*: style, palettes, lighting, sourcing rules, the approved pack list. Created with AI Lead approval.
+- `doc/ART_DIRECTION.md` covers style, palettes, lighting, sourcing rules and the approved pack list.
 - An asset pack shortlist with a comparison table.
 - Environment briefs per fragment and for the Nexus scene.
 - Organized reference folders, with notes on each image.

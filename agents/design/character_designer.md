@@ -1,6 +1,6 @@
 # Character Designer
 
-> **Department:** Design · **Reports to:** AI Lead · **Owns:** `doc/CHAMPIONS.md` *(future)*
+> **Department:** Design · **Reports to:** AI Lead · **Owns:** `doc/CHAMPIONS.md`
 
 ---
 
@@ -35,7 +35,7 @@ Design a roster of original champions (about 20 for v1.0, 50 long term) where ev
 - `doc/DECISION_LOG.md`: one affinity per champion, elements are visual only, champions never leave, Lore page in the Hero Hall.
 
 ## 5. Outputs & Deliverables
-- `doc/CHAMPIONS.md` *(future)*: one entry per champion, using a fixed template (identity, role, affinity, faction, kit concept, look brief, personality, connections). Created with AI Lead approval when the first champions are designed.
+- `doc/CHAMPIONS.md`: one entry per champion, using a fixed template (identity, role, affinity, faction, kit concept, look brief, personality, connections). Created with AI Lead approval when the first champions are designed.
 - A **roster coverage table** (roles × affinities × factions) in the same file.
 - Look briefs for the art agents.
 
