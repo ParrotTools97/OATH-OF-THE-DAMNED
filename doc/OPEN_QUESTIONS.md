@@ -5,17 +5,17 @@
 > - When a question is answered, remove it from here, add the answer to [DECISION_LOG.md](DECISION_LOG.md), and update the document it belongs to.
 > - **Priority:** 🔴 blocks the current version (v0.0.1) · 🟡 needed soon · ⚪ later
 
-> **Last updated:** 2026-12-13
+> **Last updated:** 2026-12-14
 
 ---
 
-## 🔴 Blocking v0.0.1
-*These must be answered before Stage B. Stage A uses test combatants (#125). See [VERSION_PLAN.md](VERSION_PLAN.md).*
+## Stage A extension
 
-| # | Question | Belongs in |
-|---|---|---|
-| 1 | The 4 v0.0.1 heroes: which factions, names, looks, and their 16 abilities | New champions document **[TBD]** |
-| 2 | The 3 enemy types and the boss: stats and abilities | New champions document **[TBD]** |
+Questions #112–114 resolved (#174–176). Simulation completed. Stage B opened (#178).
+
+## Stage B
+
+The first knight (#181) and Legionary now work in the playable duel. Final model selection remains open. The [version plan](VERSION_PLAN.md) tracks the full playable dungeon separately.
 
 ## 🟡 Needed soon
 
@@ -56,6 +56,5 @@
 
 | # | Question | Belongs in |
 |---|---|---|
-| 52 | **Stats:** which skills can scale off DEF or HP instead of ATK (level growth decided, #109) | [Systems](GAME_SYSTEMS.md) §1.6 |
 | 56 | **Faction oaths:** the typical oath of each of the 16 new factions | [Factions](FACTIONS.md) |
 | 64 | **Enfeeble vs. Weak Hit:** our Weak Hit cancels debuffs, so "every hit is a Weak Hit" would also stop debuffs. Redefine Enfeeble (×0.70 damage, debuffs still land) or rename it? Needed before Enfeeble is built | [Combat Mechanics](COMBAT_MECHANICS.md) §5.4 |

@@ -2,7 +2,7 @@
 
 > **Purpose of this document:** **what gets built, and when.** It splits the game into small versions. Each version has a goal, a scope (what's in and what's out) and a "Done when" checklist to tick off while building. The current version is planned in detail, and future versions are a rough roadmap. It answers "what am I working on right now?". How the systems work is in [GAME_SYSTEMS.md](GAME_SYSTEMS.md).
 
-> **Last updated:** 2026-12-12
+> **Last updated:** 2026-12-14
 > **Current version in progress:** v0.0.1
 > **Related:** [Game Concept Document](GAME_CONCEPT_DOCUMENT.md) · [Game Systems](GAME_SYSTEMS.md) · [Open Questions](OPEN_QUESTIONS.md)
 
@@ -29,30 +29,47 @@ Prove the core works: a team of 4 heroes fights through a dungeon in turn-based 
 | **Playable heroes** | 4, one per role: Attack, Defense, Support, HP/Healer |
 | **Abilities** | 4 per hero: 1 basic attack, 2 active skills with cooldowns, 1 passive |
 | **Hero stats** | Fixed at **level 60, 1★**, no leveling *(decided, #112)* |
-| **Enemy types** | 3: a basic melee enemy, a ranged or magic enemy, and a tougher elite |
+| **Enemy types** | [Drowned Legion](ENEMIES.md) — three archetypes plus an elite Warden variant (#149–159). |
 | **Boss** | 1, with its own abilities. It's the dungeon's final fight. |
 | **Combat** | Turn-based: Speed and turn meter, targeting, damage, cooldowns, a few buffs and debuffs, win and lose conditions |
 | **Equipment** | Basic: 3 slots (weapon, armor, accessory) with fixed stats. **12 items, 4 per slot** ([Systems](GAME_SYSTEMS.md) §5.1). All equipment is available from the start. No random substats or sets. |
-| **Dungeon** | 1: 3 waves of enemies, then the boss. HP and cooldowns carry over between waves. |
+| **Dungeon** | 1: 3 waves of enemies, then the boss. HP, cooldowns and Il-Mec's DEF stacks carry over between waves. |
 | **Saving** | None: every run starts fresh |
 
 ### Not in v0.0.1
 Leveling, equipment drops, saving, affinities, summoning, shards, story and campaign, factions, gear sets and substats, tower, raids, arena, auto-battle.
 
+### Pre-visual development order *(decided, #133–140)*
+
+1. Review the text battle (complete).
+2. Design four champions and their 16 abilities (preliminary designs approved, #141–144).
+3. Enemy roster and wave order approved for simulation (#149–159).
+4. Orvath and his encounter rules approved for simulation (#160–171).
+5. Unity simulation complete. Reset meters and temporary effects between waves (#174). Preserve defeats. Aim for a strategic introduction (#176).
+6. Stage B opened (#178). Begin with [art direction](ART_DIRECTION.md) for Il-Mec and the Drowned Legionary.
+
+Preliminary targets count individual combatant turns. Normal wave 12–20, difficult wave 18–30, elite wave 20–35, boss 30–55. Aim for 80–140 overall. These are tuning targets, not turn limits. Carry HP, cooldowns and Il-Mec's DEF stacks across waves.
+
+### Stage B.1 — playable preview
+
+Il-Mec and the Drowned Legionary fight a single duel in `BattlePreview`. It supports manual skill choice, enemy AI, animated hits, status feedback, both outcomes and replay. The separate character previews remain available. See [preview setup](../Game/PREVIEW_ASSETS.md).
+
 ### Done when
+The checklist below covers the full v0.0.1 dungeon. The two-character preview demonstrates only part of that experience.
 - [ ] The game starts, and the player can open an equipment screen.
 - [ ] The player can equip and unequip items on all 4 heroes, and their stats change to match.
 - [ ] The player can enter the dungeon and fight 3 waves, then the boss.
-- [ ] Turn order follows Speed and the turn meter.
+- [x] Turn order follows Speed and the turn meter.
 - [ ] All 16 hero abilities work as described, including cooldowns and passives.
-- [ ] All 3 enemy types and the boss use their own abilities.
+- [x] All 3 enemy types and the boss use their own abilities.
 - [ ] Buffs and debuffs apply, show on screen and expire.
 - [ ] Winning shows a victory screen. Losing all heroes shows a defeat screen.
 
-### Still to define (before building)
-*These are also the 🔴 items in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).*
-- [ ] The 4 heroes: names, looks and the design of all 16 abilities
-- [ ] The 3 enemy types and the boss: stats and abilities
+### Preliminary design inputs
+*These are editable prototype values (#177). The Unity simulation is separate from the playable visual milestone.*
+- [x] [Four champions and 16 preliminary abilities](CHAMPIONS.md) approved for simulation (#141–144). Questions #85–88 resolved (#145–148). Interaction rules approved (#172).
+- [x] Three preliminary enemy archetypes, elite variant and waves (#149–159).
+- [x] First boss stats, abilities and mechanics (#160–171).
 - [x] The list of buffs and debuffs in v0.0.1 *(decided, #111)*
 - [x] The damage formula *(decided, #108)*
 - [x] Base stats *(decided, #109)*

@@ -2,7 +2,7 @@
 
 > **Purpose of this document:** **the world and its story.** It holds the lore: the First Ones, the Khaeroth (the One Oath), the Oblivion Rift, the four forces, the Bearer, the Last Warden, the enemies, the Nexus, the campaign structure and the four groups. Everything written for the game (dialogue, champion bios, Oath Quests) must stay consistent with it. Faction details are in [FACTIONS.md](FACTIONS.md).
 
-> **Last updated:** 2026-12-12
+> **Last updated:** 2026-12-14
 > **Markers:** *(decided)* = approved by the Game Director · **[PROPOSAL]** = Claude's suggestion, **not approved** · **[TBD]** = open (see [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md))
 > **Related:** [Game Concept Document](GAME_CONCEPT_DOCUMENT.md) · [Factions](FACTIONS.md) · [Game Systems](GAME_SYSTEMS.md)
 
@@ -137,6 +137,9 @@ The Damned form four great groups, each divided into four factions:
 - A personal opinion about being bound to the Bearer.
 
 ### 5.2 Relationships between champions *(decided)*
+
+**Endura (#142).** Il-Mec defended the kingdom that Vaelric fought against. Nerissa preserved its memories as it drowned. Elyra emerged from those memories. The Imperial Standard-Bearer saved the banner, and Il-Mec has sworn to protect them both. See [Champions](CHAMPIONS.md) for the four perspectives and personal oaths.
+
 Champions from different factions occasionally interact. Examples:
 - Former enemies forced to fight together.
 - Two champions who recognize each other from an ancient war.
@@ -222,6 +225,14 @@ Every champion eventually **confronts their original oath** in their Oath Quest.
 ---
 
 ## 7. Enemies *(decided)*
+
+**The Drowned Legion (#150–151).** When Endura drowned, a corrupted First One tried to preserve its civilization using unstable Khaeroth energy. The remnants caught in the Oblivion Rift repeat the kingdom’s final hours. Il-Mec may face former soldiers among [the Legion](ENEMIES.md).
+
+**Orvath, Keeper of the Last Bell (#160–162).** The First One of Preservation once protected civilizations at risk of extinction. When Endura drowned, he preserved its last moments. Soldiers fight, priests pray and people drown until the imperial bell sounds again. Solemn and consumed by guilt, Orvath sees each repetition as another chance to rescue them. He fears the champions will interrupt his work.
+
+> “The bell must sound once more. This time, I shall save them all.”
+
+Il-Mec sees the imprisonment of his soldiers as a desecration. Nerissa understands the impulse to preserve what was lost and rejects his methods. Elyra embodies the surviving memory of Endura. Vaelric now fights to release the people he once fought against.
 
 **The antagonists are the First Ones**, corrupted, confused and driven mad by the energy of the shattered Khaeroth.
 

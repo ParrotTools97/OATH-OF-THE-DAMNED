@@ -31,7 +31,7 @@
 - **Synergies** *(decided)*: synergies between heroes come **through their skills** (one hero's skill strengthens or sets up what another does). No named hero-combo system for now.
 
 ### 1.4 Buffs and debuffs
-*(decided, #111)* **v0.0.1:** Increase ATK, Increase DEF, Increase SPD, Continuous Heal; Decrease DEF, Decrease SPD, Poison, Stun, Heal Reduction; plus Increase and Decrease Turn Meter. Rules, the debuff landing check (resist chance = RES − ACC, 0–85%) and the long-term library: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md) §5.
+*(decided, #111)* **v0.0.1:** Increase ATK, Increase DEF, Increase SPD, Continuous Heal; Decrease DEF, Decrease SPD, Poison, Stun, Heal Reduction; plus Increase and Decrease Turn Meter. Approved additions (#133) are Shield, Provoke, Decrease ATK and Remove Debuffs. Each champion has a unique passive using shared triggers (#134). [Il-Mec](CHAMPIONS.md) also requires Strengthen, Decrease ACC and Ally Protection (#144). Rules, the debuff landing check (resist chance = RES − ACC, 0–85%) and the long-term library: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md) §5.
 
 ### 1.5 Affinities *(decided)*
 Four affinities, which come from the four forces of the cosmos (see [STORY_BIBLE.md](STORY_BIBLE.md) §3.1).
@@ -123,6 +123,8 @@ So **level 1 stat = level 60 stat × 6.48 / 11.01 ≈ × 0.5886**: leveling from
 ---
 
 ## 2. Champions
+
+See [Champions](CHAMPIONS.md) for individual values and abilities. Keep the four role reference profiles as test data.
 
 - **Roles (= classes):** Attack, Defense, Support, HP/Healer *(decided)*. A hero's **class is the same as their combat role**. There's no separate class layer such as warrior or mage.
 - **Factions:** 16 factions in 4 groups *(decided)*. See [FACTIONS.md](FACTIONS.md).

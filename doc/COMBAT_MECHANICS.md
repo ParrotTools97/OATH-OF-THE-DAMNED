@@ -193,7 +193,7 @@ In v0.0.1 step 3 simply uses × 1.00 for everyone, so affinities can be switched
 
 | Part | Meaning |
 |---|---|
-| **Stat** | The stat the skill scales off. **ATK unless the skill says otherwise** *(decided, #79)*. A skill may scale off HP or DEF instead; which skills do is **[TBD]** (open question #52). |
+| **Stat** | The stat the skill scales off. **ATK unless the skill says otherwise** *(decided, #79)*. Il-Mec uses DEF on A1 and A3. Nerissa uses her own MAX HP on A1. See [Champions](CHAMPIONS.md) (#144). |
 | **Skill multiplier** | Set per skill, for example 4.0× ATK. Values come with the skill designs. |
 | **Skill upgrade bonus** | Extra damage from upgrading the skill (the "book" multiplier). **[TBD]** with the skill upgrade system; **0 in v0.0.1** (no upgrades). |
 | **Damage bonuses** | Effects that raise damage directly, for example a passive giving +20% damage. Values **[TBD]** with the skills. |
@@ -269,7 +269,7 @@ Then the ticks continue. These rules make every battle repeatable, which the bat
 *Example:* A (250 SPD, 112%), B (300 SPD, 105%) and C (200 SPD, 100%) are all ready. **A acts first**, because it has the most turn meter, even though B is faster. Then B, then C.
 
 ### 4.4 Battle start
-Everyone starts at **0%**, with no random start values. The fastest combatant acts first; ties follow §4.3.
+Initialize meters to **0%**, then apply battle-start passives once per dungeon run (#148). Elyra gives allies 10 points. Resolve readiness by §4.3.
 
 ### 4.5 Effects that change the turn meter
 | Effect | What it does | Version |
@@ -285,7 +285,7 @@ The exact amounts are set per skill, with the champion designs. Whether Decrease
 ## 5. Buffs and Debuffs *(decided, 2026-12-13, #111)*
 
 ### 5.1 General rules
-1. **Duration is counted in turns.** An effect lasts 1, 2, 3 or more turns, set by the skill. It goes down by 1 at the **end of the holder's own turn**, and disappears at 0. Some effects are permanent or have special duration rules.
+1. **Duration is counted in turns.** An effect lasts 1, 2, 3 or more turns, set by the skill. It goes down by 1 at the **end of the holder's own turn**, and disappears at 0. Some effects are permanent or have special duration rules. A new self-buff skips the casting turn (#175).
 2. **Strength is a setting, not a separate mechanic.** Many effects come in two strengths (for example Increase ATK 25% or 50%). The data stores the effect once, with its strength as a parameter.
 3. **Non-stacking effects** *(decided, #131)*. Equal strength keeps the longer duration. A weaker application is rejected and cannot extend the current effect. A stronger application replaces the current effect in its slot, using the new source and duration, even when shorter.
    - **Poison** *(decided, #132)* stacks up to 10 times. Each stack uses one debuff slot and keeps its own source, strength and duration. Reject a new stack if either limit is full. Seven Poison stacks plus three other debuffs fill all ten slots.
@@ -295,6 +295,8 @@ The exact amounts are set per skill, with the champion designs. Whether Decrease
 6. **Stun** skips the holder's turn: the turn meter still drops by 100 and durations still go down.
 7. **Decrease Turn Meter** counts as a debuff effect, so it can be resisted.
 8. **Effects interact** (§5.5). Each interaction is written down and tested.
+
+At turn start resolve Continuous Heal, then Poison, then Nerissa's passive if she survives. Stun prevents actions but does not suppress her passive. Block Passive Skills does. Lowest HP percentage ties for Nerissa and Shield of Endura use ascending slot order (#146, #148).
 
 ### 5.2 Does a debuff land?
 Checked in this order:
@@ -324,9 +326,15 @@ The **85%** cap lives in the settings asset.
 | Continuous Heal (7.5% / 15% of max HP at the start of the holder's turn) | Stun |
 | | Heal Reduction (50% / 100%; 100% means no healing at all) |
 
+**Approved additions, implemented in Stage A (#133).** Shield absorbs damage before HP, including Poison. Provoke forces a basic attack against the provoking enemy. Decrease ATK reduces base ATK by 25% or 50%. Remove Debuffs is an instant skill step that clears negative effects.
+
+**Interaction order (#172).** Compare a new Shield with remaining absorption. Keep the stronger one. Equal strength keeps the longer duration. The newest successful Provoke replaces the previous one and ends on caster defeat. A full cleanse removes every removable debuff. Apply Strengthen before splitting 25% of protected direct damage to Il-Mec. Each recipient's Shield absorbs their own share. Never mitigate the transferred share again. Round after Strengthen and again for the redirected share, with halves up. Subtract that whole share from the reduced total (#175).
+
 Plus the turn meter effects **Increase Turn Meter** and **Decrease Turn Meter** (§4.5).
 
 ⚠️ **Poison against bosses:** Poison deals a percentage of max HP, so it's very strong against bosses with huge HP. The boss design must handle this (for example a lower percentage against bosses). **[TBD]** with the enemy designs.
+
+**Il-Mec additions (#144).** Shield of Endura applies Strengthen 25%. Imperial Judgement reduces ACC. Allegiance Unbroken grants Ally Protection and gains personal DEF stacks. Block Passive Skills suppresses activation if present. Its inclusion as a castable debuff and Counterattack are outside the approved starting abilities. See [Champions](CHAMPIONS.md) (#145–148) and decision #172. Strengthen reduces damage before Shield absorption. Ally Protection redirects 25% of subsequent direct damage after the triggering hit. Count one DEF stack per enemy attack skill hitting another ally, regardless of hit or target count. Retain stacks across waves.
 
 ### 5.4 Long-term library
 The full list of effects the game can draw from. Only the **v0.0.1** rows are built first. "Needs a system first" means the effect depends on a system that doesn't exist yet (Evade and targeting rules, revival, masteries).
@@ -347,11 +355,11 @@ The full list of effects the game can draw from. Only the **v0.0.1** rows are bu
 
 | Buff | Effect | Version |
 |---|---|---|
-| Strengthen | Reduces incoming damage by 15% or 25% | Later |
-| Shield | Absorbs incoming damage before HP | Later |
+| Strengthen | Reduces incoming damage by 15% or 25% | **v0.0.1** (#144) |
+| Shield | Absorbs incoming damage before HP | **v0.0.1** |
 | Block Damage | Prevents damage | Later |
 | Unkillable | Prevents HP dropping below 1 | Later |
-| Ally Protection | Transfers some direct damage to the protector | Later |
+| Ally Protection | Transfers some direct damage to the protector | **v0.0.1** (#144) |
 | Reflect Damage | Reflects 15% or 30% of incoming damage | Later |
 | Stone Skin | Provides protection, additional HP and debuff immunity | Later |
 | Bone Armor | Blocks damage from individual hits | Later |
@@ -385,10 +393,10 @@ The full list of effects the game can draw from. Only the **v0.0.1** rows are bu
 
 | Debuff | Effect | Version |
 |---|---|---|
-| Decrease ATK | −25% or −50% ATK | Later |
+| Decrease ATK | −25% or −50% ATK | **v0.0.1** |
 | Decrease DEF | −30% or −60% DEF | **v0.0.1** |
 | Decrease SPD | −15% or −30% SPD | **v0.0.1** |
-| Decrease ACC | −25% or −50% Accuracy | Later |
+| Decrease ACC | −25% or −50% Accuracy | **v0.0.1** (#144) |
 | Decrease C. RATE | −15% or −30% Critical Rate | Later |
 | Decrease C. DMG | −15% or −25% Critical Damage | Later |
 | Decrease RES | −25% or −50% Resistance | Later |
@@ -415,7 +423,7 @@ The full list of effects the game can draw from. Only the **v0.0.1** rows are bu
 | Stun | Prevents the champion from acting | **v0.0.1** |
 | Freeze | Prevents action and reduces incoming damage by 25% | Later |
 | Sleep | Prevents action; active damage can wake the champion | Later |
-| Provoke | Forces the champion to attack the provoking enemy using their default skill | Later |
+| Provoke | Forces the champion to attack the provoking enemy using their default skill | **v0.0.1** |
 | Fear | 50% chance of losing the attempted turn | Later |
 | True Fear | 50% chance of losing the attempted turn and placing the attempted skill on cooldown | Later |
 | Petrification | Removes buffs and prevents the next turn | Later |
@@ -509,7 +517,7 @@ A cooldown is how many of a champion's **own turns** must pass before a skill ca
 - **Defeated combatants can't be targeted** by attacks, heals or buffs. **Revive skills** are the exception, and they come later (revival needs a system first, §5.4). **v0.0.1 has no revive skills.**
 - **Crowd control isn't defeat:** a stunned, frozen or sleeping combatant is alive and can be hit by single-target and area attacks.
 - **Random picks** use the battle's repeatable random source.
-- **Later:** Taunt and Provoke override normal targeting.
+- Provoke overrides normal targeting in v0.0.1. Taunt comes later.
 
 ## 8. Enemy AI *(decided, 2026-12-13, #122)*
 
@@ -526,5 +534,19 @@ Each enemy (and the boss) has its **own ordered list of rules**, set in its data
 *Example, a healer enemy:* 1) heal if an ally is below 50% HP → lowest HP ally; 2) buff if Increase DEF isn't active → all allies; 3) basic attack → lowest HP enemy.
 
 - New conditions or target choices are added only when an enemy design needs them.
-- Each enemy's exact rules come with the enemy designs (phase 4).
+- [The Drowned Legion](ENEMIES.md) defines individual priorities. Elite is a rank applicable to any of the three non-boss archetypes (#149).
 - **Later (v0.0.3):** the player can set **skill priorities for their own champions in auto-battle** (prefer one skill, never use another), using the same rule system. Priorities never override availability: a skill must still be ready.
+
+### 8.1 Enemy behavior profiles *(decided, #135)*
+
+| Enemy type | Preferred behaviour |
+|---|---|
+| Melee / Attack | Deals high damage and targets vulnerable or low-HP champions. |
+| Ranged / Support | Uses buffs, debuffs, healing or crowd control to disrupt your team. |
+| Defensive / Tank | Protects allies, absorbs damage and makes the enemy team harder to kill. |
+| Elite | Uses stronger abilities, controls dangerous champions and supports other enemies. |
+| Boss | Uses recognizable attack patterns, special abilities and unique mechanics. |
+
+### 8.2 Boss configuration *(decided, #137)*
+
+Configure each boss independently. Default direction is immunity to Stun and Provoke, normal Decrease SPD and Decrease DEF, reduced Poison damage and Turn Meter reduction, and encounter-specific Heal Reduction. Set the actual reductions and exceptions during boss design. Orvath’s first configuration and rotation are in [Enemies](ENEMIES.md).

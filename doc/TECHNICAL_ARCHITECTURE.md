@@ -2,13 +2,13 @@
 
 > **Purpose of this document:** **how the game's code will be organized, before any of it is written.** It defines the technical choices, the layers, the main systems, the data each one keeps, how they talk to each other, where files go, how things are tested and saved, and what gets built first. Every coding session follows it, so the game is built the same way every time (risk C). It describes **structure only**: the game's rules and numbers live in [GAME_SYSTEMS.md](GAME_SYSTEMS.md) and [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md).
 
-> **Last updated:** 2026-12-13
+> **Last updated:** 2026-12-14
 > **Status:** **approved as a whole by the Game Director** *(decided, #121, #124)*. Every section is decided. This ticks the second box of the Mode 4 checklist ([CLAUDE.md](../CLAUDE.md) §10). Changes to its structure need the Game Director's approval.
 > **Owner:** Data & Save Systems Engineer, with the Combat Systems Programmer for §5 ([agents/](../agents/README.md)).
 > **Markers:** *(decided)* = approved by the Game Director · **[PROPOSAL]** = Claude's suggestion, **not approved** · **[TBD]** = open (see [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md))
 > **Related:** [Risks](RISKS_AND_CHALLENGES.md) §C · [Combat Mechanics](COMBAT_MECHANICS.md) · [Game Systems](GAME_SYSTEMS.md) · [Version Plan](VERSION_PLAN.md)
 
-> **No code here.** Mode 4 is still locked. Where this document lists what a data file contains, it's a description of fields, not working code.
+> Stage B is open (#178). This document describes the planned architecture. Check PROJECT_STATUS.md for implementation progress.
 
 ---
 
@@ -84,7 +84,7 @@ Each system has one job. **No system edits another system's state directly** *(d
 | **Dungeon Flow** | Logic | Which waves a stage has, what carries over between waves, the result | Stage data, Combat Core | Wave started, stage won / lost | ✅ |
 | **Scene Flow** | Presentation | Moving between screens (equipment screen → battle → result) | Dungeon Flow events | Scene loaded | ✅ |
 | **Save System** | Save | Writing and reading the save file | Roster, Inventory, progress | Game saved / loaded | ❌ designed now, built later |
-| **Battle Simulator** | Tool | Runs many battles with no graphics and reports win rates | Combat Core, data | — | Soon after v0.0.1 *(decided tool, risk B)* |
+| **Battle Simulator** | Tool | Runs many battles with no graphics and reports win rates | Combat Core, data | — | Before Stage B (#138) |
 | **Data Validation** | Tool | Warns about broken data (a champion with no affinity, a skill pointing to a missing effect) | All data files | — | ✅ (simple version) |
 | *Later:* Progression, Summoning, Rewards, Nexus, Campaign, Auto-battle | | | | | ❌ |
 
@@ -103,7 +103,7 @@ Each type below is one kind of data file. Making a new champion, item or enemy m
 | **Skill** | ID, name, description, type (basic / active / passive), cooldown, target rule, list of **steps** (see §5.4) |
 | **Effect** | ID, name, kind (buff / debuff), strength value (for example 25 or 50, decided rule 2 in [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md) §5.1), can it be resisted, can it stack (and the max), icon, VFX reference |
 | **Item** | ID, name, slot (weapon / armor / accessory), list of flat stat bonuses, icon |
-| **Enemy** | Like Champion, plus AI behavior settings. Boss is an Enemy with boss settings (phases and mechanics come with the enemy designs) |
+| **Enemy** | [Enemy designs](ENEMIES.md) require individual primary and secondary stats including explicit zeros, archetype, rank, ordered skill and target priorities and a once-per-encounter HP threshold trigger for Final Command. Boss settings live on EnemyDefinition. StageDefinition references the party, items and ordered waves. |
 | **Stage** | ID, name, list of waves (each a list of enemies), carry-over rules (HP and cooldowns carry over in v0.0.1) |
 | **Level Curve** | The multiplier table: level 1 = 6.48 … level 60 = 11.01, interpolate first, then multiply stored HP, ATK and DEF by M(level) / M(60) before gear (#130) ([GAME_SYSTEMS.md](GAME_SYSTEMS.md) §1.7) |
 | **Balance Settings** | One file with every global tuning number (see 4.2) |
@@ -146,13 +146,13 @@ Combat follows [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md) exactly. This section 
 
 ### 5.1 The turn loop
 ```
-Battle start → everyone at 0% turn meter, every skill ready
+Run start → everyone at 0% turn meter, every skill ready → battle-start passives once (#148)
 Repeat:
   1. Advance one tick: every combatant gains SPD × 0.07
   2. Anyone at 100%+?  → time stops
        Order them: turn meter → SPD → player's team → slot   (§4.3)
        For each, in order:
-         a. Start of turn: Continuous Heal, Poison;
+         a. Start of turn: Continuous Heal, Poison, surviving holder passives (even if stunned unless blocked);
             cooldowns −1 (not if stunned)                          (CM §6)
          b. If stunned: skip the action
             Otherwise: the player or Enemy AI picks a skill and target
@@ -160,7 +160,7 @@ Repeat:
          c. End of turn: effect durations −1 (also when stunned)
          d. Turn meter −100 (the extra is kept)
          e. Check: wave cleared? all champions defeated?
-  3. Wave cleared → next wave (HP and cooldowns carry over) or victory
+  3. Wave cleared → next wave (carry HP, cooldowns and Il-Mec's DEF stacks, no battle-start retrigger) or victory
 ```
 
 ### 5.2 Waiting for the player
@@ -178,7 +178,10 @@ Skills are not individually coded. Each skill is a **list of steps** chosen from
 | **Heal** | Amount (percentage of max HP or of a stat) |
 | **Apply effect** | Which Effect, strength, duration, placement chance, guaranteed or not |
 | **Change turn meter** | Increase or decrease, amount |
-| **Passive trigger** | When it fires (for example "at the start of the battle", "when an ally is hit") **[TBD]**, with the champion designs |
+| **Remove Debuffs** | Instant cleanse, scope specified by skill (#133) |
+| **Passive trigger** | Battle start, own turn start, enemy defeated by the holder, ally attacked and ally critically hit. See [Champions](CHAMPIONS.md) (#134, #144). |
+
+Design requirements for simulation (#144). Support caster MAX HP for Nerissa and recipient MAX HP for Il-Mec. Allow one skill to target different groups per step, including an enemy attack followed by an allied heal. Track conditional placement, target HP thresholds and passive triggers. Implemented by Battle and EncounterRules. DungeonRun recreates temporary state on each wave and reuses a single seeded random source (#174).
 
 New step types are added only when a champion needs one, and only after approval.
 
@@ -221,6 +224,15 @@ Boot  →  Equipment screen  →  Battle (3 waves, then the boss)  →  Victory 
 | **Battle** | Battle arena, camera **behind the player's team** *(decided, #101)*, HUD (HP bars, turn order, skill buttons, effect icons), victory and defeat panels. |
 
 **Later:** the Nexus scene (one clickable scene, areas that unlock through the campaign, decided) replaces the Equipment screen as the hub.
+
+### 7.1 Stage B.1 preview implementation
+
+The three editor scenes support development independently of the planned Boot → Equipment → Battle flow. Open them directly in Play mode after restoring [local dependencies](../Game/PREVIEW_ASSETS.md). The build settings still list only SampleScene.
+
+- `characterPreview` and `DrownedLegionary` isolate the two actors for rig, material and animation checks.
+- `BattlePreview` creates a seeded one-on-one battle. It requests the next actor through `Battle.NextActor`, sends player choices to `Battle.Use` and runs the opponent through `Battle.PlayEnemy`. It reads the resulting history for that action and updates HP, effect labels and floating numbers at the animation contact point. The preview uses an immediate-mode HUD.
+- `IlMecMotion` adds movement, foot placement, bracing, skill poses and a defeat pose over the Humanoid Animator in `LateUpdate`. `CombatPreviewFX` controls trails and bursts. These presentation scripts do not decide hits, damage or turn order.
+- Under #182, Git stores original assets and their Unity metadata. Imported models, external clips, source textures and derived maps stay local. Keep the existing paths because the editor builders use them directly.
 
 ---
 
@@ -270,7 +282,8 @@ Assets/
   - A critical hit never becomes a Strong or Weak Hit (§1.3).
   - The level 1 stat is the level 60 stat × 6.48 / 11.01 (Game Systems §1.7).
 - **Every v0.0.1 "Done when" item** in [VERSION_PLAN.md](VERSION_PLAN.md) gets a clear check *(decided, Mode 4 rule 7)*.
-- **The Battle Simulator** (soon after v0.0.1) runs a fight many times with different seeds and reports win rate and average number of turns, measured against the **balance targets** *(decided, risk B4)*.
+- **Combat reports (#138)** record damage dealt and received, healing, shield absorption, turns, critical hits, applied and resisted effects, turns lost to control, skill uses and remaining HP per fighter. Aggregate win rate and mean turns over multiple seeds.
+- **The Battle Simulator** (before Stage B, #138) runs a fight many times with different seeds and reports win rate and average number of turns, measured against the **balance targets** *(decided, risk B4)*.
 - **Small steps:** each feature is tested in Unity before the next one starts *(decided, risk C6)*.
 
 ---
@@ -304,8 +317,9 @@ Each step ends with something you can see or test in Unity, and a Git commit.
 | 5 | Turn meter + turn order + rule tests | Tests pass: order and the 2× rule |
 | 6 | Effects (the v0.0.1 set) + debuff landing + tests | Tests pass: durations, stacking, resist chances |
 | 7 | Combat Core turn loop, text only | A full battle plays out in the Unity console as text |
+| Stage A extension | Approved mechanics, equipped item inputs at battle start, test encounters and multi-seed reports (#133–140) | Compare builds and encounter pacing before visual development |
 | 8 | Battle scene with placeholder shapes, camera behind the team, HUD | You can click skills and watch capsules fight |
-| 9 | Enemy AI + the 3 enemy types + the boss | Enemies use their own skills |
+| 9 | Integrate approved enemy AI and boss behavior into playable encounters | Enemies use their own skills |
 | 10 | Dungeon Flow: 3 waves + boss, carry-over | A full dungeon run from start to victory or defeat |
 | 11 | Equipment screen: Roster + Inventory | Equipping items changes the stats |
 | 12 | Polish pass and the full "Done when" list | Every v0.0.1 check passes |

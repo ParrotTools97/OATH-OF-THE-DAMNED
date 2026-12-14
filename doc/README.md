@@ -15,6 +15,10 @@
 | [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md) | The exact rules and math of combat: affinity effects, damage formula, critical hits, turn meter, debuff chances | *How exactly does it calculate?* |
 | [STORY_BIBLE.md](STORY_BIBLE.md) | The world and its lore: cosmology, the Bearer, oaths, enemies, the Nexus, the four groups | *What's the story?* |
 | [FACTIONS.md](FACTIONS.md) | The 16 factions: archetype, identity, look, affinities, element theme | *Who are the factions?* |
+| [CHAMPIONS.md](CHAMPIONS.md) | Starting roster, Endura, oaths, stats and 16 preliminary abilities | *Who can I play and how do they work together?* |
+| [ENEMIES.md](ENEMIES.md) | Drowned Legion stats, abilities, priorities and waves | *What does the team face?* |
+| [ART_DIRECTION.md](ART_DIRECTION.md) | Stage B character concepts and first model checks | *How should Il-Mec and the Legionary read in combat?* |
+| [Phase 5 study](qa/PHASE_5.md) | Unity test results and exploratory simulation | *How do gear and tactics affect encounter pacing?* |
 | [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md) | How the code will be organized: technical choices, layers, systems, data, testing, saving, build order | *How will it be built?* |
 | [VERSION_PLAN.md](VERSION_PLAN.md) | What gets built in each version, with "Done when" checklists | *What am I building now?* |
 | [PROJECT_STATUS.md](PROJECT_STATUS.md) | A short snapshot of where the project is right now | *Where are we, and what's next?* |
@@ -22,7 +26,7 @@
 | [DECISION_LOG.md](DECISION_LOG.md) | Every decision made, with its date | *What did we decide, and when?* |
 
 ## Reading order
-1. Game Concept Document → 2. Design Principles → 3. Story Bible → 4. Factions → 5. Game Systems → 6. Combat Mechanics → 7. Technical Architecture → 8. Version Plan
+1. Game Concept Document → 2. Design Principles → 3. Story Bible → 4. Factions → 5. Game Systems → 6. Combat Mechanics → 7. Champions → 8. Technical Architecture → 9. Version Plan
 
 ## Workflow
 1. Discuss a topic.

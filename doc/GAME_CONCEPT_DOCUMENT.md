@@ -137,6 +137,8 @@ Full lore is in [STORY_BIBLE.md](STORY_BIBLE.md). The factions are in [FACTIONS.
 
 ## 8. Scope
 
+**First-version priorities (#177).** Establish a consistent, original fantasy aesthetic with RAID as a reference for presentation quality. Demonstrate the core experience in a playable prototype. Champions, skills, stats, enemies, bosses and story provide a flexible foundation. Aim for reasonable difficulty and defer fine tuning and additional lore.
+
 - **Team:** solo developer, with Claude helping on design, code and documentation
 - **Roles:**
   - **You: Game Director and final decision-maker.** Nothing is decided until you approve it.
