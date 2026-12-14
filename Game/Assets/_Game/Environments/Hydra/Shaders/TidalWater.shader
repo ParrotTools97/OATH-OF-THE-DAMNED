@@ -23,6 +23,8 @@ Shader "Oath/Environment/Tidal Water"
             #pragma vertex Vert
             #pragma fragment Frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "CavernLight.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
             sampler2D _Bump, _LightMap;
             CBUFFER_START(UnityPerMaterial)
                 float4 _PanUV01_UV02, _scaleUV01_UV02, _waterColorIn, _waterColorOut;
@@ -48,9 +50,17 @@ Shader "Oath/Environment/Tidal Water"
                 half3 light = tex2D(_LightMap,i.uv.zw + ripple*.006).rgb;
                 half gleam = pow(saturate(dot(reflect(-v,n), normalize(half3(-1,.38,-.22)))),185);
                 half3 water = lerp(_waterColorIn.rgb,_waterColorOut.rgb,rim*_reflectionStrength);
-                water *= light*1.4 + .18;
+                water *= (light*1.2 + .15) * half3(.55,.65,1.23);
+                float glow = ShoreLight(i.world.xz + ripple*.58);
+                water += half3(.013,.48,.305) * glow * saturate(.72 + 1.15*ripple.x);
+                // Fade broken foam into the shallow band where the floor meets the water.
+                float depth = SampleSceneDepth(GetNormalizedScreenSpaceUV(i.pos));
+                float gap = max(0,LinearEyeDepth(depth,_ZBufferParams)-i.pos.w);
+                float wave = CaveNoise(i.world.xz*4.6+ripple*.5+_Time.y*.18);
+                float edge = 1-smoothstep(.006,.105,gap);
+                water += half3(.13,.27,.25)*edge*smoothstep(.38,.77,wave+ripple.y*.2);
                 water += half3(.22,.51,.56)*gleam*_reflectionStrength;
-                return half4(water,saturate(_Opacity + rim*.22));
+                return half4(CavernAir(water,i.world),saturate(_Opacity + rim*.22));
             }
             ENDHLSL
         }

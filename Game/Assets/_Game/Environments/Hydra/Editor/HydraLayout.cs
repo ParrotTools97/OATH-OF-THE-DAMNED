@@ -93,6 +93,7 @@ public static class HydraLayout
             RenderSettings.skybox = null;
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
             RenderSettings.ambientLight = new Color(.32f,.42f,.47f);
+            AddDrift();
             if (!EditorSceneManager.SaveScene(scene, Destination)) throw new Exception("Preview save failed.");
         }
         finally
@@ -101,6 +102,51 @@ public static class HydraLayout
             EditorSceneManager.CloseScene(scene, true);
         }
         EditorSceneManager.OpenScene(Destination);
+    }
+
+    public static void AddDrift()
+    {
+        if (GameObject.Find("Water wisps")) return;
+        var path = Folder + "/Materials/Drift.mat";
+        var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (!material)
+        {
+            material = new Material(Shader.Find("Oath/Environment/Drift"));
+            AssetDatabase.CreateAsset(material,path);
+        }
+        var parent = new GameObject("Water wisps").transform;
+        foreach (var center in new[] {new Vector3(-1.5f,.14f,-6.6f),new Vector3(-3.8f,.14f,5.2f),new Vector3(-7.3f,.14f,1.4f)})
+        {
+            var bank = new GameObject("Drift");
+            bank.transform.SetParent(parent);
+            bank.transform.position = center;
+            var ps = bank.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main = ps.main;
+            main.startSize = new ParticleSystem.MinMaxCurve(.13f,.39f);
+            main.startLifetime = new ParticleSystem.MinMaxCurve(3,6);
+            main.startSpeed = 0;
+            main.startColor = new Color(.28f,1,.76f,.86f);
+            main.maxParticles = 24;
+            main.prewarm = true;
+            var shape = ps.shape;
+            shape.shapeType = ParticleSystemShapeType.Box;
+            shape.scale = new Vector3(3,.2f,2);
+            var velocity = ps.velocityOverLifetime;
+            velocity.enabled = true;
+            velocity.x = .085f;
+            velocity.y = .28f;
+            velocity.z = -.035f;
+            var emission = ps.emission;
+            emission.rateOverTime = 3;
+            var fade = ps.colorOverLifetime;
+            fade.enabled = true;
+            var gradient = new Gradient();
+            gradient.SetKeys(new[] {new GradientColorKey(Color.white,0),new GradientColorKey(Color.white,1)},
+                new[] {new GradientAlphaKey(0,0),new GradientAlphaKey(1,.28f),new GradientAlphaKey(0,1)});
+            fade.color = gradient;
+            bank.GetComponent<ParticleSystemRenderer>().sharedMaterial = material;
+        }
     }
 
     static Transform Place(Transform parent, string label, Mesh mesh, Material[] surfaces)
