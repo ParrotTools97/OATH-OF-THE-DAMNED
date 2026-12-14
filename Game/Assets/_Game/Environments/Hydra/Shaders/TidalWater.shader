@@ -92,6 +92,16 @@ Shader "Oath/Environment/Tidal Water"
                 // Fade broken foam into the shallow band where the floor meets the water.
                 float depth = SampleSceneDepth(GetNormalizedScreenSpaceUV(i.pos));
                 float gap = max(0,LinearEyeDepth(depth,_ZBufferParams)-i.pos.w);
+                float bands = CausticBands(i.world.xz + ripple*.065);
+                water += half3(.035,.16,.13)*bands*exp2(-gap*1.8)*(.15+glow);
+                // Narrow luminous streaks extend toward the viewer beneath the wisps.
+                float2 p = i.world.xz + ripple*.32;
+                float2 axis = normalize(v.xz + .00001);
+                float2 crossAxis = float2(-axis.y,axis.x);
+                float3 dist = float3(dot(p-float2(-1.5,-6.6),crossAxis),
+                                     dot(p-float2(-2.72,5.9),crossAxis),
+                                     dot(p-float2(-7.3,1.4),crossAxis));
+                water += half3(.04,.63,.36)*glow*dot(exp2(-dist*dist*32),float3(1,1,1));
                 float wave = CaveNoise(i.world.xz*4.6+ripple*.5+_Time.y*.18);
                 float edge = 1-smoothstep(.006,.105,gap);
                 water += half3(.09,.21,.19)*edge*smoothstep(.38,.77,wave+ripple.y*.2);

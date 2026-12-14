@@ -57,8 +57,16 @@ Il-Mec and the Drowned Legionary fight a single duel in `BattlePreview`. It supp
 ### Stage B.2 — environment first (#183–185)
 
 - [x] Isolate Hydra assets, inspect geometry and check the first round with eight temporary silhouettes.
-- [ ] Refine URP surfaces, water, fog and lighting. Implement automatic camera transitions.
-- [ ] Test Il-Mec and one Legionary before expanding to four champions versus four identical Legionaries. This encounter tests presentation independently of the dungeon roster.
+- [x] Refine URP surfaces, water, fog and lighting. Keep the environment study character-free.
+- [ ] Implement automatic camera transitions. Test Il-Mec and one Legionary before expanding to the four-champion party.
+
+### Hydra prototype encounters (#187–189, planned)
+
+1. Four identical Drowned Legionaries.
+2. Two stronger Legionaries and two additional enemies supplied by the Game Director. Their values remain open.
+3. One temporary enlarged Legionary with stronger stats, unique abilities and distinctive VFX. The Game Director will supply a boss sprite and model.
+
+Surviving champions run between areas with the camera following automatically. This prototype leaves the original three-wave dungeon and boss simulation intact.
 
 ### Done when
 The checklist below covers the full v0.0.1 dungeon. The two-character preview demonstrates only part of that experience.

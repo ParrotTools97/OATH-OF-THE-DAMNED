@@ -96,6 +96,7 @@ public static class HydraLayout
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
             RenderSettings.ambientLight = new Color(.32f,.42f,.47f);
             AddDrift();
+            AddAtmosphere();
             ConfigureLighting();
             if (!EditorSceneManager.SaveScene(scene, Destination)) throw new Exception("Preview save failed.");
         }
@@ -105,6 +106,49 @@ public static class HydraLayout
             EditorSceneManager.CloseScene(scene, true);
         }
         EditorSceneManager.OpenScene(Destination);
+    }
+
+    public static void AddAtmosphere()
+    {
+        var scene = SceneManager.GetActiveScene();
+        if (scene.path != Destination && scene.path != "")
+            throw new InvalidOperationException("Open the Hydra environment first.");
+        if (GameObject.Find("Waterline atmosphere")) return;
+        var shader = Shader.Find("Oath/Environment/Marsh Fire");
+        if (!shader || ShaderUtil.ShaderHasError(shader)) throw new InvalidOperationException("Check Marsh Fire shader.");
+        var quad = Resources.GetBuiltinResource<Mesh>("Quad.fbx");
+        if (!quad) throw new InvalidOperationException("Missing Unity quad.");
+        Material SurfaceFX(string name, bool veil)
+        {
+            string path = Folder+"/Materials/"+name+".mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material) return material;
+            material = new Material(shader);
+            material.SetFloat("_Mist",veil ? 1 : 0);
+            material.SetFloat("_Intensity",veil ? .65f : 1.15f);
+            AssetDatabase.CreateAsset(material,path);
+            return material;
+        }
+        var flame = SurfaceFX("MarshFire",false);
+        var mist = SurfaceFX("LowMist",true);
+        var root = new GameObject("Waterline atmosphere").transform;
+        void Sheet(Material mat, float x, float z, float width, float height)
+        {
+            var obj = Place(root,mat.name,quad,new[] { mat });
+            obj.position = new Vector3(x,height*.5f+.026f,z);
+            obj.localScale = new Vector3(width,height,1);
+            var renderer = obj.GetComponent<MeshRenderer>();
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+            renderer.localBounds = new Bounds(Vector3.zero,new Vector3(1,1,width));
+        }
+        Sheet(flame,-1.5f,-6.6f,1.1f,1.45f);
+        Sheet(flame,-2.72f,5.9f,.96f,1.12f);
+        Sheet(flame,-7.3f,1.4f,1.24f,1.56f);
+        Sheet(mist,-3,-6,6,.83f);
+        Sheet(mist,-4,5.8f,5,.95f);
+        Sheet(mist,-8,.6f,9,1.34f);
+        Sheet(mist,-11,-4,11,1.8f);
     }
 
     public static void ConfigureLighting()
@@ -179,7 +223,7 @@ public static class HydraLayout
             AssetDatabase.CreateAsset(material,path);
         }
         var parent = new GameObject("Water wisps").transform;
-        foreach (var center in new[] {new Vector3(-1.5f,.14f,-6.6f),new Vector3(-3.8f,.14f,5.2f),new Vector3(-7.3f,.14f,1.4f)})
+        foreach (var center in new[] {new Vector3(-1.5f,.14f,-6.6f),new Vector3(-2.72f,.14f,5.9f),new Vector3(-7.3f,.14f,1.4f)})
         {
             var bank = new GameObject("Drift");
             bank.transform.SetParent(parent);

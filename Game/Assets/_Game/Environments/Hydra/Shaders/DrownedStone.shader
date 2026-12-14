@@ -69,6 +69,8 @@ Shader "Oath/Environment/Drowned Stone"
                 lit *= half3(.34,.43,.55)+skylight*saturate(dot(relief,key));
                 lit += wet * _Wetness * sheen * skylight * float3(.07,.09,.11);
                 lit += bank * float3(.025,1.1,.69) * (stone+.075) * saturate(1.5-i.world.y);
+                float bands = CausticBands(i.world.xz + i.world.y*float2(.7,1.3));
+                lit += float3(.015,.094,.069)*bands*bank*saturate(1-i.world.y)*wet;
                 lit *= max(.28,1-(1-ao)*_Cavity);
                 lit = lerp(lit, base.rgb * _Exposure, _Backdrop);
                 return half4(CavernAir(lit,i.world),1);
