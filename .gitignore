@@ -93,3 +93,45 @@ crashlytics-build.properties
 # Art reference images: kept on this computer only (decision #103)
 # ---------------------------------------------------------------
 References/
+
+# Private inspection and external Unity packages, including Unity sidecars.
+/inspect to delete no git/
+/inspect/
+/Game/Assets/Fantasy knight/
+/Game/Assets/Fantasy knight.meta
+/Game/Assets/skeleton/
+/Game/Assets/skeleton.meta
+/Game/Assets/External/
+/Game/Assets/External.meta
+
+# Local knight rig and texture variants made from imported maps.
+/Game/Assets/_Game/Animations/IlMec/IlMecRig.fbx*
+/Game/Assets/_Game/Materials/IlMec/Endura/ArmorEndura.png*
+/Game/Assets/_Game/Materials/IlMec/Endura/ShieldEndura.png*
+
+# Override older local exclusions for the mixed preview tree. Admit only
+# authored Unity types and their metadata. Imported clips, rigs and maps stay local.
+!/Game/Assets/LegionaryLocal.meta
+!/Game/Assets/LegionaryLocal/
+/Game/Assets/LegionaryLocal/**
+!/Game/Assets/LegionaryLocal/**/
+!/Game/Assets/LegionaryLocal/**/*.unity
+!/Game/Assets/LegionaryLocal/**/*.unity.meta
+!/Game/Assets/LegionaryLocal/**/*.cs
+!/Game/Assets/LegionaryLocal/**/*.cs.meta
+!/Game/Assets/LegionaryLocal/**/*.mat
+!/Game/Assets/LegionaryLocal/**/*.mat.meta
+!/Game/Assets/LegionaryLocal/**/*.controller
+!/Game/Assets/LegionaryLocal/**/*.controller.meta
+!/Game/Assets/LegionaryLocal/**/*.shader
+!/Game/Assets/LegionaryLocal/**/*.shader.meta
+!/Game/Assets/LegionaryLocal/Editor.meta
+!/Game/Assets/LegionaryLocal/Preview.meta
+!/Game/Assets/LegionaryLocal/Characters.meta
+!/Game/Assets/LegionaryLocal/Characters/DrownedLegionary.meta
+!/Game/Assets/LegionaryLocal/Characters/DrownedLegionary/Materials.meta
+!/Game/Assets/LegionaryLocal/Shared.meta
+!/Game/Assets/LegionaryLocal/Shared/VFX.meta
+!/Game/Assets/LegionaryLocal/Shared/VFX/Materials.meta
+!/Game/Assets/LegionaryLocal/Shared/VFX/Scripts.meta
+!/Game/Assets/LegionaryLocal/Shared/VFX/Shaders.meta

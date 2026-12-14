@@ -1,0 +1,4 @@
+{
+    "name": "Oath.Presentation",
+    "references": ["Oath.Combat", "Oath.Data", "Unity.InputSystem", "UnityEngine.UI"]
+}
