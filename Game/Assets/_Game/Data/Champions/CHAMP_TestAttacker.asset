@@ -21,6 +21,8 @@ MonoBehaviour:
   Level60Attack: 1300
   Level60Defense: 900
   Speed: 100
+  ModelPrefab: {fileID: 0}
+  Portrait: {fileID: 0}
   Basic: {fileID: 11400000, guid: 769aeb4acb8d37049b5b44f14445b4dd, type: 2}
   Active1: {fileID: 11400000, guid: 3666280a736e8764ca8b09e27f2d2fce, type: 2}
   Active2: {fileID: 11400000, guid: 6121fc3894bedae449109e2d2f61abf3, type: 2}
