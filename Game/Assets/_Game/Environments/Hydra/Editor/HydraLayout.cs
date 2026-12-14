@@ -1,0 +1,159 @@
+using System;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+// Import only static scenery. No cameras, behaviours or gameplay from the source scene.
+public static class HydraLayout
+{
+    const string Source = "Assets/External/Hydra/Hydra.unity";
+    const string Destination = "Assets/_Game/Scenes/HydraBattlePreview.unity";
+    const string Folder = "Assets/_Game/Environments/Hydra";
+
+    [MenuItem("Oath/Environment/Create Hydra layout")]
+    public static void Build()
+    {
+        if (Application.isPlaying || EditorSceneManager.sceneCount != 1 || SceneManager.GetActiveScene().isDirty)
+            throw new InvalidOperationException("Save your scene and leave Play mode first.");
+        if (!System.IO.File.Exists(Source) || System.IO.File.Exists(Destination))
+            throw new InvalidOperationException("Needs local Hydra source and an unused preview destination.");
+        if (!AssetDatabase.IsValidFolder(Folder + "/Materials"))
+            AssetDatabase.CreateFolder(Folder, "Materials");
+
+        var source = EditorSceneManager.OpenPreviewScene(Source);
+        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+        try
+        {
+            SceneManager.SetActiveScene(scene);
+            var group = new GameObject("Flooded ruins").transform;
+            var renderers = source.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<MeshRenderer>(true))
+                .Where(r => r.enabled && r.sharedMaterial && r.sharedMaterial.name.StartsWith("Dungeon_01_Hydra_")).ToArray();
+            var floor = renderers.Single(r => r.name.EndsWith("_floor"));
+            var rock = renderers.First(r => r.name.EndsWith("_props_1"));
+            var stone = Surface(floor.sharedMaterial, "Floor", 2.5f);
+            var ruins = Surface(rock.sharedMaterial, "Ruins", 2.6f);
+            var floorMesh = floor.GetComponent<MeshFilter>().sharedMesh;
+            // Static batching stores positions in world space. Bind each submesh exactly once.
+            int floorIndex = new SerializedObject(floor).FindProperty("m_StaticBatchInfo.firstSubMesh").intValue;
+            var surfaces = Enumerable.Repeat(ruins, floorMesh.subMeshCount).ToArray();
+            surfaces[floorIndex] = stone;
+            Place(group, "Platforms and ruins", floorMesh, surfaces);
+            foreach (var r in renderers)
+            {
+                var mesh = r.GetComponent<MeshFilter>().sharedMesh;
+                if (mesh == floorMesh) continue;
+                if (r.name.EndsWith("_back"))
+                {
+                    Place(group, "Cavern", mesh, new[] {
+                        Surface(r.sharedMaterials[0], "Cavern", .6f),
+                        Surface(r.sharedMaterials[1], "Silhouette", .6f) });
+                    continue;
+                }
+                var water = r.name.EndsWith("_water");
+                var obj = Place(group, water ? "Tidal water" : "Stone relief", mesh,
+                    new[] { water ? Surface(r.sharedMaterial, "Water", 1) : ruins });
+                obj.SetPositionAndRotation(r.transform.position, r.transform.rotation);
+                obj.localScale = r.transform.lossyScale;
+            }
+
+            var formations = new GameObject("Round 0 - formation guides").transform;
+            var vertices = floorMesh.vertices;
+            var triangles = floorMesh.GetTriangles(floorIndex);
+            for (int side = 0; side < 2; side++)
+            {
+                var parent = new GameObject(side == 0 ? "Champions" : "Legionaries").transform;
+                parent.SetParent(formations);
+                for (int i = 0; i < 4; i++)
+                {
+                    float x = side == 0 ? 1.55f + (i%2)*1.1f : -2.85f + (i%2)*1.15f;
+                    float z = side == 0 ? -2.12f + i*1.78f : -3.35f + i*1.69f;
+                    if (side == 0 && i == 2) z -= .25f; // Keep the far-right enemy visible.
+                    float y = Height(vertices, triangles, x, z);
+                    var slot = new GameObject("Slot " + (i+1)).transform;
+                    slot.SetParent(parent);
+                    slot.position = new Vector3(x,y,z);
+                    slot.forward = side == 0 ? Vector3.left : Vector3.right;
+                }
+            }
+
+            var camera = new GameObject("Round 0 - framing", typeof(Camera)).GetComponent<Camera>();
+            camera.tag = "MainCamera";
+            camera.transform.position = new Vector3(12.6f,8.65f,3.46f);
+            camera.transform.LookAt(new Vector3(0,.60f,.08f));
+            camera.fieldOfView = 31;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = new Color(.035f,.09f,.105f);
+            var key = new GameObject("Cavern skylight").AddComponent<Light>();
+            key.type = LightType.Directional;
+            key.transform.rotation = Quaternion.Euler(51, -125, 0);
+            key.color = new Color(.78f,.94f,1);
+            key.intensity = 1.4f;
+            RenderSettings.skybox = null;
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+            RenderSettings.ambientLight = new Color(.32f,.42f,.47f);
+            if (!EditorSceneManager.SaveScene(scene, Destination)) throw new Exception("Preview save failed.");
+        }
+        finally
+        {
+            EditorSceneManager.ClosePreviewScene(source);
+            EditorSceneManager.CloseScene(scene, true);
+        }
+        EditorSceneManager.OpenScene(Destination);
+    }
+
+    static Transform Place(Transform parent, string label, Mesh mesh, Material[] surfaces)
+    {
+        var obj = new GameObject(label, typeof(MeshFilter), typeof(MeshRenderer));
+        obj.transform.SetParent(parent);
+        obj.GetComponent<MeshFilter>().sharedMesh = mesh;
+        obj.GetComponent<MeshRenderer>().sharedMaterials = surfaces;
+        return obj.transform;
+    }
+
+    static Material Surface(Material source, string label, float exposure)
+    {
+        var path = Folder + "/Materials/" + label + ".mat";
+        var saved = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (saved) return saved;
+        var shader = Shader.Find("Oath/Environment/" + (label == "Water" ? "Tidal Water" : "Drowned Stone"));
+        if (!shader || ShaderUtil.ShaderHasError(shader)) throw new Exception("Check environment shader compilation.");
+        var mat = new Material(shader);
+        foreach (var key in new[] {"_MainTex","_SecondTex","_Bump","_LightMap"})
+            if (source.HasProperty(key) && mat.HasProperty(key)) mat.SetTexture(key,source.GetTexture(key));
+        if (label == "Water")
+        {
+            foreach (var key in new[] {"_PanUV01_UV02","_scaleUV01_UV02","_waterColorIn","_waterColorOut"})
+                mat.SetVector(key,source.GetVector(key));
+            foreach (var key in new[] {"_SpeedScale","_FresnelPower","_reflectionStrength"})
+                mat.SetFloat(key,source.GetFloat(key));
+        }
+        else
+        {
+            mat.SetFloat("_Exposure",exposure);
+            mat.SetFloat("_Floor",label == "Floor" ? 1 : 0);
+            mat.SetFloat("_Backdrop",label == "Cavern" || label == "Silhouette" ? 1 : 0);
+            mat.SetFloat("_Cutoff",label == "Silhouette" ? .48f : 0);
+        }
+        AssetDatabase.CreateAsset(mat,path);
+        return mat;
+    }
+
+    // Sample the floor triangle below each slot without requiring gameplay colliders.
+    static float Height(Vector3[] vertices, int[] triangles, float x, float z)
+    {
+        for (int i = 0; i < triangles.Length; i += 3)
+        {
+            var a = vertices[triangles[i]];
+            var b = vertices[triangles[i+1]] - a;
+            var c = vertices[triangles[i+2]] - a;
+            float determinant = b.x*c.z - b.z*c.x;
+            if (Mathf.Abs(determinant) < .00001f) continue;
+            float u = ((x-a.x)*c.z - (z-a.z)*c.x)/determinant;
+            float v = ((z-a.z)*b.x - (x-a.x)*b.z)/determinant;
+            if (u >= 0 && v >= 0 && u+v <= 1) return a.y + u*b.y + v*c.y;
+        }
+        throw new Exception("Formation outside the floor mesh.");
+    }
+}

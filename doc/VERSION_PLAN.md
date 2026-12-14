@@ -54,6 +54,12 @@ Preliminary targets count individual combatant turns. Normal wave 12–20, diffi
 
 Il-Mec and the Drowned Legionary fight a single duel in `BattlePreview`. It supports manual skill choice, enemy AI, animated hits, status feedback, both outcomes and replay. The separate character previews remain available. See [preview setup](../Game/PREVIEW_ASSETS.md).
 
+### Stage B.2 — environment first (#183–185)
+
+- [x] Isolate Hydra assets, inspect geometry and check the first round with eight temporary silhouettes.
+- [ ] Refine URP surfaces, water, fog and lighting. Implement automatic camera transitions.
+- [ ] Test Il-Mec and one Legionary before expanding to four champions versus four identical Legionaries. This encounter tests presentation independently of the dungeon roster.
+
 ### Done when
 The checklist below covers the full v0.0.1 dungeon. The two-character preview demonstrates only part of that experience.
 - [ ] The game starts, and the player can open an equipment screen.
@@ -106,4 +112,5 @@ The checklist below covers the full v0.0.1 dungeon. The two-character preview de
 - **Faction quests** *(Game Director's idea, saved for later)*
 - **Faction challenges** *(Game Director's idea, saved for later)*
 - **Achievements** *(Game Director's idea, saved for later)*
+- **Oath Game Editor** (#186). Future Unity Editor window for editing, validating, applying and undoing balance changes, with a way to test a battle.
 - **A samurai / Asian mythology faction** *(Game Director's idea, for the future)*

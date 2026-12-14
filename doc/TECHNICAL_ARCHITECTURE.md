@@ -236,6 +236,12 @@ The three editor scenes support development independently of the planned Boot â†
 
 ---
 
+### 7.2 Hydra layout and future tools
+
+`HydraBattlePreview` is an environment study. Its stationary camera establishes a reference frame for the future Cinemachine controller (#185). Combat events will drive temporary views, camera shake and return to the default view. The eight empty transforms reserve presentation space only. The battle still has no tactical positioning grid.
+
+Keep tuning values on the existing champion, enemy, item, skill, effect and balance definitions. The future Oath Game Editor (#186) should edit these same assets through validated, undoable changes. Four Legionaries share one enemy definition but need independent HP, turn meters, effects and cooldowns. Keep simulation and presentation separate. Do not duplicate values in scene scripts.
+
 ## 8. Folders and naming *(decided, #124)*
 
 ### 8.1 Unity project folders

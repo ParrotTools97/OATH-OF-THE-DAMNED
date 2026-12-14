@@ -7,6 +7,8 @@
 ---
 
 ## Phase
+**Stage B.2.1–B.2.2 — Hydra environment.** Open `Assets/_Game/Scenes/HydraBattlePreview.unity` in Game view. This environment study has a first URP stone and water pass and eight empty formation markers. The imported resources stay local. See [restoration instructions](../Game/PREVIEW_ASSETS.md). The next visual work is refining the surface materials, water, fog and lighting before adding combatants. The automatic Cinemachine system and future balance editor are approved but unbuilt (#183–186).
+
 **Stage B.1 — playable duel.** The [Endura visual direction](ART_DIRECTION.md) is approved (#179). The free Modular Fantasy knight (#181) is integrated with materials, a Humanoid rig and animations. Il-Mec and the Drowned Legionary each have a separate preview. Their models and the encounter remain provisional.
 
 **Play the duel.** In Unity open `Assets/LegionaryLocal/BattlePreview.unity` and press Play. The Legionary moves first. On Il-Mec’s turn use 1, 2 or 3. Press R after victory or defeat to replay. Play mode checks covered both outcomes and replay. The full four-hero dungeon currently runs in simulation.

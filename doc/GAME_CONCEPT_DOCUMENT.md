@@ -110,7 +110,7 @@ Full lore is in [STORY_BIBLE.md](STORY_BIBLE.md). The factions are in [FACTIONS.
 ## 6. Art and Audio Direction
 
 - **Visual style:** 3D dark fantasy, with detailed armored characters and monsters
-- **Camera:** **always behind the player's team**, looking toward the enemies *(decided, #101)*, with camera moves for big skills
+- **Camera:** An automatic, slightly elevated view from behind the player's team follows the action. Selected attacks change framing, powerful hits can shake the camera, and critical or special moments may zoom in. Return to the team view afterward. No free movement or rotation *(decided, #101, #185)*.
 - **Art source:** asset packs, mostly from the Unity Asset Store. No custom modeling.
 - **Audio:** asset packs for music and sound effects
 - **Faction themes:** each faction has an element theme (Fire, Ice, Light, Darkness…) that sets its colors and VFX. See [FACTIONS.md](FACTIONS.md).

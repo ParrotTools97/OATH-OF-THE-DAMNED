@@ -28,6 +28,12 @@ A scene records the object hierarchy, placements and component settings. It refe
 | `LegionaryLocal/Shared/Animations/WeaponShieldRig/` | Imported enemy animation clips |
 | `LegionaryLocal/Shared/VFX/Textures/` | Effect masks and trail textures |
 
+## Hydra environment
+
+Open `Assets/_Game/Scenes/HydraBattlePreview.unity` for the environment alone. Restore the local `Assets/External/Hydra/` tree with its original metadata from the supplied Hydra collection's `Unity/Assets/` folder. Omit `Hidden_*.shader` placeholders and their sidecars. Keep the shader reference binaries and project settings outside Unity. No external files belong in Git.
+
+The original URP shaders and material bindings are under `Assets/_Game/Environments/Hydra/`. The saved preview references external meshes and textures by GUID. The editor menu **Oath → Environment → Create Hydra layout** is only for rebuilding an absent scene from the local source. It refuses to overwrite the saved preview.
+
 ## Adding assets
 
 Keep new third-party imports in `Assets/External/` when compatible with the package. Keep original reusable work in `Assets/_Game/`. Review `git status --short --untracked-files=all` before staging. Always pair authored assets with their metadata. The inspection folder stays outside Unity and Git.
